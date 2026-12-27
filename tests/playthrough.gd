@@ -99,9 +99,11 @@ func _run() -> void:
 	await tap(map.pin("tirol"))
 	await wait(1)
 	await shot("02_tirol")
+	expect(map._rails.way.is_empty(), "no railway on the map before the trip")
 	await tap(map.pin(land))
 	await wait(2.4)
 	await shot("03_train")
+	expect(map._rails.way == MapScreen.route("niederoesterreich" if land == "wien" else "wien", land), "only the line of this trip is shown")
 	expect(map._rails.travelled.size() > 1, "the train leaves a golden line behind")
 	for i in 40:
 		if main.screen != map:

@@ -38,31 +38,30 @@ class Borders extends Control:
 				draw_polyline(closed, Color.WHITE, 5, true)
 
 
-## All lines as dark tracks with light sleepers. The way already travelled turns golden.
+## Only the line Bella is travelling on, and only while she travels: a dark track with light sleepers.
+## The way behind her turns golden.
 class Rails extends Control:
+	var way := PackedVector2Array():
+		set(value):
+			way = value
+			_sleepers.clear()
+			var at := 6.0
+			while at < MapScreen.length_of(way) - 6:
+				_sleepers.append_array([MapScreen.point_at(way, at), MapScreen.point_at(way, at + 7)])
+				at += 16
 	var travelled := PackedVector2Array():
 		set(value):
 			travelled = value
 			queue_redraw()
-	var _dashes := PackedVector2Array()
-	var _lines: Array[PackedVector2Array] = []
-
-	func _init() -> void:
-		for i in Content.rails.lines.size():
-			var line := MapScreen.rail_points([i + 1])
-			_lines.append(line)
-			var length := MapScreen.length_of(line)
-			var at := 6.0
-			while at < length - 6:
-				_dashes.append_array([MapScreen.point_at(line, at), MapScreen.point_at(line, at + 7)])
-				at += 16
+	var _sleepers := PackedVector2Array()
 
 	func _draw() -> void:
-		for line in _lines:
-			draw_polyline(line, Color("6b5a4a"), 7, true)
-		draw_multiline(_dashes, Color("f6ead0"), 3)
+		if way.size() < 2:
+			return
+		draw_polyline(way, Color("6b5a4a"), 8, true)
+		draw_multiline(_sleepers, Color("f6ead0"), 3)
 		if travelled.size() > 1:
-			draw_polyline(travelled, UI.GOLD, 9, true)
+			draw_polyline(travelled, UI.GOLD, 10, true)
 
 
 func _init() -> void:
@@ -207,6 +206,7 @@ func _travel_to(land: String) -> void:
 	_bubble.pose("cheer")
 	Sound.say("travel_" + land, Content.line("travel") % Content.common.laender[land])
 	var way := route(start_for(land), land)
+	_rails.way = way
 	Save.data.at = land
 	Save.save_game()
 	var train := ArtView.new("zug")
