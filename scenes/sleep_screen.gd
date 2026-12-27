@@ -16,6 +16,9 @@ func _ready() -> void:
 		UI.place(self, star, Rect2((i * 487) % 1900, (i * 263) % 560, 6, 6))
 	UI.place(self, ArtView.new("bella_sleep"), Rect2(610, 230, 700, 560))
 	UI.place(self, UI.label(Content.line("sleep"), 56, Color.WHITE), Rect2(260, 810, 1400, 120))
-	UI.place(self, UI.button("Pause machen", func(): get_tree().quit(), UI.GREEN), Rect2(420, 970, 500, 150))
-	UI.place(self, UI.button("Weiterspielen", main.show_map, Color("5d6f9c")), Rect2(1000, 970, 500, 150))
+	if OS.has_feature("web"):  # A web page cannot close itself.
+		UI.place(self, UI.button("Weiterspielen", main.show_map, Color("5d6f9c")), Rect2(710, 970, 500, 150))
+	else:
+		UI.place(self, UI.button("Pause machen", func(): get_tree().quit(), UI.GREEN), Rect2(420, 970, 500, 150))
+		UI.place(self, UI.button("Weiterspielen", main.show_map, Color("5d6f9c")), Rect2(1000, 970, 500, 150))
 	Sound.say("sleep", Content.line("sleep"))
