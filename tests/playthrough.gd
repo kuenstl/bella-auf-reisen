@@ -198,7 +198,7 @@ func _after_round() -> void:
 	await wait(0.5)
 	var s: SettingsScreen = main.screen
 	await shot("31_settings")
-	for page in ["Mein Bundesland", "Über das Spiel", "Von vorne beginnen"]:
+	for page in ["Über das Spiel", "Von vorne beginnen"]:
 		await tap_control(find_button(s, page))
 		await wait(0.3)
 		await shot("32_" + page.left(4))

@@ -189,9 +189,9 @@ static func point_at(line: PackedVector2Array, distance: float) -> Vector2:
 	return line[-1]
 
 
-## Where Bella is now: the last place she travelled to, at first the home Bundesland.
+## Where Bella is now: the last place she travelled to, at first the start of the round trip.
 static func here() -> String:
-	return Save.data.at if Save.data.at else Save.data.home_land
+	return Save.data.at if Save.data.at else Content.common.playable[0]
 
 
 ## Every trip goes on from there. If she is there already, she comes in from the nearest neighbour.
@@ -251,8 +251,6 @@ func _draw() -> void:
 		else:
 			draw_circle(p, 9, UI.INK, true, -1, true)
 			draw_circle(p, 5, Color.WHITE, true, -1, true)
-		if land == Save.data.home_land:
-			_draw_house(p + (Vector2(-58, -44) if playable else Vector2(0, -34)))
 		if land != "wien" and Save.data.level >= 2:
 			var text: String = Content.common.laender[land]
 			var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x
@@ -277,9 +275,3 @@ func _draw_place(land: String, p: Vector2) -> void:
 	if done:
 		draw_circle(p + Vector2(48, -48), 24, UI.GREEN, true, -1, true)
 		draw_polyline(PackedVector2Array([p + Vector2(37, -48), p + Vector2(46, -39), p + Vector2(60, -58)]), Color.WHITE, 6, true)
-
-
-func _draw_house(c: Vector2) -> void:
-	draw_colored_polygon(PackedVector2Array([c + Vector2(-22, 0), c + Vector2(0, -20), c + Vector2(22, 0)]), UI.RED)
-	draw_rect(Rect2(c + Vector2(-15, 0), Vector2(30, 20)), UI.CARD)
-	draw_rect(Rect2(c + Vector2(-15, 0), Vector2(30, 20)), UI.INK, false, 2)

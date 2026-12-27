@@ -292,9 +292,8 @@ func _rails() -> void:
 	var line := PackedVector2Array([Vector2(0, 0), Vector2(10, 0), Vector2(10, 10)])
 	check(MapScreen.point_at(line, 15) == Vector2(10, 5) and MapScreen.point_at(line, 99) == Vector2(10, 10), "points along a line")
 	Save.reset_progress()
-	Save.data.home_land = "wien"
-	check(MapScreen.start_for("salzburg") == "wien", "the first trip starts at home")
-	check(MapScreen.start_for("wien") == "niederoesterreich", "at home the train comes from the neighbour")
+	check(MapScreen.start_for("salzburg") == "wien", "the first trip starts in Wien")
+	check(MapScreen.start_for("wien") == "niederoesterreich", "in Wien itself the train comes from the neighbour")
 	for trip in [["wien", "kaernten"], ["kaernten", "salzburg"], ["salzburg", "wien"]]:
 		Save.data.at = trip[0]
 		check(MapScreen.start_for(trip[1]) == trip[0], "the round trip goes on from " + trip[0])

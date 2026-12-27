@@ -2,7 +2,7 @@ extends Node
 ## Progress and settings, stored only on this device.
 
 const DEFAULTS := {
-	"level": 1, "auto_level": true, "home_land": "wien", "story": false, "at": "",
+	"level": 1, "auto_level": true, "story": false, "at": "",
 	"stamps": [], "stickers": [], "missed": [], "seen": [], "gates": 0,
 	"voice_volume": 1.0, "sound_volume": 0.7, "subtitles": true,
 }
