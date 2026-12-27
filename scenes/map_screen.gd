@@ -17,6 +17,7 @@ var _pins := {}
 var _pulse := 0.0
 var _travelling := false
 var _rails := Rails.new()
+var _train := ArtView.new("zug")  ## Waits beside the place where Bella is now.
 var _icons := {}  ## playable land -> Texture2D
 
 
@@ -91,6 +92,7 @@ func _ready() -> void:
 		layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		UI.place(self, layer, Rect2(0, 0, 1920, 1200))
 	UI.place(self, UI.label("Bellas Österreich-Reise", 72, UI.RED), Rect2(360, 20, 1200, 120))
+	UI.place(self, _train, Rect2(pin(here()) + Vector2(70, -34), Vector2(140, 58)))
 	UI.place(self, _bubble, Rect2(30, 850, 1240, 330))
 	UI.place(self, IconButton.new("book", main.show_story, UI.GREEN), Rect2(30, 24, 144, 144))
 	UI.place(self, IconButton.new("gear", main.show_settings, Color("8a7a6a")), Rect2(1746, 24, 144, 144))
@@ -102,7 +104,7 @@ func _ready() -> void:
 	Sound.say(line, Content.line(line))
 
 
-## Bella always names the next stamp that is still missing.
+## Bella always names the next stamp that is still missing. The order in common.json makes a round trip.
 static func greeting() -> String:
 	if Save.data.stamps.is_empty():
 		return "first_stamp"
@@ -187,12 +189,15 @@ static func point_at(line: PackedVector2Array, distance: float) -> Vector2:
 	return line[-1]
 
 
-## Bella starts where she was last, at first in the home Bundesland.
-## If she is there already, she comes in from the nearest neighbour.
+## Where Bella is now: the last place she travelled to, at first the home Bundesland.
+static func here() -> String:
+	return Save.data.at if Save.data.at else Save.data.home_land
+
+
+## Every trip goes on from there. If she is there already, she comes in from the nearest neighbour.
 static func start_for(land: String) -> String:
-	var from: String = Save.data.at if Save.data.at else Save.data.home_land
-	if from != land:
-		return from
+	if here() != land:
+		return here()
 	var best := ""
 	for other: String in Content.common.laender:
 		if other != land and (best == "" or length_of(route(other, land)) < length_of(route(best, land))):
@@ -209,13 +214,13 @@ func _travel_to(land: String) -> void:
 	_rails.way = way
 	Save.data.at = land
 	Save.save_game()
-	var train := ArtView.new("zug")
-	UI.place(self, train, Rect2(0, 0, 250, 104))
+	var train := _train
+	train.size = Vector2(250, 104)
 	train.pivot_offset = Vector2(125, 98)
 	var length := length_of(way)
 	var drive := func(at: float) -> void:
-		var here := point_at(way, at)
-		train.position = here - train.pivot_offset
+		var place := point_at(way, at)
+		train.position = place - train.pivot_offset
 		# Looks a little ahead, so that small bends do not turn the train around.
 		var ahead := point_at(way, minf(at + 60, length)).x - point_at(way, maxf(at - 60, 0)).x
 		if absf(ahead) > 12:
@@ -227,7 +232,7 @@ func _travel_to(land: String) -> void:
 			if sum >= at:
 				break
 			done.append(way[i + 1])
-		done.append(here)
+		done.append(place)
 		_rails.travelled = done
 	drive.call(0.0)
 	var t := create_tween()

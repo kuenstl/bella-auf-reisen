@@ -221,16 +221,19 @@ func _map() -> void:
 	Save.reset_progress()
 	check(MapScreen.greeting() == "first_stamp", "starts with the first stamp")
 	Save.data.stamps = ["wien"]
+	check(MapScreen.greeting() == "next_kaernten", "then Kärnten")
+	Save.data.stamps = ["wien", "kaernten"]
 	check(MapScreen.greeting() == "next_salzburg", "then Salzburg")
 	Save.data.stamps = ["salzburg"]
 	check(MapScreen.greeting() == "next_wien", "or Wien")
 	Save.data.stamps = ["salzburg", "wien"]
-	check(MapScreen.greeting() == "next_kaernten", "then Kärnten")
+	check(MapScreen.greeting() == "next_kaernten", "only Kärnten is missing")
 	Save.data.stamps = Content.common.playable.duplicate()
 	check(MapScreen.greeting() == "welcome_back", "all stamps are there")
 	Save.reset_progress()
 	m._bubble.free()
 	m._rails.free()
+	m._train.free()
 	m.free()
 
 
@@ -259,8 +262,9 @@ func _rails() -> void:
 	Save.data.home_land = "wien"
 	check(MapScreen.start_for("salzburg") == "wien", "the first trip starts at home")
 	check(MapScreen.start_for("wien") == "niederoesterreich", "at home the train comes from the neighbour")
-	Save.data.at = "salzburg"
-	check(MapScreen.start_for("kaernten") == "salzburg", "later trips start at the last place")
+	for trip in [["wien", "kaernten"], ["kaernten", "salzburg"], ["salzburg", "wien"]]:
+		Save.data.at = trip[0]
+		check(MapScreen.start_for(trip[1]) == trip[0], "the round trip goes on from " + trip[0])
 	Save.reset_progress()
 
 

@@ -45,7 +45,7 @@ AZURE_SPEECH_ID=<resource id> AZURE_SPEECH_REGION=swedencentral python3 tools/ma
 ```
 
 ## Adding a Bundesland
-Add `content/<id>.json` and the id under `playable` in `content/common.json`, with a `next_<id>` line. `game` chooses the minigame (`safari`, `concert` or `gates`). Ids of facts, tasks and stickers must be unique across all Bundesländer; the content check tells you.
+Add `content/<id>.json` and the id under `playable` in `content/common.json`, with a `next_<id>` line. The order under `playable` is the round trip that Bella suggests. `game` chooses the minigame (`safari`, `concert` or `gates`). Ids of facts, tasks and stickers must be unique across all Bundesländer; the content check tells you.
 
 A melody has all notes with their length for the final concert, and three parts of at least five notes to play back. Only use music whose composer died more than 70 years ago.
 
