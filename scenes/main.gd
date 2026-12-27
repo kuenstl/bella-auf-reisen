@@ -9,7 +9,10 @@ var _break_at := 0.0
 
 func _ready() -> void:
 	_reset_break()
-	show_map()
+	if OS.has_feature("web"):
+		_go(StartScreen.new())  # Browsers stay silent until the first tap.
+	else:
+		show_map()
 
 
 func _reset_break() -> void:

@@ -158,6 +158,12 @@ func _run() -> void:
 		await shot("32_" + page.left(4))
 		s._show_settings()
 		await wait(0.2)
+	main._go(StartScreen.new())  # Used in the browser only.
+	await wait(0.5)
+	await shot("39_start")
+	await tap_control(find_button(main.screen, "play"))
+	await wait(0.5)
+	expect(main.screen is MapScreen, "start button opens the map")
 	main._go(SleepScreen.new())
 	await wait(0.5)
 	await shot("40_sleep")
