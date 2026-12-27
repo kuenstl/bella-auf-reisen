@@ -14,7 +14,7 @@ export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD
 "$GODOT" --headless --path . --export-release Android build/unpatched.apk
 
 # Add the text-to-speech declaration, then align and sign again.
-TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)
+TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
 python3 tools/patch_manifest.py build/unpatched.apk build/unaligned.apk
 "$TOOLS/zipalign" -f -P 16 4 build/unaligned.apk build/bella.apk
 "$TOOLS/apksigner" sign --ks "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH" --ks-key-alias bella \

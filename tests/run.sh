@@ -5,11 +5,13 @@ GODOT=${GODOT:-godot}
 OUT=${1:-build/shots}
 mkdir -p "$OUT"
 python3 tools/validate_content.py || exit 1
-timeout 90 "$GODOT" --headless --path . --import > "$OUT/import.log" 2>&1
+timeout 180 "$GODOT" --headless --path . --import > "$OUT/import.log" 2>&1
 if grep -E "SCRIPT ERROR" -A1 "$OUT/import.log"; then exit 1; fi
-timeout 60 "$GODOT" --headless --path . res://tests/unit.tscn 2>&1 | grep -E "FAIL|checks|SCRIPT ERROR"
+timeout 60 "$GODOT" --headless --path . res://tests/unit.tscn > "$OUT/unit.log" 2>&1 || failed=1
+grep -E "FAIL|checks|SCRIPT ERROR" -A1 "$OUT/unit.log"
+grep -q " 0 failed" "$OUT/unit.log" || { echo "unit checks FAILED"; failed=1; }
 for level in 1 2 3; do
-	timeout 80 xvfb-run -a -s "-screen 0 1920x1200x24" "$GODOT" --path . --audio-driver Dummy --resolution 1920x1200 \
+	timeout 240 xvfb-run -a -s "-screen 0 1920x1200x24" "$GODOT" --path . --audio-driver Dummy --resolution 1920x1200 \
 		--fixed-fps 60 res://tests/playthrough.tscn -- level=$level out="$OUT" > "$OUT/level$level.log" 2>&1 &
 done
 wait

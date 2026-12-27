@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check all content: sources, capitals, references and assets. Exits with 1 on errors."""
-import json, sys
+import json, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -43,6 +43,14 @@ for name in ["bella_idle", "bella_wave", "bella_walk", "bella_cheer", "bella_thi
     check((ROOT / f"assets/images/{name}.webp").exists(), f"image {name} is missing")
 for name in ["tap", "shutter", "success", "try_again", "stamp", "fanfare"]:
     check((ROOT / f"assets/audio/sfx/{name}.ogg").exists(), f"sound {name} is missing")
+
+# Private things must never be committed.
+tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
+for path in tracked:
+    check(not re.search(r"\.(keystore|jks|apk)$|password\.txt$|^private_photos/", path), f"{path} must not be in the repository")
+# Both files carry the version; the tablet refuses updates without a matching, rising number.
+name = re.search(r'version/name="(.+)"', (ROOT / "export_presets.cfg").read_text()).group(1)
+check(f'config/version="{name}"' in (ROOT / "project.godot").read_text(), "version differs between export_presets.cfg and project.godot")
 
 print("\n".join(errors) or "content ok", f"\nstill placeholders: {', '.join(placeholders) or 'none'}")
 sys.exit(bool(errors))

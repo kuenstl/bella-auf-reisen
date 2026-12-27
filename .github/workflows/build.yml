@@ -1,0 +1,59 @@
+# Builds the signed APK. Starts only by hand or for a version tag such as v0.2.0,
+# never for pull requests, because it uses the signing key.
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
+  build:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare tag and game version
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(sed -n 's|^version/name="\(.*\)"|\1|p' export_presets.cfg)
+          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "::error::Tag $GITHUB_REF_NAME does not match game version $version"; exit 1; }
+      # No shared cache here: the signed build uses only freshly downloaded, checksummed tools.
+      - name: Install Godot
+        run: tools/install_godot.sh "$HOME/godot"
+      - name: Import pictures and sounds
+        run: '"$HOME/godot/godot" --headless --path . --import'
+      - name: Build and sign
+        env:
+          BELLA_KEYSTORE_BASE64: ${{ secrets.BELLA_KEYSTORE_BASE64 }}
+          BELLA_KEYSTORE_PASSWORD: ${{ secrets.BELLA_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$BELLA_KEYSTORE_BASE64" ] || [ -z "$BELLA_KEYSTORE_PASSWORD" ]; then
+            echo "::error::Add the secrets BELLA_KEYSTORE_BASE64 and BELLA_KEYSTORE_PASSWORD under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          umask 077
+          export BELLA_KEYS="$RUNNER_TEMP/keys"
+          mkdir -p "$BELLA_KEYS"
+          trap 'rm -rf "$BELLA_KEYS"' EXIT
+          printf '%s' "$BELLA_KEYSTORE_BASE64" | base64 -di > "$BELLA_KEYS/bella-release.keystore"
+          printf '%s' "$BELLA_KEYSTORE_PASSWORD" > "$BELLA_KEYS/password.txt"
+          GODOT="$HOME/godot/godot" JAVA_HOME="$JAVA_HOME_21_X64" tools/export_apk.sh
+      - name: Verify the APK
+        run: tools/verify_apk.sh build/bella.apk
+      - name: Keep the APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bella-apk
+          path: build/bella.apk
+          if-no-files-found: error
+          retention-days: 14
