@@ -64,12 +64,11 @@ func _picture(id: String) -> Control:
 	out.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	match id:
 		"oma":
-			var cover := UI.place(out, UI.panel(Color("7c2d2a"), 40), Rect2(220, 40, 500, 680))
+			UI.place(out, ArtView.new("oma"), Rect2(130, 20, 700, 740))
+		"reisepass":
+			var cover := UI.place(out, ArtView.new("reisepass"), Rect2(220, 20, 520, 720))
 			cover.rotation = 0.06
-			UI.place(cover, UI.label("Omas\nReisepass", 68, UI.GOLD), Rect2(20, 40, 460, 230))
-			var paw := StampView.new("", true, UI.GOLD)
-			paw.scale = Vector2(2, 2)
-			UI.place(cover, paw, Rect2(35, 270, 215, 200))
+			UI.place(cover, UI.label("Omas\nReisepass", 60, UI.GOLD), Rect2(40, 90, 400, 220))
 		"felder":
 			UI.place(out, UI.panel(Color("7c2d2a"), 40), Rect2(80, 0, 800, 760))
 			UI.place(out, UI.panel(UI.CARD, 24), Rect2(110, 25, 740, 710))

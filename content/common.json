@@ -8,8 +8,9 @@
   "levels": ["Kätzchen", "Katze", "Weltenbummlerin"],
   "story": [
     {"id": "hallo", "bella": "wave", "text": "Hallo! Ich bin Bella. Ich bin eine kleine Katze und sehr neugierig."},
-    {"id": "oma", "bella": "think", "text": "Schau, was ich gefunden habe: Das ist der alte Reisepass von meiner Oma!"},
-    {"id": "felder", "bella": "idle", "text": "Oma wollte alle neun Bundesländer von Österreich besuchen. Aber alle neun Felder sind noch leer."},
+    {"id": "oma", "bella": "idle", "text": "Das ist meine Oma. Sie wollte immer alle neun Bundesländer von Österreich besuchen."},
+    {"id": "reisepass", "bella": "think", "text": "Schau, was ich gefunden habe: Das ist ihr alter Reisepass!"},
+    {"id": "felder", "bella": "idle", "text": "Jedes Bundesland hat ein Feld für einen Stempel. Aber alle neun Felder sind noch leer."},
     {"id": "fotos", "bella": "cheer", "text": "Das machen wir jetzt für Oma! In jedem Bundesland machen wir Fotos. Dann bekommen wir einen Stempel."},
     {"id": "los", "bella": "wave", "text": "Hilfst du mir, alle Stempel zu sammeln? Zuerst fahren wir nach Wien!"}
   ],

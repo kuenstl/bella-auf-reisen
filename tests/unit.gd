@@ -139,7 +139,7 @@ func _objects() -> void:
 	var things: Array = land.objects.duplicate()
 	for p: Dictionary in land.places:
 		for i in p.spots.size():
-			for side in [FotoSafari.SMALL_SIZE, 220.0]:
+			for side in [FotoSafari.SMALL_SIZE, 290.0]:
 				things.append({"id": "%s spot %d" % [p.id, i], "rect": FotoSafari.spot_rect(p.spots[i], side)})
 	for o: Dictionary in things:
 		var r := FotoSafari.touch_rect(o)
@@ -148,7 +148,7 @@ func _objects() -> void:
 		for c: Rect2 in controls:
 			check(not c.has_point(r.get_center()), "%s is not hidden behind a control" % o.id)
 	for o: Dictionary in land.small_objects + land.odd_objects:
-		check(o.get("size", FotoSafari.SMALL_SIZE) <= 220, "%s fits the hiding spots" % o.id)
+		check(o.get("size", FotoSafari.SMALL_SIZE) <= 290, "%s fits the hiding spots" % o.id)
 	var spots := {}
 	var game := FotoSafari.new("wien")
 	for n in 200:

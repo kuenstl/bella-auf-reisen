@@ -355,7 +355,25 @@
       "id": "eiffelturm",
       "name": "Eiffelturm",
       "text": "Der Eiffelturm steht in Paris.",
-      "size": 220
+      "size": 290
+    },
+    {
+      "id": "freiheitsstatue",
+      "name": "Freiheitsstatue",
+      "text": "Die Freiheitsstatue steht in New York.",
+      "size": 290
+    },
+    {
+      "id": "bigben",
+      "name": "Big Ben",
+      "text": "Big Ben steht in London.",
+      "size": 290
+    },
+    {
+      "id": "schieferturm",
+      "name": "Schiefer Turm",
+      "text": "Der Schiefe Turm steht in Pisa. Das ist in Italien.",
+      "size": 290
     }
   ],
   "odd_prompt": "Was gehört nicht nach Wien?",
@@ -628,6 +646,11 @@
       "id": "sticker_lipizzaner",
       "fact": "lipizzaner",
       "name": "Lipizzaner"
+    },
+    {
+      "id": "sachertorte",
+      "fact": "sachertorte",
+      "name": "Sachertorte"
     }
   ],
   "lines": {
@@ -636,7 +659,7 @@
     "goal": "Resi wünscht sich Fotos von ihrer Stadt. Dafür bekommen wir den Stempel für Omas Reisepass!",
     "intro": "Hör gut zu, was Resi sehen will. Mit den Pfeilen gehen wir durch die Stadt.",
     "friend_again": "Resi freut sich, dass wir wieder da sind! Sie wünscht sich neue Fotos.",
-    "stamp": "Geschafft! Resi drückt den Stempel von Wien in Omas Reisepass.",
+    "stamp": "Geschafft! Resi drückt den Stempel von Wien in Omas Reisepass. Oma freut sich!",
     "stamp_again": "Geschafft! Resi sagt Danke für die schönen neuen Fotos."
   },
   "small_objects": [
@@ -672,6 +695,32 @@
       "size": 220,
       "prompt": "Zwei Lipizzaner machen einen Ausflug. Findest du sie?",
       "fact": "lipizzaner"
+    },
+    {
+      "id": "klein_sachertorte",
+      "art": "sachertorte",
+      "name": "Sachertorte",
+      "level_min": 1,
+      "prompt": "Bella hat Lust auf Süßes! Findest du die Sachertorte?",
+      "fact": "sachertorte"
+    },
+    {
+      "id": "klein_geige",
+      "art": "geige",
+      "name": "Geige",
+      "level_min": 1,
+      "size": 180,
+      "prompt": "Jemand hat eine Geige vergessen. Findest du sie?",
+      "fact": "strauss"
+    },
+    {
+      "id": "klein_panda",
+      "art": "panda",
+      "name": "Panda",
+      "level_min": 1,
+      "size": 180,
+      "prompt": "Ein kleiner Panda macht einen Ausflug. Findest du ihn?",
+      "fact": "panda"
     }
   ],
   "start_place": "platz",
@@ -727,7 +776,7 @@
         [400, 985],
         [1440, 1030],
         [1660, 1150],
-        [1790, 1010],
+        [1770, 1010],
         [650, 1010]
       ]
     },

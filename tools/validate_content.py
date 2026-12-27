@@ -48,7 +48,7 @@ for land_id in common["playable"]:
     for p in land["places"]:
         check((ROOT / f"assets/images/{p['scene']}.webp").exists(), f"scene {p['scene']} is missing")
         check(len(p["spots"]) >= 3, f"{land_id}/{p['id']}: needs at least 3 hiding spots")
-for name in ["bella_idle", "bella_wave", "bella_walk", "bella_cheer", "bella_think", "bella_sleep", "riesenrad", "taube", "zug", "map_background"]:
+for name in ["bella_idle", "bella_wave", "bella_walk", "bella_cheer", "bella_think", "bella_sleep", "oma", "reisepass", "riesenrad", "taube", "zug", "map_background"]:
     check((ROOT / f"assets/images/{name}.webp").exists(), f"image {name} is missing")
 for name in ["tap", "shutter", "success", "try_again", "stamp", "fanfare"]:
     check((ROOT / f"assets/audio/sfx/{name}.ogg").exists(), f"sound {name} is missing")

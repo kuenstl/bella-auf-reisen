@@ -41,6 +41,7 @@ func _ready() -> void:
 			UI.place(field, UI.label("?", 110, Color("cbb88f")), Rect2(0, 0, 325, 290))
 		i += 1
 	UI.place(self, _bubble, Rect2(30, 850, 1240, 330))
+	UI.place(self, ArtView.new("oma"), Rect2(1310, 850, 330, 330))
 	UI.place(self, IconButton.new("home", main.show_map), Rect2(1690, 990, 180, 180))
 	if _land == "":
 		_bubble.pose("idle")
