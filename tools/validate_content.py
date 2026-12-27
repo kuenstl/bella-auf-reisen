@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Check all content: sources, capitals, references and assets. Exits with 1 on errors."""
+import json, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CAPITALS = {"burgenland": "Eisenstadt", "kaernten": "Klagenfurt am Wörthersee", "niederoesterreich": "St. Pölten",
+            "oberoesterreich": "Linz", "salzburg": "Salzburg", "steiermark": "Graz", "tirol": "Innsbruck",
+            "vorarlberg": "Bregenz", "wien": "Wien"}
+errors, placeholders = [], []
+common = json.loads((ROOT / "content/common.json").read_text())
+
+
+def check(ok, message):
+    if not ok:
+        errors.append(message)
+
+
+def image(name):
+    if not (ROOT / f"assets/images/{name}.webp").exists():
+        placeholders.append(name)
+        drawn = f'"{name}": _' in (ROOT / "core/art_view.gd").read_text()
+        check(drawn, f"image {name}: neither a file nor a placeholder drawing")
+
+
+check(set(common["laender"]) == set(CAPITALS), "common.json must list all nine Bundesländer")
+for land_id in common["playable"]:
+    land = json.loads((ROOT / f"content/{land_id}.json").read_text())
+    facts = {f["id"] for f in land["facts"]}
+    check(land["capital"] == CAPITALS[land_id], f"{land_id}: wrong capital {land['capital']}")
+    for f in land["facts"]:
+        check(f.get("source", "").startswith("https://") and f.get("verified"), f"{land_id}/{f['id']}: no source or date")
+    for x in land["objects"] + land["questions"] + land["stickers"]:
+        check(x["fact"] in facts, f"{land_id}/{x['id']}: unknown fact {x['fact']}")
+    for q in land["questions"]:
+        check(0 <= q["answer"] < len(q["options"]) and len(set(q["options"])) == len(q["options"]), f"{q['id']}: bad options")
+    ids = [x["id"] for k in ("objects", "odd_objects", "questions", "stickers") for x in land[k]]
+    check(len(ids) == len(set(ids)), f"{land_id}: duplicate ids")
+    for x in land["objects"] + land["odd_objects"] + land["stickers"]:
+        if x.get("layer") != "painted":
+            image(x["id"])
+for name in ["bella_idle", "bella_wave", "bella_walk", "bella_cheer", "bella_think", "bella_sleep", "wien_scene", "wien_scene_front"]:
+    check((ROOT / f"assets/images/{name}.webp").exists(), f"image {name} is missing")
+for name in ["tap", "shutter", "success", "try_again", "stamp", "fanfare"]:
+    check((ROOT / f"assets/audio/sfx/{name}.ogg").exists(), f"sound {name} is missing")
+
+print("\n".join(errors) or "content ok", f"\nstill placeholders: {', '.join(placeholders) or 'none'}")
+sys.exit(bool(errors))

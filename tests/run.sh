@@ -1,0 +1,20 @@
+#!/bin/sh
+# Runs every check. Usage: GODOT=/path/to/godot tests/run.sh [screenshot folder]
+cd "$(dirname "$0")/.." || exit 1
+GODOT=${GODOT:-godot}
+OUT=${1:-build/shots}
+mkdir -p "$OUT"
+python3 tools/validate_content.py || exit 1
+timeout 90 "$GODOT" --headless --path . --import > "$OUT/import.log" 2>&1
+if grep -E "SCRIPT ERROR" -A1 "$OUT/import.log"; then exit 1; fi
+timeout 60 "$GODOT" --headless --path . res://tests/unit.tscn 2>&1 | grep -E "FAIL|checks|SCRIPT ERROR"
+for level in 1 2 3; do
+	timeout 80 xvfb-run -a -s "-screen 0 1920x1200x24" "$GODOT" --path . --audio-driver Dummy --resolution 1920x1200 \
+		--fixed-fps 60 res://tests/playthrough.tscn -- level=$level out="$OUT" > "$OUT/level$level.log" 2>&1 &
+done
+wait
+for level in 1 2 3; do
+	grep -E "SCRIPT ERROR|PROBLEM" -A2 "$OUT/level$level.log"
+	grep "0 problems" "$OUT/level$level.log" || { echo "level $level FAILED"; failed=1; }
+done
+exit ${failed:-0}

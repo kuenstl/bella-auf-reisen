@@ -22,9 +22,9 @@
     {"id": "fiaker", "fact": "fiaker", "name": "Fiaker", "prompt": "Mach ein Foto vom Fiaker!", "level_min": 2, "layer": "painted", "rect": [1110, 745, 265, 165]}
   ],
   "odd_objects": [
-    {"id": "iglu", "name": "Iglu", "text": "Genau! Ein Iglu aus Schnee gehört nicht nach Wien.", "layer": "front", "rect": [1290, 1030, 220, 150]},
-    {"id": "pyramide", "name": "Pyramide", "text": "Genau! Die Pyramiden stehen in Ägypten.", "layer": "front", "rect": [640, 960, 220, 170]},
-    {"id": "eiffelturm", "name": "Eiffelturm", "text": "Genau! Der Eiffelturm steht in Paris.", "layer": "back", "rect": [1180, 60, 150, 400]}
+    {"id": "iglu", "name": "Iglu", "text": "Ein Iglu aus Schnee gehört nicht nach Wien.", "layer": "front", "rect": [1290, 1030, 220, 150]},
+    {"id": "pyramide", "name": "Pyramide", "text": "Die Pyramiden stehen in Ägypten.", "layer": "front", "rect": [1270, 1000, 230, 170]},
+    {"id": "eiffelturm", "name": "Eiffelturm", "text": "Der Eiffelturm steht in Paris.", "layer": "back", "rect": [1180, 60, 150, 400]}
   ],
   "odd_prompt": "Was gehört nicht nach Wien?",
   "questions": [

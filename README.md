@@ -1,1 +1,44 @@
-# bella-auf-reisen
+# Bellas Österreich-Reise
+
+An offline learning game about the nine Austrian Bundesländer for Volksschule children (ages 6–10), made for the Samsung Galaxy Tab A11+. Bella, a black-and-white kitten, collects passport stamps on a journey across Austria.
+
+**Status:** prototype with one playable Bundesland (Wien, photo safari). No internet permission, no ads, no accounts, no data collection.
+
+## Structure
+| Folder | Content |
+|---|---|
+| `content/` | Facts (each with a source), questions, spoken lines, map outline |
+| `core/` | Content, save file, difficulty rules, speech, shared controls |
+| `scenes/` | Map, passport, settings, break screen |
+| `minigames/` | `minigame_base.gd` holds the shared flow; each minigame adds its mechanic |
+| `tools/` | Image generation, sprite cutting, map, sounds, content check, APK export |
+| `art_raw/` | Every generated image and the cost log `ledger.jsonl` |
+
+## Commands
+```sh
+GODOT=/path/to/godot tests/run.sh          # content check, unit checks, robot playthrough at 3 levels
+python3 tools/gen_images.py --status       # estimated spend so far
+python3 tools/build_sprites.py             # raw images -> game images
+GODOT=... ANDROID_HOME=... JAVA_HOME=... BELLA_KEYS=... tools/export_apk.sh
+```
+Needs Godot 4.7.2 with Android export templates, Android SDK 36, JDK 21, Python with Pillow and NumPy, ffmpeg.
+
+`BELLA_KEYS` is a folder with `bella-release.keystore` and `password.txt`. They are never committed. Updates only install over an existing version if they are signed with the same key.
+
+## Replacing pictures and voices
+- An image is used as soon as `assets/images/<id>.webp` exists. Until then `core/art_view.gd` draws a placeholder.
+- A recorded line is used as soon as `assets/audio/voice/<id>.ogg` exists. Until then the tablet's own German voice reads the text.
+
+## Difficulty rules
+- Two errors in a row on a task: a hint appears.
+- Three tasks in a row solved at the first try: one level up in the next round.
+- Two hints in one round: one level down in the next round.
+- Missed tasks come back first in the next round.
+
+## Before publishing
+The pictures were made with the Gemini API. Its terms bar use in apps aimed at under-18s, and it is unresolved whether that covers pictures made beforehand. Get a written answer from Google or replace the pictures before any public release.
+
+## Credits
+- Borders: Flooh Perlot, based on Statistik Austria (data.statistik.gv.at), CC BY 4.0, simplified: https://github.com/ginseng666/GeoJSON-TopoJSON-Austria
+- Font: Andika, SIL Open Font License 1.1 (`assets/fonts/OFL.txt`)
+- Engine: Godot, MIT license
