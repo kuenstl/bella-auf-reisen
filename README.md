@@ -28,6 +28,7 @@ Needs Godot 4.7.2 with Android export templates, Android SDK 36, JDK 21, Python 
 ## Automatic checks and builds
 - **Check** runs for every pull request and every change on `main`: content, rules, and a robot playthrough of all levels. Its screenshots are attached to the run.
 - **Build APK** makes the signed APK. Start it under Actions > Build APK > Run workflow, or push a tag such as `v0.2.0`. The APK is attached to the run for 14 days.
+- **Web preview** publishes the game as a public website on GitHub Pages, at https://kuenstl.github.io/bella-auf-reisen/. It only runs when started by hand under Actions > Web preview > Run workflow. Once before the first run: Settings > Pages > Source > GitHub Actions. To take the site down: Settings > Pages > Unpublish site.
 
 The build needs two repository secrets: `BELLA_KEYSTORE_BASE64` (the keystore as Base64 text) and `BELLA_KEYSTORE_PASSWORD`. While the repository is public, any signed-in GitHub user can download the attached files.
 
@@ -36,6 +37,12 @@ For a new version, raise `version/code` and `version/name` in `export_presets.cf
 ## Replacing pictures and voices
 - All pictures for Wien are final. An image is used as soon as `assets/images/<id>.webp` exists. Until then `core/art_view.gd` draws a placeholder.
 - A recorded line is used as soon as `assets/audio/voice/<id>.ogg` exists. Until then the tablet's own German voice reads the text.
+- The Austrian computer voice Ingrid (Azure Speech) reads all lines. After changing a text, run this again; it only makes new or changed lines and never overwrites your own recordings. The content check fails if a recording says an old text; `--clean` deletes such files. `--list` shows all ids and texts without sending anything.
+
+```sh
+az login
+AZURE_SPEECH_ID=<resource id> AZURE_SPEECH_REGION=swedencentral python3 tools/make_voices.py
+```
 
 ## Difficulty rules
 - Two errors in a row on a task: a hint appears.

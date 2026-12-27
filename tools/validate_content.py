@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check all content: sources, capitals, references and assets. Exits with 1 on errors."""
 import json, re, subprocess, sys
+import make_voices
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -52,6 +53,10 @@ for name in ["bella_idle", "bella_wave", "bella_walk", "bella_cheer", "bella_thi
 for name in ["tap", "shutter", "success", "try_again", "stamp", "fanfare"]:
     check((ROOT / f"assets/audio/sfx/{name}.ogg").exists(), f"sound {name} is missing")
 
+for name in make_voices.outdated():
+    check(False, f"recording {name}.ogg says an old text: run tools/make_voices.py, or with --clean to delete it")
+silent = [name for name in make_voices.lines() if not (make_voices.OUT / f"{name}.ogg").exists()]
+
 # Private things must never be committed.
 tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
 for path in tracked:
@@ -61,4 +66,5 @@ name = re.search(r'version/name="(.+)"', (ROOT / "export_presets.cfg").read_text
 check(f'config/version="{name}"' in (ROOT / "project.godot").read_text(), "version differs between export_presets.cfg and project.godot")
 
 print("\n".join(errors) or "content ok", f"\nstill placeholders: {', '.join(placeholders) or 'none'}")
+print(f"lines without a recording, read by the tablet's own voice: {len(silent)}")
 sys.exit(bool(errors))

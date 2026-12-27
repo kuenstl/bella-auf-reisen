@@ -96,7 +96,7 @@ func _show_card(sticker: Dictionary, is_new := false) -> void:
 	if is_new:
 		Sound.play("fanfare")
 		text = "%s %s" % [Content.line("sticker"), text]
-	Sound.say(("new_" if is_new else "fact_") + sticker.fact, text)
+	Sound.say(("new_" if is_new else "card_") + sticker.fact, text)
 
 
 func _close_card() -> void:

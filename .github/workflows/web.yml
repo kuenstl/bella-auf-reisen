@@ -1,0 +1,59 @@
+# Publishes the game as a public website on GitHub Pages.
+# Starts only by hand, only from main, and never sees the signing key.
+# Needs once: Settings > Pages > Source > GitHub Actions.
+name: Web preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/check.yml
+
+  build:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Godot
+        run: tools/install_godot.sh "$HOME/godot"
+      - name: Import pictures and sounds
+        run: '"$HOME/godot/godot" --headless --path . --import'
+      - name: Build the website
+        run: |
+          mkdir -p build/web
+          "$HOME/godot/godot" --headless --path . --export-release Web build/web/index.html
+          for file in index.html index.js index.wasm index.pck; do
+            [ -s "build/web/$file" ] || { echo "::error::$file is missing"; exit 1; }
+          done
+          grep -q 'name="robots" content="noindex' build/web/index.html || { echo "::error::noindex is missing"; exit 1; }
+      - name: Hand over to GitHub Pages
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: build/web
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

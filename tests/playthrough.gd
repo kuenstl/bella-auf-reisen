@@ -175,6 +175,12 @@ func _run() -> void:
 	await wait(1)
 	expect(Sound.last_id == "stamp_again_wien", "no second stamp is promised")
 	await shot("36_stamp_again")
+	main._go(StartScreen.new())  # Used in the browser only.
+	await wait(0.5)
+	await shot("39_start")
+	await tap_control(find_button(main.screen, "play"))
+	await wait(0.5)
+	expect(main.screen is MapScreen, "start button opens the map")
 	main._go(SleepScreen.new())
 	await wait(0.5)
 	await shot("40_sleep")
