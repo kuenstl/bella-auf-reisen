@@ -24,7 +24,7 @@ func _init(land_id: String) -> void:
 
 
 func _ready() -> void:
-	tasks = Tasks.build(land, level, Save.data.missed, rng)
+	tasks = Tasks.build(land, level, Save.data.missed, Save.data.seen, rng)
 	_build_world()
 	UI.place(self, bubble, Rect2(20, 860, 1190, 330))
 	UI.place(self, IconButton.new("home", main.show_map), Rect2(24, 24, 144, 144))
@@ -33,8 +33,9 @@ func _ready() -> void:
 	bubble.pose("wave")
 	var friend := UI.place(self, ArtView.new(land.friend), Rect2(1240, 850, 260, 320)) as Control
 	UI.pop_in(friend)
-	await say("friend_" + land.id, land.lines.friend)
-	await say("intro_" + land.id, land.lines.intro)
+	# The whole story only until the stamp is earned. After that a short hello is enough.
+	for line: String in (["friend_again"] if land.id in Save.data.stamps else ["friend", "goal", "intro"]):
+		await say("%s_%s" % [line, land.id], land.lines[line])
 	var leave := create_tween()
 	leave.tween_property(friend, "position:x", 2000.0, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	leave.tween_callback(friend.queue_free)
@@ -56,6 +57,8 @@ func next_task() -> void:
 		_finish()
 		return
 	bubble.pose("idle")
+	Save.mark_seen(current().id)
+	Save.save_game()  # So the next visit brings new tasks even after leaving early.
 	_start_task(current())
 	Sound.say("task_" + current().id, current().prompt)
 	accepting = true
@@ -86,7 +89,7 @@ func right(id: String, text: String) -> void:
 
 
 func _finish() -> void:
-	Save.add_unique("stamps", land.id)
+	var is_new := Save.add_unique("stamps", land.id)
 	var sticker := ""
 	for s: Dictionary in land.stickers:
 		if Save.add_unique("stickers", s.id):
@@ -100,7 +103,7 @@ func _finish() -> void:
 	Sound.play("fanfare")
 	if up:
 		await say("level_up", Content.line("level_up"))
-	main.show_passport(land.id, sticker)
+	main.show_passport(land.id, is_new, sticker)
 
 
 func _build_world() -> void:

@@ -55,17 +55,9 @@
   "text": "Super! Ein Iglu aus Schnee gehört nicht nach Wien.",
   "sha256": "3d15f4248091ef8a0d1f66f4215f70fb42ae541c37d20804b8a41d584de01001"
  },
- "found_klein_poldi": {
-  "text": "Super! Da ist Poldi ja!",
-  "sha256": "441bf3709d7cd8097ac133a83e49bd0aec47b9cb40fe4d9a9de181cf53088507"
- },
  "found_pyramide": {
   "text": "Super! Die Pyramiden stehen in Ägypten.",
   "sha256": "f630d707098a63e9bd47c7e87419c0ec4fb0663f42475df43a56b9a99a9d824d"
- },
- "friend_wien": {
-  "text": "Das ist Poldi, die Taube. Poldi zeigt uns die Stadt!",
-  "sha256": "37ee28e63d5e1ce91bb3f9c4fb0eaac4511ba76e718df72726afeaa83cff11ef"
  },
  "hint": {
   "text": "Ich helfe dir. Schau, wo es leuchtet!",
@@ -78,10 +70,6 @@
  "hint_choice": {
   "text": "Ich helfe dir. Jetzt sind es weniger Antworten.",
   "sha256": "01678fa30a4db312437aae5a218d5854604f32ae9c322f0b303466fb0ef7f3ca"
- },
- "intro_wien": {
-  "text": "Wir machen eine Foto-Safari durch Wien. Mit den Pfeilen gehen wir weiter!",
-  "sha256": "f02b9595a9329e27e28f91080667a5f0719268a5c7ec5fc1ce327c3e37151c27"
  },
  "is_eiffelturm": {
   "text": "Eiffelturm: Fast! Versuch es noch einmal.",
@@ -98,10 +86,6 @@
  "is_iglu": {
   "text": "Iglu: Fast! Versuch es noch einmal.",
   "sha256": "216a8c328a32d76842245d2d9651554f0713f752c40fd6432d711d8af4e59434"
- },
- "is_klein_poldi": {
-  "text": "Poldi: Fast! Versuch es noch einmal.",
-  "sha256": "bb8b50e4fa226b0d7692c83477493897dd8e625e300125c30b2e6551c03fe60b"
  },
  "is_klein_schneekugel": {
   "text": "Schneekugel: Fast! Versuch es noch einmal.",
@@ -147,10 +131,6 @@
   "text": "Hier ist es nicht. Schau noch einmal!",
   "sha256": "c86ab9e8ecdc950bf6357ab3edc9a06cfe24105d266ef7af90f5554459f90f10"
  },
- "passport": {
-  "text": "Das ist dein Reisepass.",
-  "sha256": "12f2b08de96fc8464ac8fa9a7cdd429d7ad200d786887458776fd9c67f9417ec"
- },
  "place_platz_eiffelturm": {
   "text": "Das ist ein Platz in Wien. Was gehört nicht nach Wien?",
   "sha256": "14027db1985f2c195e72d6dfc7010045695997748a011146c7b91c71f73949ee"
@@ -166,10 +146,6 @@
  "place_platz_iglu": {
   "text": "Das ist ein Platz in Wien. Was gehört nicht nach Wien?",
   "sha256": "14027db1985f2c195e72d6dfc7010045695997748a011146c7b91c71f73949ee"
- },
- "place_platz_klein_poldi": {
-  "text": "Das ist ein Platz in Wien. Poldi hat sich versteckt. Findest du die Taube?",
-  "sha256": "55bb0c7f6a74a76c2b99e5ade7bf4c649336d1446dfd3ddf7dcdacec4461586e"
  },
  "place_platz_klein_schneekugel": {
   "text": "Das ist ein Platz in Wien. Jemand hat eine Schneekugel verloren. Findest du sie?",
@@ -207,10 +183,6 @@
   "text": "Das ist der Prater. Was gehört nicht nach Wien?",
   "sha256": "ab09be27ff60eac1702daef68e6f5365305e463883b64c6b2a745ab42ce57f39"
  },
- "place_prater_klein_poldi": {
-  "text": "Das ist der Prater. Poldi hat sich versteckt. Findest du die Taube?",
-  "sha256": "26bb1051c5a3047d4814cf1ffa8554e1c35aeb19d2ba62327ee06412537547bc"
- },
  "place_prater_klein_schneekugel": {
   "text": "Das ist der Prater. Jemand hat eine Schneekugel verloren. Findest du sie?",
   "sha256": "8ee747ee8fd531fb5ab0bd3322972fa181123c1a76c726cc0ff7ef7e1d2d8c36"
@@ -246,10 +218,6 @@
  "place_schoenbrunn_iglu": {
   "text": "Das ist der Garten vom Schloss Schönbrunn. Was gehört nicht nach Wien?",
   "sha256": "ef12520457dfc7b905b08bd3999c5a6a63c8faf40cf788c2843b1ac4e15ea64e"
- },
- "place_schoenbrunn_klein_poldi": {
-  "text": "Das ist der Garten vom Schloss Schönbrunn. Poldi hat sich versteckt. Findest du die Taube?",
-  "sha256": "cab27b6b630f5ddc056a5c9792531af4b8113dee197fc8c518072fee88cf0841"
  },
  "place_schoenbrunn_klein_schneekugel": {
   "text": "Das ist der Garten vom Schloss Schönbrunn. Jemand hat eine Schneekugel verloren. Findest du sie?",
@@ -287,10 +255,6 @@
   "text": "Das ist der Stephansplatz. Was gehört nicht nach Wien?",
   "sha256": "ddb8468857c3451a47be429e9a203dcb7ee02ab7b85e09b19201173f5ab5d6af"
  },
- "place_stephansplatz_klein_poldi": {
-  "text": "Das ist der Stephansplatz. Poldi hat sich versteckt. Findest du die Taube?",
-  "sha256": "39b5109e325d1e0d29ecbde83205ebdbe6d4a0eb68950464a02a9e455562c527"
- },
  "place_stephansplatz_klein_schneekugel": {
   "text": "Das ist der Stephansplatz. Jemand hat eine Schneekugel verloren. Findest du sie?",
   "sha256": "e65b580a2a23fddcf1ce1efa6edfbcabb704c3bb76ff31bbf3920d2b0fb89710"
@@ -326,10 +290,6 @@
  "place_tiergarten_iglu": {
   "text": "Das ist der Tiergarten Schönbrunn. Was gehört nicht nach Wien?",
   "sha256": "e3207e4612c9ecdbf47426019c69b1035fbb2a204fe3d4327d17e939b9658db1"
- },
- "place_tiergarten_klein_poldi": {
-  "text": "Das ist der Tiergarten Schönbrunn. Poldi hat sich versteckt. Findest du die Taube?",
-  "sha256": "595d130196bd4502b57b468b74d78a5eb1bc1eb7ee1798e13c5d95016efff586"
  },
  "place_tiergarten_klein_schneekugel": {
   "text": "Das ist der Tiergarten Schönbrunn. Jemand hat eine Schneekugel verloren. Findest du sie?",
@@ -387,10 +347,6 @@
   "text": "Vorarlberg! Da fahren wir bald hin!",
   "sha256": "fed4256f24b23b50200fb5356554ee914f16102df66eb1565da0cfa8b6d3f9df"
  },
- "stamp": {
-  "text": "Geschafft! Du bekommst einen Stempel in deinen Reisepass.",
-  "sha256": "30a52558717fe86fca07a1f7f551f0a0f80f8d30696ba0a87963355d947f9b87"
- },
  "task_eiffelturm": {
   "text": "Was gehört nicht nach Wien?",
   "sha256": "4bc300b6185192554166b93ace8f7eb063691283aae57be6a9fb13d2cc6bfa57"
@@ -406,10 +362,6 @@
  "task_iglu": {
   "text": "Was gehört nicht nach Wien?",
   "sha256": "4bc300b6185192554166b93ace8f7eb063691283aae57be6a9fb13d2cc6bfa57"
- },
- "task_klein_poldi": {
-  "text": "Poldi hat sich versteckt. Findest du die Taube?",
-  "sha256": "12fc798c44489b4c277eeec856883449c9cc6ebf6b61db71ff459f6a50c1fc0b"
  },
  "task_klein_schneekugel": {
   "text": "Jemand hat eine Schneekugel verloren. Findest du sie?",
@@ -450,13 +402,5 @@
  "try_again": {
   "text": "Fast! Versuch es noch einmal.",
   "sha256": "72d1dfecc8b49495395c7295ed62af4bea20128170629687f7fd6cca4677a079"
- },
- "welcome": {
-  "text": "Hallo! Ich bin Bella. Komm, wir reisen durch Österreich! Tippe auf Wien!",
-  "sha256": "d2dfd37c31e0952d121b54c343d8e334503e3916c1bffad0a6800a97b0462aa0"
- },
- "welcome_back": {
-  "text": "Schön, dass du wieder da bist! Wohin fahren wir?",
-  "sha256": "87b7d648c3d96d73b05ffb4b901ceaa8c7a570040a9f6a3c36596981f7bbf4dd"
  }
 }

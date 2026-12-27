@@ -30,15 +30,22 @@ func _go(next: Control) -> void:
 
 
 func show_map() -> void:
-	if Time.get_ticks_msec() / 60000.0 >= _break_at:
+	if not Save.data.story:
+		show_story()
+	elif Time.get_ticks_msec() / 60000.0 >= _break_at:
 		_reset_break()
 		_go(SleepScreen.new())
 	else:
 		_go(MapScreen.new())
 
 
-func show_passport(new_stamp := "", new_sticker := "") -> void:
-	_go(PassportScreen.new(new_stamp, new_sticker))
+func show_story() -> void:
+	_go(StoryScreen.new())
+
+
+## After a round: `land` is where we were, `is_new` whether this is its first stamp.
+func show_passport(land := "", is_new := false, new_sticker := "") -> void:
+	_go(PassportScreen.new(land, is_new, new_sticker))
 
 
 func show_settings() -> void:

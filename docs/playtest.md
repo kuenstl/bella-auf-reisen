@@ -10,14 +10,16 @@ Höchstens 20 Minuten, ein Elternteil ist dabei. Nur beobachten, nicht helfen. K
 **Beim Spielen beobachten**
 | Frage | Notiz |
 |---|---|
+| Kann es nach dem Anfang sagen, warum Bella reist und was in den Reisepass kommt? | |
 | Findet das Kind Wien auf der Karte ohne Hilfe? | |
 | Versteht es die gesprochene Aufgabe? | |
 | Wo tippt es daneben oder zögert? | |
 | Versteht es die Pfeile und findet es die fünf Orte? | |
-| Findet es die kleinen Dinge (Poldi, Schneekugel)? | |
+| Findet es die kleinen Dinge (Resi, Schneekugel)? | |
 | Helfen der gelbe Kreis und der leuchtende Pfeil? | |
 | Was sagt es zu Bella? | |
 | Will es noch einmal spielen? | |
+| Findet es beim zweiten und dritten Besuch genug Neues? | |
 
 **Eine Woche später fragen**
 1. Wo steht das Riesenrad?

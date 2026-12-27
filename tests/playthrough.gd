@@ -87,6 +87,8 @@ func _check_layout(id: String) -> void:
 
 func _run() -> void:
 	await wait(1.5)
+	await _read_story()
+	await wait(1.5)
 	await shot("01_map")
 	var map: MapScreen = main.screen
 	await tap(map.pin("tirol"))
@@ -99,12 +101,15 @@ func _run() -> void:
 	expect(main.screen is FotoSafari, "tapping Wien starts the game")
 	var game: FotoSafari = main.screen
 	await wait(Sound.duration(game.land.lines.arrival))
+	expect(Sound.last_id == "friend_wien", "Resi is introduced")
 	await shot("04_friend")
 	for n in game.tasks.size():
 		if not game.accepting:
 			await game.task_ready
 		await wait(1.2)
 		var task := game.current()
+		# A pyramid must not stand around while the child looks for something else.
+		expect(game._hidden.get("id", "") == (task.id if task.type != "choice" and task.object.has("hidden") else ""), "only the thing asked for is hidden")
 		await shot("1%d_%s_%s" % [n, task.type, task.id])
 		if n == 1:
 			await _visit_everything(game)
@@ -130,6 +135,7 @@ func _run() -> void:
 		if n <= 1 or task.type != "find":
 			await shot("1%d_found" % n)
 		expect(not game.accepting, "task %s was solved" % task.id)
+		expect(task.id in Save.data.seen, "task %s is remembered" % task.id)
 	while not main.screen is PassportScreen:
 		await wait(0.5)
 	await wait(1.5)
@@ -143,6 +149,7 @@ func _run() -> void:
 	await tap_control(find_button(main.screen, "home"))
 	await wait(1)
 	expect(main.screen is MapScreen, "back on the map")
+	expect(Sound.last_id == "welcome_back", "Bella knows about the first stamp")
 	await shot("23_map_done")
 	await tap_control(find_button(main.screen, "gear"))
 	await wait(0.5)
@@ -158,6 +165,16 @@ func _run() -> void:
 		await shot("32_" + page.left(4))
 		s._show_settings()
 		await wait(0.2)
+	# A second visit greets shortly, gives no second stamp, and says so.
+	main.play("wien")
+	game = main.screen
+	await wait(Sound.duration(game.land.lines.arrival) + 1)
+	expect(Sound.last_id == "friend_again_wien", "short hello on the second visit")
+	await shot("35_again")
+	main.show_passport("wien", false, "")
+	await wait(1)
+	expect(Sound.last_id == "stamp_again_wien", "no second stamp is promised")
+	await shot("36_stamp_again")
 	main._go(StartScreen.new())  # Used in the browser only.
 	await wait(0.5)
 	await shot("39_start")
@@ -170,6 +187,25 @@ func _run() -> void:
 	DirAccess.remove_absolute(Save.path)
 	print("playthrough level %d done, %d problems" % [level, problems])
 	get_tree().quit(1 if problems else 0)
+
+
+## Turn every page of the opening, once back, and on to the map.
+func _read_story() -> void:
+	expect(main.screen is StoryScreen, "the game starts with the story")
+	var story: StoryScreen = main.screen
+	for i in Content.common.story.size():
+		await wait(0.6)
+		expect(story.page == i, "story page %d" % i)
+		expect(Sound.last_id == "story_" + Content.common.story[i].id, "story page %d is spoken" % i)
+		await shot("00_story_%d" % i)
+		if i == 1:
+			await tap_control(story._back)
+			await wait(0.3)
+			expect(story.page == 0 and not story._back.visible, "a page back")
+			await tap_control(story._next)
+			await wait(0.3)
+		await tap_control(story._next)
+	expect(main.screen is MapScreen, "the story leads to the map")
 
 
 ## Follow the arrows to the thing, exactly as a child would.

@@ -6,9 +6,17 @@
   },
   "playable": ["wien"],
   "levels": ["Kätzchen", "Katze", "Weltenbummlerin"],
+  "story": [
+    {"id": "hallo", "bella": "wave", "text": "Hallo! Ich bin Bella. Ich bin eine kleine Katze und sehr neugierig."},
+    {"id": "oma", "bella": "idle", "text": "Das ist meine Oma. Sie wollte immer alle neun Bundesländer von Österreich besuchen."},
+    {"id": "reisepass", "bella": "think", "text": "Schau, was ich gefunden habe: Das ist ihr alter Reisepass!"},
+    {"id": "felder", "bella": "idle", "text": "Jedes Bundesland hat ein Feld für einen Stempel. Aber alle neun Felder sind noch leer."},
+    {"id": "fotos", "bella": "cheer", "text": "Das machen wir jetzt für Oma! In jedem Bundesland machen wir Fotos. Dann bekommen wir einen Stempel."},
+    {"id": "los", "bella": "wave", "text": "Hilfst du mir, alle Stempel zu sammeln? Zuerst fahren wir nach Wien!"}
+  ],
   "lines": {
-    "welcome": "Hallo! Ich bin Bella. Komm, wir reisen durch Österreich! Tippe auf Wien!",
-    "welcome_back": "Schön, dass du wieder da bist! Wohin fahren wir?",
+    "first_stamp": "Tippe auf Wien! Dort holen wir den ersten Stempel für Omas Reisepass.",
+    "welcome_back": "Der erste Stempel ist schon im Reisepass! In Wien gibt es noch viel mehr zu entdecken.",
     "travel": "Alle einsteigen! Wir fahren nach %s!",
     "coming_soon": "Da fahren wir bald hin!",
     "try_again": "Fast! Versuch es noch einmal.",
@@ -18,9 +26,8 @@
     "hint_arrow": "Ich helfe dir. Folge dem Pfeil, der leuchtet!",
     "hint_choice": "Ich helfe dir. Jetzt sind es weniger Antworten.",
     "found": "Super!",
-    "stamp": "Geschafft! Du bekommst einen Stempel in deinen Reisepass.",
     "sticker": "Und hier ist ein Sticker für dich!",
-    "passport": "Das ist dein Reisepass.",
+    "passport": "Das ist Omas Reisepass. Wir sammeln neun Stempel, einen aus jedem Bundesland.",
     "sleep": "Uff, Bella ist müde. Machen wir eine Pause?",
     "level_up": "Du bist richtig gut! Beim nächsten Mal wird es ein bisschen schwerer."
   }

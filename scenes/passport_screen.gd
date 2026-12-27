@@ -1,16 +1,18 @@
 class_name PassportScreen
 extends Control
-## Grandmother's Reisepass: nine stamp fields on the left, stickers on the right.
+## Oma's Reisepass: nine stamp fields on the left, stickers on the right.
 
 var main: Node
-var _new_stamp: String
+var _land: String  ## Where the round was played. Empty if opened from the map.
+var _is_new: bool
 var _new_sticker: String
 var _bubble := Bubble.new(1240)
 var _card: Panel
 
 
-func _init(new_stamp := "", new_sticker := "") -> void:
-	_new_stamp = new_stamp
+func _init(land := "", is_new := false, new_sticker := "") -> void:
+	_land = land
+	_is_new = is_new
 	_new_sticker = new_sticker
 
 
@@ -18,16 +20,12 @@ func _ready() -> void:
 	UI.place(self, UI.panel(Color("7c2d2a"), 40), Rect2(210, 30, 1500, 800))
 	UI.place(self, UI.panel(UI.CARD, 24), Rect2(240, 55, 725, 750))
 	UI.place(self, UI.panel(UI.CARD, 24), Rect2(955, 55, 725, 750))
-	UI.place(self, UI.label("Reisepass", 52, UI.RED), Rect2(240, 60, 725, 96))
+	UI.place(self, UI.label("Omas Reisepass", 52, UI.RED), Rect2(240, 60, 725, 96))
 	UI.place(self, UI.label("Sticker", 52, UI.RED), Rect2(955, 60, 725, 96))
+	var fields := add_stamps(self, Vector2(265, 155), Save.data.stamps)
+	if _is_new:
+		_animate_stamp(fields[_land])
 	var i := 0
-	for land: String in Content.common.laender:
-		var stamp := StampView.new(Content.common.laender[land], land in Save.data.stamps)
-		UI.place(self, stamp, Rect2(265 + (i % 3) * 228, 155 + (i / 3) * 212, 215, 200))
-		if land == _new_stamp:
-			_animate_stamp(stamp)
-		i += 1
-	i = 0
 	for sticker: Dictionary in Content.laender.wien.stickers:
 		var field := UI.panel(Color("f3e8cc"), 30)
 		UI.place(self, field, Rect2(985 + (i % 2) * 340, 165 + (i / 2) * 310, 325, 290))
@@ -43,18 +41,31 @@ func _ready() -> void:
 			UI.place(field, UI.label("?", 110, Color("cbb88f")), Rect2(0, 0, 325, 290))
 		i += 1
 	UI.place(self, _bubble, Rect2(30, 850, 1240, 330))
+	UI.place(self, ArtView.new("oma"), Rect2(1310, 850, 330, 330))
 	UI.place(self, IconButton.new("home", main.show_map), Rect2(1690, 990, 180, 180))
-	if _new_stamp == "":
+	if _land == "":
 		_bubble.pose("idle")
 		Sound.say("passport", Content.line("passport"))
 		return
 	_bubble.pose("cheer")
-	Sound.say("stamp", Content.line("stamp"))
+	var line := "stamp" if _is_new else "stamp_again"
+	var text: String = Content.laender[_land].lines[line]
+	Sound.say("%s_%s" % [line, _land], text)
 	if _new_sticker != "":
-		await get_tree().create_timer(Sound.duration(Content.line("stamp"))).timeout
+		await get_tree().create_timer(Sound.duration(text)).timeout
 		for sticker: Dictionary in Content.laender.wien.stickers:
 			if sticker.id == _new_sticker:
 				_show_card(sticker, true)
+
+
+## The nine stamp fields. Returns land -> StampView.
+static func add_stamps(parent: Node, at: Vector2, stamps: Array) -> Dictionary:
+	var out := {}
+	for land: String in Content.common.laender:
+		var i := out.size()
+		out[land] = StampView.new(Content.common.laender[land], land in stamps)
+		UI.place(parent, out[land], Rect2(at + Vector2((i % 3) * 228, (i / 3) * 212), Vector2(215, 200)))
+	return out
 
 
 func _animate_stamp(stamp: Control) -> void:

@@ -9,7 +9,7 @@ An offline learning game about the nine Austrian Bundesländer for Volksschule c
 |---|---|
 | `content/` | Facts (each with a source), questions, spoken lines, map outline |
 | `core/` | Content, save file, difficulty rules, speech, shared controls |
-| `scenes/` | Map, passport, settings, break screen |
+| `scenes/` | Story, map, passport, settings, break screen |
 | `minigames/` | `minigame_base.gd` holds the shared flow; each minigame adds its mechanic |
 | `tools/` | Image generation, sprite cutting, map, sounds, content check, APK export |
 | `art_raw/` | Every generated image and the cost log `ledger.jsonl` |
@@ -37,7 +37,7 @@ For a new version, raise `version/code` and `version/name` in `export_presets.cf
 ## Replacing pictures and voices
 - All pictures for Wien are final. An image is used as soon as `assets/images/<id>.webp` exists. Until then `core/art_view.gd` draws a placeholder.
 - A recorded line is used as soon as `assets/audio/voice/<id>.ogg` exists. Until then the tablet's own German voice reads the text.
-- The Austrian computer voice Ingrid (Azure Speech) reads all lines. After changing a text, run this again; it only makes new or changed lines and never overwrites your own recordings. `--list` shows all ids and texts without sending anything.
+- The Austrian computer voice Ingrid (Azure Speech) reads all lines. After changing a text, run this again; it only makes new or changed lines and never overwrites your own recordings. The content check fails if a recording says an old text; `--clean` deletes such files. `--list` shows all ids and texts without sending anything.
 
 ```sh
 az login
@@ -48,7 +48,9 @@ AZURE_SPEECH_ID=<resource id> AZURE_SPEECH_REGION=swedencentral python3 tools/ma
 - Two errors in a row on a task: a hint appears.
 - Three tasks in a row solved at the first try: one level up in the next round.
 - Two hints in one round: one level down in the next round.
-- Missed tasks come back first in the next round.
+- Each visit asks new things first, then the ones not asked for longest. The order is kept in the save file.
+- At most one missed place and one missed question come back per visit, so a round never repeats as a whole.
+- Small and odd things (Resi, a pyramid) are only in the picture while Bella asks for them, and never appear in the place the child is looking at.
 
 ## Before publishing
 The pictures were made with the Gemini API. Its terms bar use in apps aimed at under-18s, and it is unresolved whether that covers pictures made beforehand. Get a written answer from Google or replace the pictures before any public release.

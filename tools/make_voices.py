@@ -4,6 +4,7 @@
 Usage:  az login
         AZURE_SPEECH_ID=<resource id> AZURE_SPEECH_REGION=swedencentral python3 tools/make_voices.py
         python3 tools/make_voices.py --list     # show ids and texts, send nothing
+        python3 tools/make_voices.py --clean    # only delete recordings of old texts, send nothing
 Only new or changed lines are made. Own recordings are never overwritten: a file that differs from the
 checksum in assets/audio/voice/generated.json counts as one. Needs ffmpeg. Costs a little money.
 """
@@ -31,6 +32,8 @@ def lines():
 
     for name in say.keys() - {"travel", "coming_soon", "found", "sticker"}:  # those are only parts
         add(name, say[name])
+    for page in common["story"]:
+        add(f"story_{page['id']}", page["text"])
     for land_id, land_name in common["laender"].items():
         if land_id not in common["playable"]:
             add(f"soon_{land_id}", f"{land_name}! {say['coming_soon']}")
@@ -38,8 +41,8 @@ def lines():
         land = json.loads((ROOT / f"content/{land_id}.json").read_text())
         facts = {f["id"]: f["text"] for f in land["facts"]}
         add(f"travel_{land_id}", say["travel"] % land_name)
-        for name in ("arrival", "friend", "intro"):
-            add(f"{name}_{land_id}", land["lines"][name])
+        for name, text in land["lines"].items():
+            add(f"{name}_{land_id}", text)
         tasks = [(x["id"], x["prompt"]) for x in land["objects"] + land["small_objects"]]
         tasks += [(x["id"], land["odd_prompt"]) for x in land["odd_objects"]]
         for name, prompt in tasks + [(q["id"], q["prompt"]) for q in land["questions"]]:
@@ -59,6 +62,28 @@ def lines():
             add(f"card_{s['fact']}", facts[s["fact"]])
             add(f"new_{s['fact']}", f"{say['sticker']} {facts[s['fact']]}")
     return out
+
+
+def known_lines():
+    return json.loads(LIST.read_text()) if LIST.exists() else {}
+
+
+def outdated():
+    """Made recordings that say something else than the game shows now. Own recordings are not included."""
+    wanted = lines()
+    return [name for name, info in known_lines().items()
+            if (OUT / f"{name}.ogg").exists() and digest(OUT / f"{name}.ogg") == info["sha256"] and wanted.get(name) != info["text"]]
+
+
+def clean():
+    """Without a file the tablet's own voice reads the line, which is better than a wrong text."""
+    known, old = known_lines(), outdated()
+    for name in old:
+        del known[name]
+        (OUT / f"{name}.ogg").unlink()
+        (OUT / f"{name}.ogg.import").unlink(missing_ok=True)
+    LIST.write_text(json.dumps(known, ensure_ascii=False, indent=1) + "\n")
+    print(f"{len(old)} old recordings deleted: {', '.join(old)}")
 
 
 def speak(text, token):
@@ -103,7 +128,9 @@ def main():
             print(f"{name}\t{text}")
         return
     OUT.mkdir(parents=True, exist_ok=True)
-    known = json.loads(LIST.read_text()) if LIST.exists() else {}
+    if "--clean" in sys.argv:
+        return clean()
+    known = known_lines()
     todo = {}
     for name, text in wanted.items():
         path = OUT / f"{name}.ogg"

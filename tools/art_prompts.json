@@ -209,6 +209,70 @@
         "pick:elefant"
       ],
       "prompt": "Tiergarten Schönbrunn, the zoo in Vienna: a spacious elephant enclosure with exactly one young elephant as in the second attached picture, large and slightly right of the centre, standing on sandy ground beside a pool, with rocks and trees, a low wooden fence in front, a yellow Baroque pavilion in the background, and a bench and bushes on the visitors' path. No other animals. Children's hidden-object game scene seen from eye level on a sunny day, wide panorama, matching the painting style and colours of the first attached picture. Composition: the landmark sits in the upper two thirds with clear sky above its highest point and is completely visible; the lower quarter is calm open ground without any important object; several small calm spots on the ground, on benches or beside bushes where little things could be hidden later. A few small friendly people far away. No cats, no pigeons, no snow globes, no lettering on signs."
+    },
+    "oma": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Same painting style as the attached illustration, and clearly from the same cat family: Bella's grandmother, an elderly, gentle, slightly plump cat, sitting upright facing the viewer in three-quarter view. Black and white like Bella, but her black fur has turned partly silver-grey, with a white muzzle and white chest. Small round glasses on her nose, a cosy knitted lilac shawl around her shoulders, warm wise smile, whole body and tail visible."
+    },
+    "reisepass": {
+      "kind": "sprite",
+      "aspect": "3:4",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One closed old travel passport booklet seen straight from the front, upright: worn dark wine-red leather cover with rounded, slightly scuffed corners and a thin golden border line, slightly yellowed page edges visible at the side. In the lower half one large embossed golden cat paw print inside a golden circle. The upper half of the cover is completely plain and empty. No text."
+    },
+    "freiheitsstatue": {
+      "kind": "sprite",
+      "aspect": "3:4",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. The Statue of Liberty in New York, complete with torch, crown and stone pedestal, seen from the front, recognisable and architecturally faithful. Weathered copper painted in a pale blue-grey, clearly bluish and not green."
+    },
+    "bigben": {
+      "kind": "sprite",
+      "aspect": "3:4",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. The clock tower Big Ben (Elizabeth Tower) in London, complete, seen from the front, honey-coloured stone, large white clock face with simple hands and strokes but no numerals, pointed roof."
+    },
+    "schieferturm": {
+      "kind": "sprite",
+      "aspect": "3:4",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. The Leaning Tower of Pisa, complete, white marble with round arcades on every floor, clearly leaning to the right."
+    },
+    "sachertorte": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One whole Viennese Sachertorte on a white cake plate: low round chocolate cake with smooth shiny dark chocolate glaze, one slice cut out so that a thin layer of apricot jam is visible, a dollop of whipped cream beside it. No lettering and no seal on the cake."
+    },
+    "geige": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One classical violin of warm reddish-brown wood with four strings and f-shaped sound holes, standing upright and slightly tilted, its bow leaning beside it."
+    },
+    "panda": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One friendly young giant panda sitting upright and facing the viewer, waving with one paw. Nothing in its paws, no bamboo, no plants."
     }
   }
 }
