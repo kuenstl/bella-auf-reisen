@@ -62,5 +62,6 @@ The pictures were made with the Gemini API. Its terms bar use in apps aimed at u
 
 ## Credits
 - Borders: Flooh Perlot, based on Statistik Austria (data.statistik.gv.at), CC BY 4.0, simplified: https://github.com/ginseng666/GeoJSON-TopoJSON-Austria
+- Railway lines: Natural Earth, 10m railroads (public domain), plus the Koralmbahn by hand. `tools/build_rails.py` finds the routes between the capitals.
 - Font: Andika, SIL Open Font License 1.1 (`assets/fonts/OFL.txt`)
 - Engine: Godot, MIT license

@@ -1,6 +1,6 @@
 class_name MapScreen
 extends Control
-## The map of Austria. Real borders, drawn in code.
+## The map of Austria. Real borders and real railway lines, drawn in code.
 
 const MAP_RECT := Rect2(150, 135, 1640, 845)
 const PLACE_TOUCH := 80.0  ## Touch circle of a playable Bundesland. Wien itself is tiny on the map.
@@ -16,7 +16,53 @@ var _polys := {}  ## land -> Array[PackedVector2Array] in screen coordinates
 var _pins := {}
 var _pulse := 0.0
 var _travelling := false
+var _rails := Rails.new()
 var _icons := {}  ## playable land -> Texture2D
+
+
+## The coloured Bundesländer. Drawn once, unlike the pulsing pins above them.
+class Borders extends Control:
+	var polys: Dictionary
+
+	func _draw() -> void:
+		for land: String in polys:
+			var done: bool = land in Save.data.stamps
+			var playable: bool = land in Content.common.playable
+			var color := Color(COLORS[land])
+			if not done:
+				color = color.lerp(UI.PAPER, 0.25 if playable else 0.55)
+			for ring: PackedVector2Array in polys[land]:
+				draw_colored_polygon(ring, color)
+				var closed := ring.duplicate()
+				closed.append(ring[0])
+				draw_polyline(closed, Color.WHITE, 5, true)
+
+
+## All lines as dark tracks with light sleepers. The way already travelled turns golden.
+class Rails extends Control:
+	var travelled := PackedVector2Array():
+		set(value):
+			travelled = value
+			queue_redraw()
+	var _dashes := PackedVector2Array()
+	var _lines: Array[PackedVector2Array] = []
+
+	func _init() -> void:
+		for i in Content.rails.lines.size():
+			var line := MapScreen.rail_points([i + 1])
+			_lines.append(line)
+			var length := MapScreen.length_of(line)
+			var at := 6.0
+			while at < length - 6:
+				_dashes.append_array([MapScreen.point_at(line, at), MapScreen.point_at(line, at + 7)])
+				at += 16
+
+	func _draw() -> void:
+		for line in _lines:
+			draw_polyline(line, Color("6b5a4a"), 7, true)
+		draw_multiline(_dashes, Color("f6ead0"), 3)
+		if travelled.size() > 1:
+			draw_polyline(travelled, UI.GOLD, 9, true)
 
 
 func _init() -> void:
@@ -39,6 +85,12 @@ func _ready() -> void:
 	if ResourceLoader.exists(ArtView.path_for("map_background")):
 		var bg := UI.place(self, ArtView.new("map_background"), Rect2(0, 0, 1920, 1200)) as ArtView
 		bg.show_behind_parent = true
+	var borders := Borders.new()
+	borders.polys = _polys
+	for layer: Control in [borders, _rails]:
+		layer.show_behind_parent = true  # Below the pins and names.
+		layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		UI.place(self, layer, Rect2(0, 0, 1920, 1200))
 	UI.place(self, UI.label("Bellas Österreich-Reise", 72, UI.RED), Rect2(360, 20, 1200, 120))
 	UI.place(self, _bubble, Rect2(30, 850, 1240, 330))
 	UI.place(self, IconButton.new("book", main.show_story, UI.GREEN), Rect2(30, 24, 144, 144))
@@ -97,30 +149,94 @@ func _gui_input(event: InputEvent) -> void:
 			Sound.say("soon_" + land, "%s! %s" % [land_name, Content.line("coming_soon")])
 
 
-## Bella's train drives across the map, then the minigame starts.
+## Points of railway pieces in screen coordinates. Pieces count from 1, negative means backwards.
+static func rail_points(pieces: Array) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	var k := MAP_RECT.size.x / 1000.0
+	for piece in pieces:
+		var line: Array = Content.rails.lines[absi(int(piece)) - 1]
+		for i in line.size():
+			var p: Array = line[i if piece > 0 else line.size() - 1 - i]
+			var point := MAP_RECT.position + Vector2(p[0], p[1]) * k
+			if out.is_empty() or not out[-1].is_equal_approx(point):
+				out.append(point)
+	return out
+
+
+## The real way by train from one capital to another.
+static func route(from: String, to: String) -> PackedVector2Array:
+	if Content.rails.routes.has("%s-%s" % [from, to]):
+		return rail_points(Content.rails.routes["%s-%s" % [from, to]])
+	var out := rail_points(Content.rails.routes["%s-%s" % [to, from]])
+	out.reverse()
+	return out
+
+
+static func length_of(line: PackedVector2Array) -> float:
+	var sum := 0.0
+	for i in line.size() - 1:
+		sum += line[i].distance_to(line[i + 1])
+	return sum
+
+
+static func point_at(line: PackedVector2Array, distance: float) -> Vector2:
+	for i in line.size() - 1:
+		var step := line[i].distance_to(line[i + 1])
+		if distance <= step and step > 0:
+			return line[i].lerp(line[i + 1], maxf(distance, 0) / step)
+		distance -= step
+	return line[-1]
+
+
+## Bella starts where she was last, at first in the home Bundesland.
+## If she is there already, she comes in from the nearest neighbour.
+static func start_for(land: String) -> String:
+	var from: String = Save.data.at if Save.data.at else Save.data.home_land
+	if from != land:
+		return from
+	var best := ""
+	for other: String in Content.common.laender:
+		if other != land and (best == "" or length_of(route(other, land)) < length_of(route(best, land))):
+			best = other
+	return best
+
+
+## Bella's train follows the real railway line, then the minigame starts.
 func _travel_to(land: String) -> void:
 	_travelling = true
 	_bubble.pose("cheer")
 	Sound.say("travel_" + land, Content.line("travel") % Content.common.laender[land])
+	var way := route(start_for(land), land)
+	Save.data.at = land
+	Save.save_game()
 	var train := ArtView.new("zug")
-	UI.place(self, train, Rect2(-420, _pins[land].y - 20, 400, 160))
+	UI.place(self, train, Rect2(0, 0, 250, 104))
+	train.pivot_offset = Vector2(125, 98)
+	var length := length_of(way)
+	var drive := func(at: float) -> void:
+		var here := point_at(way, at)
+		train.position = here - train.pivot_offset
+		# Looks a little ahead, so that small bends do not turn the train around.
+		var ahead := point_at(way, minf(at + 60, length)).x - point_at(way, maxf(at - 60, 0)).x
+		if absf(ahead) > 12:
+			train.scale.x = signf(ahead)
+		var done := PackedVector2Array([way[0]])
+		var sum := 0.0
+		for i in way.size() - 1:
+			sum += way[i].distance_to(way[i + 1])
+			if sum >= at:
+				break
+			done.append(way[i + 1])
+		done.append(here)
+		_rails.travelled = done
+	drive.call(0.0)
 	var t := create_tween()
-	t.tween_property(train, "position", _pins[land] - Vector2(400, 110), 3.6).set_trans(Tween.TRANS_SINE)
+	t.tween_method(drive, 0.0, length, clampf(length / 210, 4.0, 7.0)).set_trans(Tween.TRANS_SINE)
+	t.tween_interval(0.4)
 	t.tween_callback(main.play.bind(land))
 
 
 func _draw() -> void:
-	for land: String in _polys:
-		var done: bool = land in Save.data.stamps
-		var playable: bool = land in Content.common.playable
-		var color := Color(COLORS[land])
-		if not done:
-			color = color.lerp(UI.PAPER, 0.25 if playable else 0.55)
-		for ring: PackedVector2Array in _polys[land]:
-			draw_colored_polygon(ring, color)
-			var closed := ring.duplicate()
-			closed.append(ring[0])
-			draw_polyline(closed, Color.WHITE, 5, true)
 	var font := get_theme_default_font()
 	for land: String in _pins:
 		var p: Vector2 = _pins[land]

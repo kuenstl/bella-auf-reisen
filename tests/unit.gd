@@ -20,6 +20,7 @@ func _ready() -> void:
 	_gates()
 	_save()
 	_map()
+	_rails()
 	_objects()
 	_texts()
 	_voices()
@@ -229,7 +230,38 @@ func _map() -> void:
 	check(MapScreen.greeting() == "welcome_back", "all stamps are there")
 	Save.reset_progress()
 	m._bubble.free()
+	m._rails.free()
 	m.free()
+
+
+func _rails() -> void:
+	var lands: Array = Content.common.laender.keys()
+	var k := MapScreen.MAP_RECT.size.x / 1000.0
+	var pin := func(land: String) -> Vector2:
+		var c: Array = Content.map.laender[land].capital
+		return MapScreen.MAP_RECT.position + Vector2(c[0], c[1]) * k
+	for a: String in lands:
+		for b: String in lands:
+			if a == b:
+				continue
+			var way := MapScreen.route(a, b)
+			check(way[0].distance_to(pin.call(a)) < 2 and way[-1].distance_to(pin.call(b)) < 2, "%s-%s joins both capitals" % [a, b])
+			var direct := way[0].distance_to(way[-1])
+			var length := MapScreen.length_of(way)
+			check(length >= direct and length < direct * 3 + 120, "%s-%s is no strange detour" % [a, b])
+			for i in way.size() - 1:
+				check(way[i].distance_to(way[i + 1]) < 130, "%s-%s has no gap" % [a, b])
+	var over_graz := MapScreen.route("wien", "kaernten")
+	check(Array(over_graz).any(func(p): return p.distance_to(pin.call("steiermark")) < 12), "Wien-Klagenfurt runs over Graz")
+	var line := PackedVector2Array([Vector2(0, 0), Vector2(10, 0), Vector2(10, 10)])
+	check(MapScreen.point_at(line, 15) == Vector2(10, 5) and MapScreen.point_at(line, 99) == Vector2(10, 10), "points along a line")
+	Save.reset_progress()
+	Save.data.home_land = "wien"
+	check(MapScreen.start_for("salzburg") == "wien", "the first trip starts at home")
+	check(MapScreen.start_for("wien") == "niederoesterreich", "at home the train comes from the neighbour")
+	Save.data.at = "salzburg"
+	check(MapScreen.start_for("kaernten") == "salzburg", "later trips start at the last place")
+	Save.reset_progress()
 
 
 func _objects() -> void:

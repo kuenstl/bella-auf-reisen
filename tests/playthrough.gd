@@ -100,9 +100,14 @@ func _run() -> void:
 	await wait(1)
 	await shot("02_tirol")
 	await tap(map.pin(land))
-	await wait(1.2)
+	await wait(2.4)
 	await shot("03_train")
-	await wait(3)
+	expect(map._rails.travelled.size() > 1, "the train leaves a golden line behind")
+	for i in 40:
+		if main.screen != map:
+			break
+		await wait(0.2)
+	expect(Save.data.at == land, "Bella remembers where she is")
 	expect(main.screen is MinigameBase, "tapping the place starts the game")
 	if main.screen is GateGame:
 		await _play_gates(main.screen)
