@@ -1,0 +1,29 @@
+extends Node
+## Loads all facts, questions and spoken lines. Nothing here is hard-coded in scenes.
+
+var common: Dictionary
+var map: Dictionary
+var laender: Dictionary = {}  ## id -> content of the playable Bundesländer
+
+
+func _init() -> void:
+	common = _read("res://content/common.json")
+	map = _read("res://content/map.json")
+	for id: String in common.playable:
+		laender[id] = _read("res://content/%s.json" % id)
+
+
+func fact(land: String, id: String) -> Dictionary:
+	for f: Dictionary in laender[land].facts:
+		if f.id == id:
+			return f
+	push_error("Unknown fact %s/%s" % [land, id])
+	return {}
+
+
+func line(id: String) -> String:
+	return common.lines[id]
+
+
+func _read(path: String) -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string(path))

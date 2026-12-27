@@ -1,0 +1,27 @@
+{
+  "laender": {
+    "burgenland": "Burgenland", "kaernten": "Kärnten", "niederoesterreich": "Niederösterreich",
+    "oberoesterreich": "Oberösterreich", "salzburg": "Salzburg", "steiermark": "Steiermark",
+    "tirol": "Tirol", "vorarlberg": "Vorarlberg", "wien": "Wien"
+  },
+  "playable": ["wien"],
+  "levels": ["Kätzchen", "Katze", "Weltenbummlerin"],
+  "lines": {
+    "welcome": "Hallo! Ich bin Bella. Komm, wir reisen durch Österreich! Tippe auf Wien!",
+    "welcome_back": "Schön, dass du wieder da bist! Wohin fahren wir?",
+    "travel": "Alle einsteigen! Wir fahren nach %s!",
+    "coming_soon": "Da fahren wir bald hin!",
+    "try_again": "Fast! Versuch es noch einmal.",
+    "nothing_here": "Hier ist es nicht. Schau noch einmal!",
+    "hint": "Ich helfe dir. Schau, wo es leuchtet!",
+    "not_this_place": "Hier ist es nicht. Mit dem Pfeil gehen wir weiter!",
+    "hint_arrow": "Ich helfe dir. Folge dem Pfeil, der leuchtet!",
+    "hint_choice": "Ich helfe dir. Jetzt sind es weniger Antworten.",
+    "found": "Super!",
+    "stamp": "Geschafft! Du bekommst einen Stempel in deinen Reisepass.",
+    "sticker": "Und hier ist ein Sticker für dich!",
+    "passport": "Das ist dein Reisepass.",
+    "sleep": "Uff, Bella ist müde. Machen wir eine Pause?",
+    "level_up": "Du bist richtig gut! Beim nächsten Mal wird es ein bisschen schwerer."
+  }
+}

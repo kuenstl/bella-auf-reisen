@@ -1,0 +1,214 @@
+{
+  "model": "gemini-nano-banana-3",
+  "style": "Warm hand-painted children's storybook illustration, soft gouache texture, clean readable shapes, gentle warm light, friendly and calm. No text, no letters, no numbers, no logos, no watermark, no border.",
+  "sprite": "Show exactly one subject, complete and fully inside the frame with a generous margin, on a perfectly flat, uniform, solid pure green background (#00FF00). No floor, no cast shadow, no gradient, no scenery, and no green on the subject itself.",
+  "bella": "Bella, a real-life kitten turned into an original storybook character. Keep her markings exact: black cap over both ears and around both eyes; narrow white blaze on the forehead widening into a white muzzle; pink nose; yellow-green eyes; large ears with pink insides; long white whiskers; white chest, belly and all four legs; black back; white hips; completely black tail; pink paw pads. Slightly large expressive eyes, natural kitten proportions, no clothes, no collar.",
+  "items": {
+    "bella_idle": {
+      "kind": "bella",
+      "aspect": "1:1",
+      "refs": [
+        "photo:rug",
+        "photo:blanket",
+        "photo:face"
+      ],
+      "prompt": "Use the attached photos only as reference for the kitten's markings; ignore their surroundings. Bella sits upright facing the viewer in three-quarter view, tail curled to one side and fully visible, friendly attentive look."
+    },
+    "bella_walk": {
+      "kind": "bella",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle",
+        "photo:rug"
+      ],
+      "prompt": "Same character and style as the first attached illustration. Bella walks to the right in side view, one front paw lifted, tail up, cheerful."
+    },
+    "bella_cheer": {
+      "kind": "bella",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle",
+        "photo:rug"
+      ],
+      "prompt": "Same character and style as the first attached illustration. Bella jumps for joy, both front paws in the air, mouth open in a happy smile, eyes sparkling."
+    },
+    "bella_think": {
+      "kind": "bella",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle",
+        "photo:rug"
+      ],
+      "prompt": "Same character and style as the first attached illustration. Bella sits thinking, head tilted, one front paw touching her chin, looking up to the side."
+    },
+    "bella_sleep": {
+      "kind": "bella",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle",
+        "photo:blanket"
+      ],
+      "prompt": "Same character and style as the first attached illustration. Bella sleeps curled up like in the second attached photo, eyes closed, black tail wrapped around her, content. No blanket."
+    },
+    "bella_wave": {
+      "kind": "bella",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle",
+        "photo:rug"
+      ],
+      "prompt": "Same character and style as the first attached illustration. Bella sits and waves hello to the viewer with one raised front paw, pink paw pads visible, smiling."
+    },
+    "wien_scene": {
+      "kind": "scene",
+      "aspect": "16:9",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. Wide busy but clearly readable panorama of an imaginary Vienna park square on a sunny day for a children's hidden-object game: cobbled square with fountain, chestnut trees, flower beds, park benches, market stalls, a horse-drawn Fiaker carriage, rows of historic Viennese townhouses in cream and pastel in the background, blue sky with a few clouds. Leave several calm open areas in the sky line, on the left, in the middle and on the right where other objects can be placed later. Do not include St. Stephen's Cathedral, a Ferris wheel, a palace or zoo animals. A few small friendly people far away."
+    },
+    "stephansdom": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. St. Stephen's Cathedral (Stephansdom) in Vienna, recognisable and architecturally faithful: one very tall slender Gothic south tower, the steep roof with its colourful zigzag pattern of glazed tiles in white, black, yellow and turquoise, and the shorter unfinished north tower with a small dome cap.",
+      "reference_only": true
+    },
+    "riesenrad": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. The historic Wiener Riesenrad Ferris wheel in the Prater, seen from the front: large thin steel wheel with many cable spokes, exactly fifteen red wooden closed cabins shaped like little railway wagons with windows, widely spaced around the rim, on tall steel lattice supports."
+    },
+    "schoenbrunn": {
+      "kind": "sprite",
+      "aspect": "16:9",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. Schönbrunn Palace in Vienna seen straight from the garden side, architecturally faithful: long symmetrical Baroque palace in warm Schönbrunn yellow with green window shutters, central section with staircase and columns, two side wings.",
+      "reference_only": true
+    },
+    "elefant": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One friendly young elephant standing in side view, trunk slightly raised, happy.",
+      "reference_only": true
+    },
+    "iglu": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One snow igloo made of white and pale blue blocks with a dark tunnel entrance."
+    },
+    "pyramide": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One ancient Egyptian pyramid of sand-coloured stone blocks standing on a small patch of sand."
+    },
+    "eiffelturm": {
+      "kind": "sprite",
+      "aspect": "3:4",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. The Eiffel Tower in Paris, complete, seen from the front, brown lattice iron."
+    },
+    "sticker_schneekugel": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One snow globe on a dark wooden base, with a tiny Gothic cathedral with one tall tower and falling snow inside."
+    },
+    "sticker_schnitzel": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One plate with a large golden breaded Wiener Schnitzel, a lemon slice and a small portion of potato salad."
+    },
+    "sticker_lipizzaner": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One white Lipizzaner horse with a dark foal standing next to it."
+    },
+    "taube": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One friendly plump grey city pigeon with a small red scarf, standing, looking at the viewer."
+    },
+    "zug": {
+      "kind": "sprite",
+      "aspect": "16:9",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One small original toy-like red steam train with a locomotive and two passenger carriages with round windows, side view, driving to the right, no lettering or emblems."
+    },
+    "map_background": {
+      "kind": "backdrop",
+      "aspect": "16:9",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. Very light, calm background for a map screen: pale cream sky, soft clouds, and very faint low Alpine mountains and meadows along the bottom edge. Very low contrast, large empty area in the middle."
+    },
+    "scene_stephansplatz": {
+      "kind": "scene",
+      "aspect": "16:9",
+      "refs": [
+        "pick:wien_scene",
+        "pick:stephansdom"
+      ],
+      "prompt": "Stephansplatz in Vienna with St. Stephen's Cathedral exactly as in the second attached picture, large and slightly right of the centre, standing directly on the paved square, elegant Viennese town houses and a café with small tables on both sides. No horse carriages. Children's hidden-object game scene seen from eye level on a sunny day, wide panorama, matching the painting style and colours of the first attached picture. Composition: the landmark sits in the upper two thirds with clear sky above its highest point and is completely visible; the lower quarter is calm open ground without any important object; several small calm spots on the ground, on benches or beside bushes where little things could be hidden later. A few small friendly people far away. No cats, no pigeons, no snow globes, no lettering on signs."
+    },
+    "scene_prater": {
+      "kind": "scene",
+      "aspect": "16:9",
+      "refs": [
+        "pick:wien_scene",
+        "pick:riesenrad"
+      ],
+      "prompt": "The Prater amusement park in Vienna with the historic Riesenrad Ferris wheel exactly as in the second attached picture, large and slightly right of the centre, standing directly on the ground, with chestnut trees, a small carousel, a balloon stall without lettering, park benches and a wide path. No Eiffel Tower, no cathedral, no horse carriages. Children's hidden-object game scene seen from eye level on a sunny day, wide panorama, matching the painting style and colours of the first attached picture. Composition: the landmark sits in the upper two thirds with clear sky above its highest point and is completely visible; the lower quarter is calm open ground without any important object; several small calm spots on the ground, on benches or beside bushes where little things could be hidden later. A few small friendly people far away. No cats, no pigeons, no snow globes, no lettering on signs."
+    },
+    "scene_schoenbrunn": {
+      "kind": "scene",
+      "aspect": "16:9",
+      "refs": [
+        "pick:wien_scene",
+        "pick:schoenbrunn"
+      ],
+      "prompt": "The garden of Schönbrunn Palace in Vienna with the palace exactly as in the second attached picture, wide and centred in the distance, standing directly on the ground, in front of it symmetrical Baroque flower beds, trimmed hedges, white statues, a fountain at the side and light gravel paths. No animals, no Ferris wheel. Children's hidden-object game scene seen from eye level on a sunny day, wide panorama, matching the painting style and colours of the first attached picture. Composition: the landmark sits in the upper two thirds with clear sky above its highest point and is completely visible; the lower quarter is calm open ground without any important object; several small calm spots on the ground, on benches or beside bushes where little things could be hidden later. A few small friendly people far away. No cats, no pigeons, no snow globes, no lettering on signs."
+    },
+    "scene_tiergarten": {
+      "kind": "scene",
+      "aspect": "16:9",
+      "refs": [
+        "pick:wien_scene",
+        "pick:elefant"
+      ],
+      "prompt": "Tiergarten Schönbrunn, the zoo in Vienna: a spacious elephant enclosure with exactly one young elephant as in the second attached picture, large and slightly right of the centre, standing on sandy ground beside a pool, with rocks and trees, a low wooden fence in front, a yellow Baroque pavilion in the background, and a bench and bushes on the visitors' path. No other animals. Children's hidden-object game scene seen from eye level on a sunny day, wide panorama, matching the painting style and colours of the first attached picture. Composition: the landmark sits in the upper two thirds with clear sky above its highest point and is completely visible; the lower quarter is calm open ground without any important object; several small calm spots on the ground, on benches or beside bushes where little things could be hidden later. A few small friendly people far away. No cats, no pigeons, no snow globes, no lettering on signs."
+    }
+  }
+}

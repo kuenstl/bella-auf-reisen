@@ -1,0 +1,210 @@
+extends Node
+## A robot player that uses real touch positions and takes screenshots.
+## Run: xvfb-run godot --path . --fixed-fps 60 res://tests/playthrough.tscn -- level=1 out=/tmp/shots
+
+var level := 1
+var out := "/tmp/shots"
+var main: Control
+var problems := 0
+
+
+func _ready() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("level="):
+			level = int(a.trim_prefix("level="))
+		elif a.begins_with("out="):
+			out = a.trim_prefix("out=")
+	DirAccess.make_dir_recursive_absolute(out)
+	Save.path = "user://playthrough_%d.json" % level
+	DirAccess.remove_absolute(Save.path)
+	Save.load_game()
+	Save.data.level = level
+	# Draw only the captured frames. Needs --fixed-fps 60; remove if the game gets GPU particles.
+	RenderingServer.render_loop_enabled = false
+	main = load("res://scenes/main.tscn").instantiate()
+	add_child(main)
+	main.size = Vector2(1920, 1200)
+	_run()
+
+
+func expect(ok: bool, what: String) -> void:
+	if not ok:
+		problems += 1
+		printerr("PROBLEM level %d: %s" % [level, what])
+
+
+func wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout
+
+
+func tap(pos: Vector2) -> void:
+	for down in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.pressed = down
+		e.position = pos
+		e.global_position = pos
+		get_viewport().push_input(e, true)
+		await get_tree().process_frame
+
+
+func tap_control(c: Control) -> void:
+	await tap(c.get_global_transform() * (c.size / 2))
+
+
+func find_button(node: Node, text: String) -> Button:
+	for b: Button in node.find_children("*", "Button", true, false):
+		if not b.is_queued_for_deletion() and (b.text == text or (b is IconButton and b.icon_name == text)):
+			return b
+	expect(false, "button missing: " + text)
+	return null
+
+
+func shot(id: String) -> void:
+	RenderingServer.render_loop_enabled = true
+	for i in 5:
+		await RenderingServer.frame_post_draw
+	RenderingServer.render_loop_enabled = false
+	get_viewport().get_texture().get_image().save_jpg("%s/L%d_%s.jpg" % [out, level, id], 0.9)
+	_check_layout(id)
+
+
+## Touch targets and text overflow on whatever is visible right now.
+func _check_layout(id: String) -> void:
+	for b: Button in main.find_children("*", "Button", true, false):
+		if b.is_visible_in_tree() and minf(b.size.x, b.size.y) < UI.MIN_TOUCH:
+			expect(false, "%s: button '%s' too small %s" % [id, b.text, b.size])
+		if b.get_minimum_size().x > b.size.x + 1:
+			expect(false, "%s: button '%s' text too wide" % [id, b.text])
+	for l: Label in main.find_children("*", "Label", true, false):
+		if not l.is_visible_in_tree() or l.text == "":
+			continue
+		if not Rect2(-1, -1, 1922, 1202).encloses(l.get_global_rect()):
+			expect(false, "%s: label '%s' is off screen" % [id, l.text])
+		if UI.text_height(l) > l.size.y + 3 or l.get_visible_line_count() < l.get_line_count():
+			expect(false, "%s: label '%s' overflows" % [id, l.text])
+
+
+func _run() -> void:
+	await wait(1.5)
+	await shot("01_map")
+	var map: MapScreen = main.screen
+	await tap(map.pin("tirol"))
+	await wait(1)
+	await shot("02_tirol")
+	await tap(map.pin("wien"))
+	await wait(1.2)
+	await shot("03_train")
+	await wait(3)
+	expect(main.screen is FotoSafari, "tapping Wien starts the game")
+	var game: FotoSafari = main.screen
+	await wait(Sound.duration(game.land.lines.arrival))
+	await shot("04_friend")
+	for n in game.tasks.size():
+		if not game.accepting:
+			await game.task_ready
+		await wait(1.2)
+		var task := game.current()
+		await shot("1%d_%s_%s" % [n, task.type, task.id])
+		if n == 1:
+			await _visit_everything(game)
+		if n == 0:
+			await _miss(game)
+			await _miss(game)
+			await wait(1.2)
+			await shot("1%d_hint" % n)
+		if task.type != "choice":
+			await _walk_to(game, task.object)
+		if task.type == "choice":
+			var wrong: Array = game.choice_buttons().filter(func(b): return b.get_meta("option") != int(task.question.answer))
+			await tap_control(wrong[0])
+			expect(wrong[0].disabled and game.current() == task, "wrong answer keeps the question open")
+			await wait(0.5)
+			for b in game.choice_buttons():
+				if b.get_meta("option") == int(task.question.answer):
+					await tap_control(b)
+					break
+		else:
+			await tap(game._world.get_global_transform() * FotoSafari.rect_of(task.object).get_center())
+		await wait(0.6)
+		if n <= 1 or task.type != "find":
+			await shot("1%d_found" % n)
+		expect(not game.accepting, "task %s was solved" % task.id)
+	while not main.screen is PassportScreen:
+		await wait(0.5)
+	await wait(1.5)
+	await shot("20_stamp")
+	await wait(6)
+	await shot("21_sticker")
+	expect(Save.data.stamps == ["wien"] and Save.data.stickers.size() == 1, "stamp and sticker saved")
+	await tap_control(find_button(main.screen, "Schön!"))
+	await wait(0.5)
+	await shot("22_passport")
+	await tap_control(find_button(main.screen, "home"))
+	await wait(1)
+	expect(main.screen is MapScreen, "back on the map")
+	await shot("23_map_done")
+	await tap_control(find_button(main.screen, "gear"))
+	await wait(0.5)
+	await shot("30_gate")
+	var s: SettingsScreen = main.screen
+	for digit in str(s._a * s._b):
+		await tap_control(find_button(s, digit))
+	await wait(0.3)
+	await shot("31_settings")
+	for page in ["Mein Bundesland", "Über das Spiel", "Fortschritt löschen"]:
+		await tap_control(find_button(s, page))
+		await wait(0.3)
+		await shot("32_" + page.left(4))
+		s._show_settings()
+		await wait(0.2)
+	main._go(SleepScreen.new())
+	await wait(0.5)
+	await shot("40_sleep")
+	DirAccess.remove_absolute(Save.path)
+	print("playthrough level %d done, %d problems" % [level, problems])
+	get_tree().quit(1 if problems else 0)
+
+
+## Follow the arrows to the thing, exactly as a child would.
+func _walk_to(game: FotoSafari, o: Dictionary) -> void:
+	for i in 6:
+		var direction := game.direction_to(o)
+		if direction == 0:
+			break
+		var arrow := game._left if direction < 0 else game._right
+		expect(arrow.visible, "arrow towards %s is visible" % o.id)
+		if game._guided:
+			expect(arrow.glow, "arrow towards %s glows" % o.id)
+		await tap_control(arrow)
+		await wait(1.0)
+	expect(game.is_here(o), "reached %s" % o.id)
+	await shot("5_at_" + o.id)
+
+
+## Every place can be reached, and walking is not an error.
+func _visit_everything(game: FotoSafari) -> void:
+	if game.current().type == "choice":
+		return
+	var before := game.rules.errors
+	while game._left.visible:
+		await tap_control(game._left)
+		await wait(1.0)
+	for i in game.land.places.size():
+		expect(game.place == i, "place %d reached" % i)
+		await shot("4_place_%d" % i)
+		if i < game.land.places.size() - 1:
+			await tap_control(game._right)
+			await wait(1.0)
+	expect(not game._right.visible, "no arrow after the last place")
+	expect(game.rules.errors == before, "walking is not an error")
+
+
+func _miss(game: FotoSafari) -> void:
+	var before := game.rules.errors
+	for pos in [Vector2(960, 230), Vector2(960, 700), Vector2(600, 600), Vector2(400, 350)]:
+		if not (game.is_here(game.current().object) and FotoSafari.touch_rect(game.current().object).has_point(pos)):
+			await tap(pos)
+			expect(game.rules.errors == before + 1, "wrong tap is counted")
+			await wait(0.6)
+			return
