@@ -1,7 +1,6 @@
 private_photos/
 .godot/
 /build/
-/android/
 *.apk
 *.aab
 *.idsig

@@ -11,14 +11,14 @@ export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$BELLA_KEYS/bella-release.keystore"
 export GODOT_ANDROID_KEYSTORE_RELEASE_USER=bella
 GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=$(cat "$BELLA_KEYS/password.txt")
 export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD
+"$GODOT" --headless --path . --export-release Android build/unpatched.apk
 
-# Android only lets an app speak if its manifest asks for the text-to-speech service.
-MANIFEST=android/build/src/main/AndroidManifest.xml
-if [ ! -f "$MANIFEST" ]; then
-	mkdir -p android/build
-	unzip -qo "$HOME/.local/share/godot/export_templates/4.7.2.stable/android_source.zip" -d android/build
-	touch android/build/.gdignore
-	printf '4.7.2.stable' > android/.build_version
-fi
-grep -q TTS_SERVICE "$MANIFEST" || sed -i 's|^</manifest>|    <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>\n</manifest>|' "$MANIFEST"
-"$GODOT" --headless --path . --export-release Android build/bella.apk
+# Add the text-to-speech declaration, then align and sign again.
+TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)
+python3 tools/patch_manifest.py build/unpatched.apk build/unaligned.apk
+"$TOOLS/zipalign" -f -P 16 4 build/unaligned.apk build/bella.apk
+"$TOOLS/apksigner" sign --ks "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH" --ks-key-alias bella \
+	--ks-pass env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD build/bella.apk
+rm -f build/unpatched.apk* build/unaligned.apk build/bella.apk.idsig
+"$TOOLS/aapt2" dump xmltree --file AndroidManifest.xml build/bella.apk 2>/dev/null | grep -q TTS_SERVICE
+echo "build/bella.apk ready"
