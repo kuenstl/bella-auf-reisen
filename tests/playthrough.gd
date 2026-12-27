@@ -170,7 +170,11 @@ func _after_round() -> void:
 		await wait(0.5)
 	await wait(1.5)
 	await shot("20_stamp")
-	await wait(6)
+	for i in 30:  # The card appears when the spoken line has ended.
+		if main.screen._card:
+			break
+		await wait(0.5)
+	await wait(0.5)
 	await shot("21_sticker")
 	expect(Save.data.stamps == [land] and Save.data.stickers.size() == 1, "stamp and sticker saved")
 	await tap_control(find_button(main.screen, "Schön!"))
