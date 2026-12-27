@@ -115,7 +115,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--items", nargs="+", choices=CFG["items"], default=[])
     ap.add_argument("--tries", type=int, default=6)
-    ap.add_argument("--cap", type=float, default=3.50, help="total EUR across all runs")
+    ap.add_argument("--cap", type=float, default=7.80, help="total EUR across all runs")
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--pick", nargs="+", default=[], metavar="ITEM=N")
     ap.add_argument("--status", action="store_true")

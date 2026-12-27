@@ -15,6 +15,7 @@ var _bubble := Bubble.new(1240)
 var _polys := {}  ## land -> Array[PackedVector2Array] in screen coordinates
 var _pins := {}
 var _pulse := 0.0
+var _travelling := false
 var _wheel: Texture2D = load(ArtView.path_for("riesenrad"))
 
 
@@ -70,17 +71,31 @@ func pin(land: String) -> Vector2:
 
 
 func _gui_input(event: InputEvent) -> void:
+	if _travelling:
+		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var land := land_at(event.position)
 		if land == "":
 			return
 		Sound.play("tap")
 		if land in Content.common.playable:
-			main.play(land)
+			_travel_to(land)
 		else:
 			_bubble.pose("think")
 			var land_name: String = Content.common.laender[land]
 			Sound.say("soon_" + land, "%s! %s" % [land_name, Content.line("coming_soon")])
+
+
+## Bella's train drives across the map, then the minigame starts.
+func _travel_to(land: String) -> void:
+	_travelling = true
+	_bubble.pose("cheer")
+	Sound.say("travel_" + land, Content.line("travel") % Content.common.laender[land])
+	var train := ArtView.new("zug")
+	UI.place(self, train, Rect2(-420, _pins[land].y - 20, 400, 160))
+	var t := create_tween()
+	t.tween_property(train, "position", _pins[land] - Vector2(400, 110), 3.6).set_trans(Tween.TRANS_SINE)
+	t.tween_callback(main.play.bind(land))
 
 
 func _draw() -> void:

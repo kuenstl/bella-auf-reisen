@@ -9,6 +9,7 @@
   "lines": {
     "welcome": "Hallo! Ich bin Bella. Komm, wir reisen durch Österreich! Tippe auf Wien!",
     "welcome_back": "Schön, dass du wieder da bist! Wohin fahren wir?",
+    "travel": "Alle einsteigen! Wir fahren nach %s!",
     "coming_soon": "Da fahren wir bald hin!",
     "try_again": "Fast! Versuch es noch einmal.",
     "nothing_here": "Hier ist es nicht. Schau noch einmal!",

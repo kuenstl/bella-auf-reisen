@@ -26,7 +26,7 @@ Needs Godot 4.7.2 with Android export templates, Android SDK 36, JDK 21, Python 
 `BELLA_KEYS` is a folder with `bella-release.keystore` and `password.txt`. They are never committed. Updates only install over an existing version if they are signed with the same key.
 
 ## Replacing pictures and voices
-- An image is used as soon as `assets/images/<id>.webp` exists. Until then `core/art_view.gd` draws a placeholder.
+- All pictures for Wien are final. An image is used as soon as `assets/images/<id>.webp` exists. Until then `core/art_view.gd` draws a placeholder.
 - A recorded line is used as soon as `assets/audio/voice/<id>.ogg` exists. Until then the tablet's own German voice reads the text.
 
 ## Difficulty rules

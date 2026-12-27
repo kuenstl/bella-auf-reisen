@@ -2,6 +2,7 @@
   "id": "wien",
   "name": "Wien",
   "capital": "Wien",
+  "friend": "taube",
   "facts": [
     {"id": "wien_both", "text": "Wien ist eine Stadt und auch ein Bundesland. Und Wien ist die Hauptstadt von Österreich.", "grade_min": 1, "source": "https://www.wien.gv.at/spezial/organisation-verwaltung/wien-als-gebietskorperschaft/wien-als-bundeshauptstadt/", "verified": "2026-12-27"},
     {"id": "wien_people", "text": "In Wien leben mehr als zwei Millionen Menschen.", "grade_min": 3, "source": "https://www.statistik.at/fileadmin/announcement/2026/02/20260209Bevoelkerung1.1.2026EN.pdf", "verified": "2026-12-27"},
@@ -18,13 +19,13 @@
     {"id": "riesenrad", "fact": "riesenrad", "name": "Riesenrad", "prompt": "Mach ein Foto vom Riesenrad!", "level_min": 1, "layer": "back", "rect": [324, 50, 471, 490]},
     {"id": "stephansdom", "fact": "stephansdom", "name": "Stephansdom", "prompt": "Mach ein Foto vom Stephansdom!", "level_min": 1, "layer": "back", "rect": [740, 50, 441, 580]},
     {"id": "elefant", "fact": "tiergarten", "name": "Elefant", "prompt": "Mach ein Foto vom Elefanten aus dem Tiergarten!", "level_min": 1, "layer": "front", "rect": [385, 770, 240, 215]},
-    {"id": "schoenbrunn", "fact": "schoenbrunn", "name": "Schloss Schönbrunn", "prompt": "Mach ein Foto vom Schloss Schönbrunn!", "level_min": 2, "layer": "back", "rect": [1330, 125, 400, 225]},
+    {"id": "schoenbrunn", "fact": "schoenbrunn", "name": "Schloss Schönbrunn", "prompt": "Mach ein Foto vom Schloss Schönbrunn!", "level_min": 2, "layer": "back", "rect": [1205, 200, 600, 185]},
     {"id": "fiaker", "fact": "fiaker", "name": "Fiaker", "prompt": "Mach ein Foto vom Fiaker!", "level_min": 2, "layer": "painted", "rect": [1110, 745, 265, 165]}
   ],
   "odd_objects": [
     {"id": "iglu", "name": "Iglu", "text": "Ein Iglu aus Schnee gehört nicht nach Wien.", "layer": "front", "rect": [1290, 1030, 220, 150]},
     {"id": "pyramide", "name": "Pyramide", "text": "Die Pyramiden stehen in Ägypten.", "layer": "front", "rect": [1270, 1000, 230, 170]},
-    {"id": "eiffelturm", "name": "Eiffelturm", "text": "Der Eiffelturm steht in Paris.", "layer": "back", "rect": [1180, 60, 150, 400]}
+    {"id": "eiffelturm", "name": "Eiffelturm", "text": "Der Eiffelturm steht in Paris.", "layer": "back", "rect": [180, 36, 160, 330]}
   ],
   "odd_prompt": "Was gehört nicht nach Wien?",
   "questions": [
@@ -39,6 +40,7 @@
   ],
   "lines": {
     "arrival": "Servus! Willkommen in Wien!",
+    "friend": "Das ist Poldi, die Taube. Poldi zeigt uns die Stadt!",
     "intro": "Wir machen eine Foto-Safari. Tippe auf das, was ich dir sage!"
   }
 }

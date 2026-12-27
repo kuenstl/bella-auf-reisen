@@ -93,8 +93,13 @@ func _run() -> void:
 	await wait(1)
 	await shot("02_tirol")
 	await tap(map.pin("wien"))
+	await wait(1.2)
+	await shot("03_train")
+	await wait(3)
 	expect(main.screen is FotoSafari, "tapping Wien starts the game")
 	var game: FotoSafari = main.screen
+	await wait(Sound.duration(game.land.lines.arrival))
+	await shot("04_friend")
 	for n in game.tasks.size():
 		if not game.accepting:
 			await game.task_ready

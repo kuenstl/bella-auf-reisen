@@ -37,6 +37,20 @@ class Marks extends Control:
 					draw_polyline(PackedVector2Array([p + Vector2(dir.x * 52, 0), p, p + Vector2(0, dir.y * 52)]), color_width[0], color_width[1], true)
 
 
+## A distant green hill behind the roofs, so that Schönbrunn does not float in the sky.
+class Hill extends Control:
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		for layer in [[0.0, Color("b9cfa6")], [14.0, Color("a5c08f")]]:
+			var pts := PackedVector2Array()
+			for i in 41:
+				var a := PI * i / 40.0
+				pts.append(Vector2(size.x / 2 - cos(a) * size.x / 2, size.y - sin(a) * (size.y - layer[0])))
+			draw_colored_polygon(pts, layer[1])
+
+
 func _build_world() -> void:
 	_world.clip_contents = false
 	UI.place(self, _world, Rect2(Vector2.ZERO, SCREEN))
@@ -48,6 +62,7 @@ func _build_world() -> void:
 			objects.append(t.object)
 	for o: Dictionary in objects:
 		_visible_objects.append(o)
+	UI.place(_world, Hill.new(), Rect2(1080, 345, 800, 200))
 	for o in _visible_objects:
 		if o.layer == "back":
 			_add_art(o.id, rect_of(o))

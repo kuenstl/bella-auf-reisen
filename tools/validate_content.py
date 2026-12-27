@@ -39,7 +39,7 @@ for land_id in common["playable"]:
     for x in land["objects"] + land["odd_objects"] + land["stickers"]:
         if x.get("layer") != "painted":
             image(x["id"])
-for name in ["bella_idle", "bella_wave", "bella_walk", "bella_cheer", "bella_think", "bella_sleep", "wien_scene", "wien_scene_front"]:
+for name in ["bella_idle", "bella_wave", "bella_walk", "bella_cheer", "bella_think", "bella_sleep", "wien_scene", "wien_scene_front", "taube", "zug", "map_background"]:
     check((ROOT / f"assets/images/{name}.webp").exists(), f"image {name} is missing")
 for name in ["tap", "shutter", "success", "try_again", "stamp", "fanfare"]:
     check((ROOT / f"assets/audio/sfx/{name}.ogg").exists(), f"sound {name} is missing")

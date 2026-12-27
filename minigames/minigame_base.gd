@@ -31,7 +31,13 @@ func _ready() -> void:
 	bubble.pose("walk")
 	await say("arrival_" + land.id, land.lines.arrival)
 	bubble.pose("wave")
+	var friend := UI.place(self, ArtView.new(land.friend), Rect2(1240, 850, 260, 320)) as Control
+	UI.pop_in(friend)
+	await say("friend_" + land.id, land.lines.friend)
 	await say("intro_" + land.id, land.lines.intro)
+	var leave := create_tween()
+	leave.tween_property(friend, "position:x", 2000.0, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	leave.tween_callback(friend.queue_free)
 	next_task()
 
 
