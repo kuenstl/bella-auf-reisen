@@ -1,4 +1,8 @@
 {
+ "arrival_kaernten": {
+  "text": "Griaß di! Willkommen in Kärnten!",
+  "sha256": "c1a640cbab6cc33e911b341889ab81e866912caea913aedf995b6cc54619f073"
+ },
  "arrival_salzburg": {
   "text": "Grüß Gott! Willkommen in Salzburg!",
   "sha256": "ec2be243a87cc5b28a60824cf8f8f5ecde2eb472cb9724a49617a06055fa923b"
@@ -10,6 +14,10 @@
  "card_kindergeige": {
   "text": "Als Kind spielte Mozart auf einer kleinen Geige. Man kann sie heute noch in Salzburg sehen.",
   "sha256": "046b507c4cfdb9562ef5f5590359295b6b03d6b1b5fe3add0a2000bbf7c900d0"
+ },
+ "card_lindwurm": {
+  "text": "Der Lindwurm ist ein Drache. Sein Denkmal steht mitten in Klagenfurt.",
+  "sha256": "5a2aac11313f64b70cbf765f9769ce32c5f0be8e1960b559fddaac8a09fff656"
  },
  "card_lipizzaner": {
   "text": "Kleine Lipizzaner sind meistens dunkel. Erst nach Jahren werden sie weiß.",
@@ -23,6 +31,10 @@
   "text": "Salzburger Nockerl sind eine Süßspeise aus Eischnee. Sie sehen aus wie Berge mit Schnee.",
   "sha256": "2b5ec8180aa51e39c0b1fc73ddb84eb005143e25d362e2b3399949905f7416e7"
  },
+ "card_reindling": {
+  "text": "Der Reindling ist ein süßer Kuchen mit Zimt und Rosinen. In Kärnten isst man ihn zu Ostern.",
+  "sha256": "9f6a7c6fe3dbca6222cbc4987b8c486eadfa6a2758a3b4f6c549b3b3cd86b1d7"
+ },
  "card_sachertorte": {
   "text": "Die Sachertorte ist eine Schokoladentorte mit Marillenmarmelade.",
   "sha256": "1f82f13529687f74f56c4c5b92956da3aa29c7a8c7f3c6cffed3d2ee5b256f7d"
@@ -31,6 +43,10 @@
   "text": "Salz war früher sehr wertvoll. Man nannte es das weiße Gold.",
   "sha256": "a3a5af3280f2bc40e32f61ba89fe7a967a7e23e0a7672160d4e4122d69015a84"
  },
+ "card_schluessel": {
+  "text": "Dieser goldene Schlüssel ist für alle, die 14 Tore geöffnet haben. So viele hat die Burg Hochosterwitz!",
+  "sha256": "f7112d38fb0a6c66b8b18e2e7647f98909dd698d8df4faa205538e829afa49e5"
+ },
  "card_schneekugel": {
   "text": "Die Wiener Schneekugel gibt es seit über 100 Jahren. Erfunden hat sie Erwin Perzy.",
   "sha256": "da07c78a9766b41f5cd85c749875bdad2d4207a316b8b3d6b9c2af7bee96ad2f"
@@ -38,6 +54,10 @@
  "card_schnitzel": {
   "text": "Ein echtes Wiener Schnitzel ist aus Kalbfleisch.",
   "sha256": "b336cbd4631c4f50659f0e3f5f4408eff7f39f488e597a7efe28250fa77e8926"
+ },
+ "card_woerthersee": {
+  "text": "Der Wörthersee ist der größte See in Kärnten. Dort fährt ein altes Dampfschiff.",
+  "sha256": "14b8a8a085f7b5cadbefa3411d4bf7e649981d547ed6cb4448c1df88a8798a7c"
  },
  "concert_ah_vous": {
   "text": "Murmel hat alle Noten wieder! Jetzt hören wir ein Kinderlied. Mozart hat dazu viele neue Stücke erfunden.",
@@ -63,6 +83,14 @@
   "text": "Super! Ein Adler ist auch auf dem Wappen von Österreich.",
   "sha256": "f89bc5030ee9458669c1ec5adb90cd516c54fb7d31d5736a9e5fdbe1821e15ba"
  },
+ "fact_adlerarena": {
+  "text": "Super! Auf der Burg Landskron kann man Adler und Falken fliegen sehen.",
+  "sha256": "69642da45edc6a250881c8eaf78017e5f051b9cec3e38704e9f4bdde442145ab"
+ },
+ "fact_affenberg": {
+  "text": "Super! Am Affenberg in Landskron leben über 100 Affen. Sie kommen aus Japan.",
+  "sha256": "be8e3120d15af648d8e1676dae82a12d7e15ca75f9ceabb07c5ab3baea2fee28"
+ },
  "fact_bezirke": {
   "text": "Super! Wien hat 23 Bezirke.",
   "sha256": "17d1c5471b8cdcd230fb5f5706ed222e400220da371df6728594a35667e3cc9d"
@@ -83,6 +111,10 @@
   "text": "Super! Durch Wien fließt ein großer Fluss: die Donau.",
   "sha256": "17155ef0868b6c91dc8c431ebfeea66cd058aefd54b1d4f95c4ee62d47333db2"
  },
+ "fact_drau": {
+  "text": "Super! Der größte Fluss in Kärnten heißt Drau.",
+  "sha256": "b7ff32af4296d8d06a4979e5abecce8eccca1c38004c6ed3665aa41e041144e6"
+ },
  "fact_festung": {
   "text": "Super! Die Festung Hohensalzburg ist mehr als 900 Jahre alt.",
   "sha256": "6275faf4068a8e5c32c435ee88af9d18e17ee35736f258b3d02011e636123bbc"
@@ -95,25 +127,53 @@
   "text": "Super! Ein Fiaker ist eine Kutsche mit zwei Pferden.",
   "sha256": "61ad119e34f572ca322af3b244b79b0d173c19ed0d603d73a9d7e63c3b2ab779"
  },
+ "fact_glockner": {
+  "text": "Super! Der Großglockner ist der höchste Berg in Österreich. Er ist 3.798 Meter hoch.",
+  "sha256": "e416b4f49292981f8ba39ade3380dae085952d4874fe9813e243ad9ffcf0556d"
+ },
  "fact_hellbrunn": {
   "text": "Super! Das Schloss Hellbrunn ist mehr als 400 Jahre alt.",
   "sha256": "6719a7df6e28cd9e01e7f5f023592e9d61d78cee46ade61fd6351ef5dbecce99"
+ },
+ "fact_hochosterwitz": {
+  "text": "Super! Der Weg zur Burg Hochosterwitz führt durch 14 Tore.",
+  "sha256": "2f3b84350db67e0089cde46ae6bc0af77c8ec6cf1f09a8fc3b28c603ecb9f57d"
  },
  "fact_hofreitschule": {
   "text": "Super! In der Spanischen Hofreitschule in Wien zeigen die Lipizzaner ihre Kunststücke.",
   "sha256": "9f3a9fc5ed4d9bcdb443b1ba9dad5d2f15b5356b61438e99b1b02fc2607ba7cc"
  },
+ "fact_kasnudeln": {
+  "text": "Super! Kasnudeln sind Teigtaschen aus Kärnten. Innen sind Topfen, Erdäpfel und Kräuter.",
+  "sha256": "01a11e112ac3e8f320bfb31681aad2d3dc4df79b1bf85a0ed25b3a3470c6971f"
+ },
  "fact_kindergeige": {
   "text": "Super! Als Kind spielte Mozart auf einer kleinen Geige. Man kann sie heute noch in Salzburg sehen.",
   "sha256": "475ce4b485646192c64fa03b9e7f8435592c80841d03b927d51fb9f3973d8948"
+ },
+ "fact_klagenfurt": {
+  "text": "Super! Die Hauptstadt von Kärnten heißt Klagenfurt am Wörthersee.",
+  "sha256": "bccf049aa3c4b1b203651dcc67b33b9dd9b0752cbea1b627cd8466850963dedc"
  },
  "fact_krimml": {
   "text": "Super! Die Krimmler Wasserfälle sind die höchsten in Österreich. Das Wasser fällt 380 Meter tief.",
   "sha256": "928f1e29420fe39da2b8e2cade2badb25aded360cc0d8c533ec730eef0b74e7f"
  },
+ "fact_ktn_nachbarn": {
+  "text": "Super! Kärnten liegt ganz im Süden von Österreich. Daneben sind Italien und Slowenien.",
+  "sha256": "9e44767b236d12cde3d4684f492d5c2c507022379bd964e27a88309577765a9a"
+ },
+ "fact_lindwurm": {
+  "text": "Super! Der Lindwurm ist ein Drache. Sein Denkmal steht mitten in Klagenfurt.",
+  "sha256": "deaa25ad74e5c8825ecfc48344b1788b6c4af853e55185ba66f667f6180eb697"
+ },
  "fact_lipizzaner": {
   "text": "Super! Kleine Lipizzaner sind meistens dunkel. Erst nach Jahren werden sie weiß.",
   "sha256": "117f14a466e9198bc9eb6a9316812c1cf27e8e0bdcd6246b8de3a45d4a19ba6e"
+ },
+ "fact_minimundus": {
+  "text": "Super! In Minimundus stehen berühmte Häuser aus der ganzen Welt, aber ganz klein.",
+  "sha256": "980c7c428ef23049aae281f8e0bfca71bc1b51253830349b35482dcfac65f808"
  },
  "fact_mozart_haus": {
   "text": "Super! In diesem Haus wurde Wolfgang Amadeus Mozart geboren. Er war ein berühmter Musiker.",
@@ -166,6 +226,14 @@
  "fact_pummerin": {
   "text": "Super! Die größte Glocke im Stephansdom heißt Pummerin. Sie wiegt ungefähr 20.000 Kilo.",
   "sha256": "b4227a88a6a70b0a3ea59139626efb7dfcf22778aafe274384b1394bc9846fd2"
+ },
+ "fact_pyramidenkogel": {
+  "text": "Super! Der Turm am Pyramidenkogel ist aus Holz und 100 Meter hoch. Man kann hinunterrutschen!",
+  "sha256": "87afb8cbd6336a45f6afc36595afc2d70253c639833becc7327d53669413729c"
+ },
+ "fact_reindling": {
+  "text": "Super! Der Reindling ist ein süßer Kuchen mit Zimt und Rosinen. In Kärnten isst man ihn zu Ostern.",
+  "sha256": "61a177d1e16ba6253371ca268d27d24616582c8bb284f8eb29e5382d68204d1b"
  },
  "fact_riesenrad": {
   "text": "Super! Das Riesenrad steht im Prater. Es ist mehr als 100 Jahre alt.",
@@ -231,6 +299,10 @@
   "text": "Super! Der Tiergarten Schönbrunn ist der älteste Zoo der Welt.",
   "sha256": "b8ba66540c7f3a412a6a69e47014c6f7370499e1998790d59edcf29b558c6246"
  },
+ "fact_tropfsteine": {
+  "text": "Super! In der Höhle von Griffen gibt es Tropfsteine in vielen bunten Farben.",
+  "sha256": "76ff6b323adf6f2d8e3d7a75d6b1990f68af9f7c5c5e01b4f5ceb5b8b9d0c450"
+ },
  "fact_waggons": {
   "text": "Super! Das Riesenrad hat 15 rote Waggons. Früher waren es 30.",
   "sha256": "f4ba14efd636f6961a79932031b9318f18c914193c1affd7853b64feee2d452b"
@@ -246,6 +318,10 @@
  "fact_wien_people": {
   "text": "Super! In Wien leben mehr als zwei Millionen Menschen.",
   "sha256": "76c4bdc39d0fadab969aabca0b530254df4b7e880d0e52d9b77002154920284c"
+ },
+ "fact_woerthersee": {
+  "text": "Super! Der Wörthersee ist der größte See in Kärnten. Dort fährt ein altes Dampfschiff.",
+  "sha256": "6811d1eaa69c1389f266c5dc9b6c38c4918c6d87e3b6a5108854ebe7dab433ba"
  },
  "fact_zimmer": {
   "text": "Super! Das Schloss Schönbrunn hat mehr als 1.400 Zimmer.",
@@ -359,6 +435,10 @@
   "text": "Super! Der Wanderer geht auf den Berg.",
   "sha256": "f2ee82512d7696beeb8532ae113f28e8b86e961f9cb25430becb38cf359e76d0"
  },
+ "friend_again_kaernten": {
+  "text": "Lindi freut sich! Sie hat neue Rätsel für die nächsten Tore.",
+  "sha256": "e5c873ec2529fc4ec5d1a5550f65af599e1933a5672f31576f89be7ee38b2dda"
+ },
  "friend_again_salzburg": {
   "text": "Murmel freut sich! Der Wind hat wieder Noten verweht. Hilfst du suchen?",
   "sha256": "fa78b643debcf8954b5c115e90c76b4f8b13442821c09d9baa0428b22a6ac769"
@@ -367,6 +447,14 @@
   "text": "Resi freut sich, dass wir wieder da sind! Sie wünscht sich neue Fotos.",
   "sha256": "f052a9aa8ba8058c06f451af33ad726ed793eb4d1659fd411bee923a5ffbddce"
  },
+ "friend_kaernten": {
+  "text": "Das ist Lindi. Sie ist ein kleiner Lindwurm, das ist ein Drache.",
+  "sha256": "c234a3e3beb98ccf5c2330096abbc1497ebc3fcb815d8aaf7bc54e490fe6a812"
+ },
+ "friend_restart_kaernten": {
+  "text": "Lindi hat alle Tore wieder zugemacht. Öffnen wir sie noch einmal?",
+  "sha256": "3aa60eaace84a91146ff6dcb9baf302606597b4e19a9d8aab868dd2a58aab545"
+ },
  "friend_salzburg": {
   "text": "Das ist Murmel, das Murmeltier. Murmel will heute ein Konzert geben.",
   "sha256": "ea5381b8fc9538d323bac50e07cdf81bde43d543daa79aad5d30540bcc6213ab"
@@ -374,6 +462,10 @@
  "friend_wien": {
   "text": "Das ist Resi, die Taube. Sie wohnt hier und hat den Stempel von Wien.",
   "sha256": "4dd69558951ae82e2e2b7d89134f059e5153ff7bc9c156e520fc38006c8e65be"
+ },
+ "goal_kaernten": {
+  "text": "Lindi hat den Stempel für Omas Reisepass. Aber sie wohnt oben auf der Burg, hinter 14 Toren!",
+  "sha256": "3253dbc81b9e938c9aac223cebfdbc5558aa14cc050e102d8a5c3e8c553ac059"
  },
  "goal_salzburg": {
   "text": "Aber der Wind hat alle Noten verweht! Wenn wir sie finden, bekommen wir den Stempel für Omas Reisepass.",
@@ -398,6 +490,14 @@
  "hint_choice": {
   "text": "Ich helfe dir. Jetzt sind es weniger Antworten.",
   "sha256": "01678fa30a4db312437aae5a218d5854604f32ae9c322f0b303466fb0ef7f3ca"
+ },
+ "hint_pair": {
+  "text": "Ich helfe dir. Dreh eine Karte um, dann leuchtet die zweite!",
+  "sha256": "7554b5b86d47bfcd38e40e56e46e431c27217b66c8b2489db70710aa5623a9b0"
+ },
+ "intro_kaernten": {
+  "text": "Jedes Tor geht auf, wenn wir ein Rätsel lösen. Heute öffnen wir die ersten Tore.",
+  "sha256": "f8fb5f53a410bad8af26a2ef63ecab198d617090df616b133e1068dad90dfc34"
  },
  "intro_salzburg": {
   "text": "Mit den Pfeilen gehen wir durch das Land Salzburg. Auf Glocken spielen wir die Melodie nach.",
@@ -643,9 +743,53 @@
   "text": "Du bist richtig gut! Beim nächsten Mal wird es ein bisschen schwerer.",
   "sha256": "5a06111e686cebfd067510b9984c269219104bf7ca69424cc2da6753b6e84e47"
  },
+ "name_ding_adler": {
+  "text": "Adler",
+  "sha256": "4f46306bfe46d9379bc7f5a373d7fc6bca68d6cdb4ccbcfaa484e381c246e96f"
+ },
+ "name_ding_affe": {
+  "text": "Affe",
+  "sha256": "9d54882e7172f0c056906317b7ac5282564c13e2971126b814d5a1f207db223e"
+ },
+ "name_ding_glockner": {
+  "text": "Großglockner",
+  "sha256": "5bb56af6c2a0e5e1606faaca2d8b70f41da52c2f676c6efaf0b8400d32b62c23"
+ },
+ "name_ding_kasnudeln": {
+  "text": "Kasnudeln",
+  "sha256": "19548a260ddbf0d8e9e346d89f6de8ebd3ee0e6e1f07897f5960ad2cebfbafc0"
+ },
+ "name_ding_lindwurm": {
+  "text": "Lindwurm",
+  "sha256": "94f5499102d92481d1569a5a3a9585f3cece03fd489c0340771affa1596fbb65"
+ },
+ "name_ding_minimundus": {
+  "text": "Minimundus",
+  "sha256": "c593df1ad47df2849c05e91edd9f0765d500c296d6a7bb59bb52993f96445bf6"
+ },
+ "name_ding_reindling": {
+  "text": "Reindling",
+  "sha256": "9e284af5539284f40ba60f0211e6152bf61dc90b815a99f16b769d657e2034a2"
+ },
+ "name_ding_schiff": {
+  "text": "Dampfschiff",
+  "sha256": "44bd89d66b74e9857e3197c58885054dbeaf74027b3b23ceed83f05be8858541"
+ },
+ "name_ding_tropfsteine": {
+  "text": "Tropfsteine",
+  "sha256": "cbf9b525aa6c89e6b3dae9437670e8f416641557da10269620970f3c22af2a6c"
+ },
+ "name_ding_turm": {
+  "text": "Aussichtsturm",
+  "sha256": "3bc46799cc9c4ff71a26ed8f3765e8f8587346f786391c2b1aa11dee3578fc20"
+ },
  "new_kindergeige": {
   "text": "Und hier ist ein Sticker für dich! Als Kind spielte Mozart auf einer kleinen Geige. Man kann sie heute noch in Salzburg sehen.",
   "sha256": "20b2aabc5697e9b6abbe3fdab84c95ae6de61080d6e4143ce4cb991babca52bd"
+ },
+ "new_lindwurm": {
+  "text": "Und hier ist ein Sticker für dich! Der Lindwurm ist ein Drache. Sein Denkmal steht mitten in Klagenfurt.",
+  "sha256": "90940359b7251ff14db6e946cce8b716c1ca0f1a9f8b276cfe02f1f7fcbd7f79"
  },
  "new_lipizzaner": {
   "text": "Und hier ist ein Sticker für dich! Kleine Lipizzaner sind meistens dunkel. Erst nach Jahren werden sie weiß.",
@@ -659,6 +803,10 @@
   "text": "Und hier ist ein Sticker für dich! Salzburger Nockerl sind eine Süßspeise aus Eischnee. Sie sehen aus wie Berge mit Schnee.",
   "sha256": "88876dab74de15909554f236492048af1f15d2cd279c581c3da409ae60af3702"
  },
+ "new_reindling": {
+  "text": "Und hier ist ein Sticker für dich! Der Reindling ist ein süßer Kuchen mit Zimt und Rosinen. In Kärnten isst man ihn zu Ostern.",
+  "sha256": "9c340f54675bc68bdd1e3f5226b63ce144262da87db9c93af5ed07eac4a42e86"
+ },
  "new_sachertorte": {
   "text": "Und hier ist ein Sticker für dich! Die Sachertorte ist eine Schokoladentorte mit Marillenmarmelade.",
   "sha256": "d48d431362e56439b83ce68afaa4712e7306e3fa8337117cbff985bb0688c684"
@@ -666,6 +814,10 @@
  "new_salz": {
   "text": "Und hier ist ein Sticker für dich! Salz war früher sehr wertvoll. Man nannte es das weiße Gold.",
   "sha256": "aeaf0ac8d90878d26e0624a47cdff7c393dadc8ff7b8cba3beb84ab3d5e9a5df"
+ },
+ "new_schluessel": {
+  "text": "Und hier ist ein Sticker für dich! Dieser goldene Schlüssel ist für alle, die 14 Tore geöffnet haben. So viele hat die Burg Hochosterwitz!",
+  "sha256": "e2e937316dc5664e7bf1028d694d32d6deff523ed76a48c03ca94afaf4982ddb"
  },
  "new_schneekugel": {
   "text": "Und hier ist ein Sticker für dich! Die Wiener Schneekugel gibt es seit über 100 Jahren. Erfunden hat sie Erwin Perzy.",
@@ -675,13 +827,21 @@
   "text": "Und hier ist ein Sticker für dich! Ein echtes Wiener Schnitzel ist aus Kalbfleisch.",
   "sha256": "584024b75ecb752b4b814db9bf1cf0bc406bb84a47efacb805a62d3016a1654b"
  },
+ "new_woerthersee": {
+  "text": "Und hier ist ein Sticker für dich! Der Wörthersee ist der größte See in Kärnten. Dort fährt ein altes Dampfschiff.",
+  "sha256": "288d76a0eff2858bdbbd0b56ce2f30b739570f033b1606c4f5d563aabc8f3f94"
+ },
+ "next_kaernten": {
+  "text": "Im Reisepass ist noch Platz! Jetzt fahren wir nach Kärnten.",
+  "sha256": "68e41e37f5917de0fc081792df50a09df9523bc559724d265b07d6ba94d2ce68"
+ },
  "next_salzburg": {
-  "text": "Ein Stempel ist schon im Reisepass! Jetzt fahren wir nach Salzburg.",
-  "sha256": "6eea4060f38c4b2f5cab0b89b993160a75000b765fa0b774b89539b0b33e7be2"
+  "text": "Im Reisepass ist noch Platz! Jetzt fahren wir nach Salzburg.",
+  "sha256": "4ef66ef0628dcd3b5f773e17f1f65ee3221b94d30acd325503ce345b23aed607"
  },
  "next_wien": {
-  "text": "Ein Stempel ist schon im Reisepass! Jetzt holen wir den Stempel von Wien.",
-  "sha256": "a749430f6470dad63b4e6d3b3a928b8feba85a10f92a88d3c6ca47c27d844826"
+  "text": "Im Reisepass ist noch Platz! Jetzt holen wir den Stempel von Wien.",
+  "sha256": "d12b16832e49d1597c29f6f446adb37ac8267d0805ed07972f39b318da6e2ec3"
  },
  "not_this_place": {
   "text": "Hier ist es nicht. Mit dem Pfeil gehen wir weiter!",
@@ -1883,6 +2043,10 @@
   "text": "Vorarlberg! Da fahren wir bald hin!",
   "sha256": "fed4256f24b23b50200fb5356554ee914f16102df66eb1565da0cfa8b6d3f9df"
  },
+ "stamp_again_kaernten": {
+  "text": "Geschafft! Lindi sagt Danke. Du bist richtig gut im Rätseln!",
+  "sha256": "2a9912fb713f3f32722b22559b8a3daf05d9f97cb421492b4c18b6e1a6169040"
+ },
  "stamp_again_salzburg": {
   "text": "Geschafft! Murmel sagt Danke für das schöne Konzert.",
   "sha256": "433d7aa81515b02d00a79d7c822cdbcd2782cfcb3860c76149e5f713822fce79"
@@ -1890,6 +2054,10 @@
  "stamp_again_wien": {
   "text": "Geschafft! Resi sagt Danke für die schönen neuen Fotos.",
   "sha256": "9e4ae450ae8b09e46ee106d8286d230f908a0f0fbbdf16e51721e9036e72574d"
+ },
+ "stamp_kaernten": {
+  "text": "Geschafft! Lindi drückt den Stempel von Kärnten in Omas Reisepass. Oma freut sich!",
+  "sha256": "f855ed28a67efc00c5684e5a13521ceb62f2b480e5876043a71c5ecc1902b5a5"
  },
  "stamp_salzburg": {
   "text": "Geschafft! Murmel drückt den Stempel von Salzburg in Omas Reisepass. Oma freut sich!",
@@ -2063,6 +2231,10 @@
   "text": "Mach ein Foto vom Stand mit dem Obst!",
   "sha256": "c8ae518bb6950fe8a1f4f614454f971aeebc1d50a3fe202b338d490d0495edc2"
  },
+ "task_pairs": {
+  "text": "Finde immer zwei gleiche Bilder!",
+  "sha256": "5a24c59eb5612d81eff349a00cfe36c842aa0624640cca13866084bda2c1c6b6"
+ },
  "task_pavillon": {
   "text": "Im Tiergarten steht ein gelbes Haus mit rundem Dach. Findest du es?",
   "sha256": "df0634a93448fe2f7591d023b30632ea6a7bdeb37279d694c95e0e8b11fc9e1b"
@@ -2078,6 +2250,10 @@
  "task_q_adler": {
   "text": "Welches Tier ist auf dem Wappen von Österreich?",
   "sha256": "5ad739633930e7cd04eec07c622f055f146ed52a5b006ab0eb71a3f94317f241"
+ },
+ "task_q_affen": {
+  "text": "Woher kommen die Affen vom Affenberg?",
+  "sha256": "4259bfc971593713114f4ff0eff3ef6f47a8eed13511fe63cc8ca6508ffb849b"
  },
  "task_q_bezirke": {
   "text": "Wie viele Bezirke hat Wien?",
@@ -2095,6 +2271,10 @@
   "text": "Welcher Fluss fließt durch Wien?",
   "sha256": "f869a2b7c1e9b9eb74a12a74eaf10410e0665196467636ae17e33237dda6fa0e"
  },
+ "task_q_drau": {
+  "text": "Wie heißt der größte Fluss in Kärnten?",
+  "sha256": "3a357000e0dc2e7e165fb276be9f17d5005fc33115d52506c30cf888ec136117"
+ },
  "task_q_festung": {
   "text": "Wie alt ist die Festung Hohensalzburg?",
   "sha256": "6fc2f6447ae67e04a9e651f2709439a558d0436ffcd5417c0d15205d8b2b40ef"
@@ -2106,6 +2286,14 @@
  "task_q_fuenf": {
   "text": "Wie alt war Mozart bei seinen ersten Stücken?",
   "sha256": "e9f51013b47f3164a94183886db94605c7207587bc3174e37a7898cb239fe865"
+ },
+ "task_q_glockner": {
+  "text": "Wie heißt der höchste Berg in Österreich?",
+  "sha256": "c404c77ca9f438c1c64c45b8ebb9bb15d8e34641fecc8d8fc8e2e1ffe6406d8f"
+ },
+ "task_q_griffen": {
+  "text": "Was gibt es in der Höhle von Griffen?",
+  "sha256": "7acdec1c5160941a224393240e4aad083a623933d84895f8f5691584f1324864"
  },
  "task_q_hellbrunn": {
   "text": "Was passiert in Hellbrunn?",
@@ -2119,9 +2307,25 @@
   "text": "Was machte der Kaiser früher im Prater?",
   "sha256": "95a71f9062bd80abf61d5f5252e2e42f55acdc8caccd6b0021c472cc18787481"
  },
+ "task_q_kasnudeln": {
+  "text": "Was ist in Kärntner Kasnudeln?",
+  "sha256": "66c88305372602419189ea6037a8c3b0ab19eba082261eaf9db0cb2b1165ea4e"
+ },
+ "task_q_klagenfurt": {
+  "text": "Wie heißt die Hauptstadt von Kärnten?",
+  "sha256": "39c77a6c341f8d4bb3a9e6c14f728d19b28f79364553dfd7a96afa426d7bef05"
+ },
  "task_q_krimml": {
   "text": "Was ist in Krimml besonders hoch?",
   "sha256": "8a96124939fceb25ed2a071d53678f804a5d84d976daf7fd2c468a06c064f1bb"
+ },
+ "task_q_lindwurm": {
+  "text": "Was ist ein Lindwurm?",
+  "sha256": "6f3a0ef4bdba63564675b24dff9970007c6f18e56e530f528e43e3857f8a9758"
+ },
+ "task_q_minimundus": {
+  "text": "Was sieht man in Minimundus?",
+  "sha256": "85e86a283a2b121f9f8435f57bc26445d756f1be67aee8cad954ef774984622f"
  },
  "task_q_mozart": {
   "text": "Welcher Musiker wurde in Salzburg geboren?",
@@ -2134,6 +2338,10 @@
  "task_q_murmeltier": {
   "text": "Was machen Murmeltiere im Winter?",
   "sha256": "6c65523bcb27f0c7552ee7000b1ba278318ab1fb9bcb5207bf7f35f141e3e40d"
+ },
+ "task_q_nachbarn": {
+  "text": "Welches Land liegt neben Kärnten?",
+  "sha256": "d52c8ffe144572e6f49e7d116d170ac674a1690b1b43ce33b54e1529a259095b"
  },
  "task_q_nockerl": {
   "text": "Was sind Salzburger Nockerl?",
@@ -2162,6 +2370,10 @@
  "task_q_pummerin": {
   "text": "Was ist die Pummerin?",
   "sha256": "36dc1e3685fd1d2dc2fc47d58494069d54426b6dbdbbacdc7ef4c268073dec71"
+ },
+ "task_q_reindling": {
+  "text": "Was ist ein Reindling?",
+  "sha256": "7cdfbde84186ba8a3b605b4bb6983cb910ee622fa0c67e0f381bf17d70dbf505"
  },
  "task_q_ringelspiel": {
   "text": "Was ist ein Ringelspiel?",
@@ -2203,9 +2415,21 @@
   "text": "Wer hat den Donauwalzer geschrieben?",
   "sha256": "3b0de74d520802a1122e863ca902dda62af548ae41d8822536d68015575e6130"
  },
+ "task_q_tore": {
+  "text": "Durch wie viele Tore geht man zur Burg Hochosterwitz?",
+  "sha256": "74881dfc5a5c402d224004140aa54a255f5a9403401f00ec5580bf1fc85f84e2"
+ },
+ "task_q_turm": {
+  "text": "Woraus ist der Turm am Pyramidenkogel?",
+  "sha256": "486f52c5a05b1b0073874dafafd0a81011721eb68c26c7b95a3d1eb8f75d2964"
+ },
  "task_q_waggons": {
   "text": "Wie viele Waggons hat das Riesenrad heute?",
   "sha256": "5a906932279b83d0e395ed2a5d37d38e6c4a2e32c454cae498b163df81232151"
+ },
+ "task_q_woerthersee": {
+  "text": "Wie heißt der größte See in Kärnten?",
+  "sha256": "ee01242b7b6daee807a0d28963feb07ffe43093f6d940d3c5f6044b763ea2655"
  },
  "task_q_zimmer": {
   "text": "Wie viele Zimmer hat das Schloss Schönbrunn?",
@@ -2230,6 +2454,10 @@
  "task_rosengang": {
   "text": "Such den grünen Gang mit den Rosen!",
   "sha256": "ca09ce069a512f97d6b49b0ab1b5c1800d3ba146efad9be4ec3a42ee4fcf59a5"
+ },
+ "task_row": {
+  "text": "Schau die Reihe genau an. Was kommt als Nächstes?",
+  "sha256": "eefb249aaddac2343449131918c6a1b5680c23fbceaef29ac6b5e98cbe9ef7e4"
  },
  "task_schieferturm": {
   "text": "Was gehört nicht nach Wien?",
@@ -2258,6 +2486,10 @@
  "task_seifenblasen": {
   "text": "Wer macht hier Seifenblasen?",
   "sha256": "10f85f5a5b12876fb4c1f4919367a66838f3f3930ab7b59deaec4d00ca29e1ca"
+ },
+ "task_shadow": {
+  "text": "Welches Bild passt zu diesem Schatten?",
+  "sha256": "a697cd17458ac96d4921fe6c1ace59b59349105ab10e4b2f447a19c982f68d3f"
  },
  "task_steingesicht": {
   "text": "Wer schaut hier so grimmig? Such das Gesicht aus Stein!",
@@ -2307,6 +2539,10 @@
   "text": "Wo steht ein Zwerg aus Stein?",
   "sha256": "17906f580becbb3ede9c8f3886fb85615816c48ee1aca4de87082788886b4556"
  },
+ "travel_kaernten": {
+  "text": "Alle einsteigen! Wir fahren nach Kärnten!",
+  "sha256": "8ca174d29c28ff1e70e7377f2e104ae979aaf2041336430fc37cb1730f7346be"
+ },
  "travel_salzburg": {
   "text": "Alle einsteigen! Wir fahren nach Salzburg!",
   "sha256": "51df52ff34cacc40b297066c9d00d7dc82ebb528e08299586895465aab88188a"
@@ -2315,12 +2551,16 @@
   "text": "Alle einsteigen! Wir fahren nach Wien!",
   "sha256": "4a5bfea31dc131393a0dc47935a276c9ef65561b5d329eced81c35478297db82"
  },
+ "treasure_kaernten": {
+  "text": "Hurra! Alle 14 Tore sind offen! Lindi schenkt dir den goldenen Schlüssel der Burg.",
+  "sha256": "2a377bf6cdc5051d2e123973241048ba712bcafc2066728228250c8127e2b22d"
+ },
  "try_again": {
   "text": "Fast! Versuch es noch einmal.",
   "sha256": "72d1dfecc8b49495395c7295ed62af4bea20128170629687f7fd6cca4677a079"
  },
  "welcome_back": {
-  "text": "Schon zwei Stempel! In Wien und in Salzburg gibt es noch viel mehr zu entdecken.",
-  "sha256": "00a7402d13d62f89c5779a6a7cd90a8696c08673e1d10a82816f0f465921cf8c"
+  "text": "So viele schöne Stempel! Wohin fahren wir heute? Überall gibt es noch mehr zu entdecken.",
+  "sha256": "1959120e03e2a9934d0cd4c1c6857db552a78624e0fb3bc7eb2709f9e49527ed"
  }
 }
