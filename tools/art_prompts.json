@@ -73,7 +73,8 @@
       "refs": [
         "pick:bella_idle"
       ],
-      "prompt": "Use the attached illustration only for painting style; do not show the cat. St. Stephen's Cathedral (Stephansdom) in Vienna, recognisable and architecturally faithful: one very tall slender Gothic south tower, the steep roof with its colourful zigzag pattern of glazed tiles in white, black, yellow and turquoise, and the shorter unfinished north tower with a small dome cap."
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. St. Stephen's Cathedral (Stephansdom) in Vienna, recognisable and architecturally faithful: one very tall slender Gothic south tower, the steep roof with its colourful zigzag pattern of glazed tiles in white, black, yellow and turquoise, and the shorter unfinished north tower with a small dome cap.",
+      "reference_only": true
     },
     "riesenrad": {
       "kind": "sprite",
@@ -89,7 +90,8 @@
       "refs": [
         "pick:bella_idle"
       ],
-      "prompt": "Use the attached illustration only for painting style; do not show the cat. Schönbrunn Palace in Vienna seen straight from the garden side, architecturally faithful: long symmetrical Baroque palace in warm Schönbrunn yellow with green window shutters, central section with staircase and columns, two side wings."
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. Schönbrunn Palace in Vienna seen straight from the garden side, architecturally faithful: long symmetrical Baroque palace in warm Schönbrunn yellow with green window shutters, central section with staircase and columns, two side wings.",
+      "reference_only": true
     },
     "elefant": {
       "kind": "sprite",
@@ -97,7 +99,8 @@
       "refs": [
         "pick:bella_idle"
       ],
-      "prompt": "Use the attached illustration only for painting style; do not show the cat. One friendly young elephant standing in side view, trunk slightly raised, happy."
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One friendly young elephant standing in side view, trunk slightly raised, happy.",
+      "reference_only": true
     },
     "iglu": {
       "kind": "sprite",
@@ -170,6 +173,42 @@
         "pick:bella_idle"
       ],
       "prompt": "Use the attached illustration only for painting style; do not show the cat. Very light, calm background for a map screen: pale cream sky, soft clouds, and very faint low Alpine mountains and meadows along the bottom edge. Very low contrast, large empty area in the middle."
+    },
+    "scene_stephansplatz": {
+      "kind": "scene",
+      "aspect": "16:9",
+      "refs": [
+        "pick:wien_scene",
+        "pick:stephansdom"
+      ],
+      "prompt": "Stephansplatz in Vienna with St. Stephen's Cathedral exactly as in the second attached picture, large and slightly right of the centre, standing directly on the paved square, elegant Viennese town houses and a café with small tables on both sides. No horse carriages. Children's hidden-object game scene seen from eye level on a sunny day, wide panorama, matching the painting style and colours of the first attached picture. Composition: the landmark sits in the upper two thirds with clear sky above its highest point and is completely visible; the lower quarter is calm open ground without any important object; several small calm spots on the ground, on benches or beside bushes where little things could be hidden later. A few small friendly people far away. No cats, no pigeons, no snow globes, no lettering on signs."
+    },
+    "scene_prater": {
+      "kind": "scene",
+      "aspect": "16:9",
+      "refs": [
+        "pick:wien_scene",
+        "pick:riesenrad"
+      ],
+      "prompt": "The Prater amusement park in Vienna with the historic Riesenrad Ferris wheel exactly as in the second attached picture, large and slightly right of the centre, standing directly on the ground, with chestnut trees, a small carousel, a balloon stall without lettering, park benches and a wide path. No Eiffel Tower, no cathedral, no horse carriages. Children's hidden-object game scene seen from eye level on a sunny day, wide panorama, matching the painting style and colours of the first attached picture. Composition: the landmark sits in the upper two thirds with clear sky above its highest point and is completely visible; the lower quarter is calm open ground without any important object; several small calm spots on the ground, on benches or beside bushes where little things could be hidden later. A few small friendly people far away. No cats, no pigeons, no snow globes, no lettering on signs."
+    },
+    "scene_schoenbrunn": {
+      "kind": "scene",
+      "aspect": "16:9",
+      "refs": [
+        "pick:wien_scene",
+        "pick:schoenbrunn"
+      ],
+      "prompt": "The garden of Schönbrunn Palace in Vienna with the palace exactly as in the second attached picture, wide and centred in the distance, standing directly on the ground, in front of it symmetrical Baroque flower beds, trimmed hedges, white statues, a fountain at the side and light gravel paths. No animals, no Ferris wheel. Children's hidden-object game scene seen from eye level on a sunny day, wide panorama, matching the painting style and colours of the first attached picture. Composition: the landmark sits in the upper two thirds with clear sky above its highest point and is completely visible; the lower quarter is calm open ground without any important object; several small calm spots on the ground, on benches or beside bushes where little things could be hidden later. A few small friendly people far away. No cats, no pigeons, no snow globes, no lettering on signs."
+    },
+    "scene_tiergarten": {
+      "kind": "scene",
+      "aspect": "16:9",
+      "refs": [
+        "pick:wien_scene",
+        "pick:elefant"
+      ],
+      "prompt": "Tiergarten Schönbrunn, the zoo in Vienna: a spacious elephant enclosure with exactly one young elephant as in the second attached picture, large and slightly right of the centre, standing on sandy ground beside a pool, with rocks and trees, a low wooden fence in front, a yellow Baroque pavilion in the background, and a bench and bushes on the visitors' path. No other animals. Children's hidden-object game scene seen from eye level on a sunny day, wide panorama, matching the painting style and colours of the first attached picture. Composition: the landmark sits in the upper two thirds with clear sky above its highest point and is completely visible; the lower quarter is calm open ground without any important object; several small calm spots on the ground, on benches or beside bushes where little things could be hidden later. A few small friendly people far away. No cats, no pigeons, no snow globes, no lettering on signs."
     }
   }
 }

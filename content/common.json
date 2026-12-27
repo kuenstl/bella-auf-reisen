@@ -14,6 +14,8 @@
     "try_again": "Fast! Versuch es noch einmal.",
     "nothing_here": "Hier ist es nicht. Schau noch einmal!",
     "hint": "Ich helfe dir. Schau, wo es leuchtet!",
+    "not_this_place": "Hier ist es nicht. Mit dem Pfeil gehen wir weiter!",
+    "hint_arrow": "Ich helfe dir. Folge dem Pfeil, der leuchtet!",
     "hint_choice": "Ich helfe dir. Jetzt sind es weniger Antworten.",
     "found": "Super!",
     "stamp": "Geschafft! Du bekommst einen Stempel in deinen Reisepass.",

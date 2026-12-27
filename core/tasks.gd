@@ -2,13 +2,15 @@ class_name Tasks
 extends RefCounted
 ## Chooses the tasks of one round. Things missed earlier come first.
 
-const FIND_COUNT := {1: 3, 2: 4, 3: 3}
+const FIND_COUNT := {1: 3, 2: 3, 3: 3}
 const QUESTION_COUNT := {1: 0, 2: 1, 3: 2}
 
 
 static func build(land: Dictionary, level: int, missed: Array, rng: RandomNumberGenerator) -> Array[Dictionary]:
 	var tasks: Array[Dictionary] = []
 	for o in _choose(land.objects, level, missed, FIND_COUNT[level], rng):
+		tasks.append({"type": "find", "id": o.id, "object": o, "prompt": o.prompt})
+	for o in _choose(land.small_objects, level, missed, 1, rng):
 		tasks.append({"type": "find", "id": o.id, "object": o, "prompt": o.prompt})
 	if level == 3:
 		var odd: Array = _shuffled(land.odd_objects, rng)

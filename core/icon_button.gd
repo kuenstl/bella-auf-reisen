@@ -4,6 +4,10 @@ extends Button
 
 var icon_name: String
 var tint: Color
+var glow := false:  ## Pulsing golden ring to guide the child.
+	set(value):
+		glow = value
+		queue_redraw()
 
 
 func _init(name_: String, on_press: Callable, tint_ := UI.RED) -> void:
@@ -19,9 +23,18 @@ func _init(name_: String, on_press: Callable, tint_ := UI.RED) -> void:
 	button_up.connect(queue_redraw)
 
 
+func _process(_delta: float) -> void:
+	if glow:
+		queue_redraw()
+
+
 func _draw() -> void:
 	var c := size / 2
 	var r := minf(size.x, size.y) / 2 - 4
+	if glow:
+		var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.006)
+		draw_circle(c, r + 14 + 16 * pulse, Color(UI.GOLD, 0.55), true, -1, true)
+		draw_circle(c, r + 10, UI.GOLD, true, -1, true)
 	draw_circle(c + Vector2(0, 5), r, Color(0, 0, 0, 0.18), true, -1, true)
 	draw_circle(c, r, tint.darkened(0.2) if is_pressed() else tint, true, -1, true)
 	draw_circle(c, r - 5, Color(1, 1, 1, 0.5), false, 4, true)
@@ -49,5 +62,9 @@ func _draw() -> void:
 			draw_line(Vector2(-14, -6), Vector2(14, -6), tint, 3)
 			draw_line(Vector2(0, -20), Vector2(0, 8), tint, 3)
 			draw_line(Vector2(-14, 21), Vector2(14, 21), tint, 5)
+		"left":
+			draw_colored_polygon(PackedVector2Array([Vector2(-36, 0), Vector2(0, -34), Vector2(0, -14), Vector2(34, -14), Vector2(34, 14), Vector2(0, 14), Vector2(0, 34)]), w)
+		"right":
+			draw_colored_polygon(PackedVector2Array([Vector2(36, 0), Vector2(0, -34), Vector2(0, -14), Vector2(-34, -14), Vector2(-34, 14), Vector2(0, 14), Vector2(0, 34)]), w)
 		"play":
 			draw_colored_polygon(PackedVector2Array([Vector2(-18, -30), Vector2(34, 0), Vector2(-18, 30)]), w)

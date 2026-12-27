@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0woyivyegfbf"
-path="res://.godot/imported/wien_scene_front.webp-adc59b85ceb77dcbf24e8a32a64a45f3.ctex"
+uid="uid://ojuljidnymhg"
+path="res://.godot/imported/scene_tiergarten.webp-adf1a918427dbcf6686da426b7cb507e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/wien_scene_front.webp"
-dest_files=["res://.godot/imported/wien_scene_front.webp-adc59b85ceb77dcbf24e8a32a64a45f3.ctex"]
+source_file="res://assets/images/scene_tiergarten.webp"
+dest_files=["res://.godot/imported/scene_tiergarten.webp-adf1a918427dbcf6686da426b7cb507e.ctex"]
 
 [params]
 

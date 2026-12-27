@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5n6mqf34ox6h"
-path="res://.godot/imported/schoenbrunn.webp-6887e700aaa26aaaf091bac8257c6dd3.ctex"
+uid="uid://gjx6xyven0ud"
+path="res://.godot/imported/scene_stephansplatz.webp-9e8b52055850919bb8d745142820118c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/schoenbrunn.webp"
-dest_files=["res://.godot/imported/schoenbrunn.webp-6887e700aaa26aaaf091bac8257c6dd3.ctex"]
+source_file="res://assets/images/scene_stephansplatz.webp"
+dest_files=["res://.godot/imported/scene_stephansplatz.webp-9e8b52055850919bb8d745142820118c.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wukut3trhg4c"
-path="res://.godot/imported/stephansdom.webp-8af7c72511905383b029ea4ed08a7ba3.ctex"
+uid="uid://dtsaih7dd3lqf"
+path="res://.godot/imported/scene_schoenbrunn.webp-e7f1dca2988cca98d748f4148e3e15e4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/stephansdom.webp"
-dest_files=["res://.godot/imported/stephansdom.webp-8af7c72511905383b029ea4ed08a7ba3.ctex"]
+source_file="res://assets/images/scene_schoenbrunn.webp"
+dest_files=["res://.godot/imported/scene_schoenbrunn.webp-e7f1dca2988cca98d748f4148e3e15e4.ctex"]
 
 [params]
 

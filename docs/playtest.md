@@ -13,7 +13,9 @@ Höchstens 20 Minuten, ein Elternteil ist dabei. Nur beobachten, nicht helfen. K
 | Findet das Kind Wien auf der Karte ohne Hilfe? | |
 | Versteht es die gesprochene Aufgabe? | |
 | Wo tippt es daneben oder zögert? | |
-| Hilft der gelbe Kreis? | |
+| Versteht es die Pfeile und findet es die fünf Orte? | |
+| Findet es die kleinen Dinge (Poldi, Schneekugel)? | |
+| Helfen der gelbe Kreis und der leuchtende Pfeil? | |
 | Was sagt es zu Bella? | |
 | Will es noch einmal spielen? | |
 

@@ -68,8 +68,7 @@ func wrong(id: String, text: String) -> void:
 	Save.add_unique("missed", current().id)
 	bubble.pose("think")
 	if rules.error():
-		_show_hint(current())
-		var hint := "hint_choice" if current().type == "choice" else "hint"
+		var hint := _show_hint(current())
 		Sound.say(hint, Content.line(hint))
 	else:
 		Sound.say(id, text)
@@ -112,8 +111,9 @@ func _start_task(_task: Dictionary) -> void:
 	pass
 
 
-func _show_hint(_task: Dictionary) -> void:
-	pass
+## Returns the id of the spoken line that explains the hint.
+func _show_hint(_task: Dictionary) -> String:
+	return "hint"
 
 
 func _end_task(_task: Dictionary) -> void:

@@ -1,16 +1,29 @@
 class_name FotoSafari
 extends MinigameBase
-## Wien: find the landmark and take a photo of it.
+## Wien: walk between five real places, find the right thing and take a photo of it.
+## Landmarks belong to one place. Small things hide in a new spot every round.
 
 const SCREEN := Vector2(1920, 1200)
 const MIN_TARGET := 160.0
+const SMALL_SIZE := 140.0
+const ODD_SIZE := 220.0
+const LEFT_ARROW := Rect2(24, 500, 160, 160)
+const RIGHT_ARROW := Rect2(1736, 500, 160, 160)
 
-var _world := Control.new()
-var _marks := Marks.new()
+var place := 0  ## Index into land.places, ordered as on a walk from west to east.
+var _hidden: Array[Dictionary] = []  ## Small and odd things with their place and rect.
+var _world: Control
+var _marks: Marks
+var _left: IconButton
+var _right: IconButton
+var _sign := UI.panel(UI.CARD, 40)
+var _sign_text := UI.label("", 38)
 var _photos: HBoxContainer
 var _choices: Control
 var _flash := ColorRect.new()
-var _visible_objects: Array[Dictionary] = []
+var _walking := false
+var _moves := 0
+var _guided := false
 
 
 ## Camera frame and hint ring, drawn above the scene.
@@ -37,52 +50,74 @@ class Marks extends Control:
 					draw_polyline(PackedVector2Array([p + Vector2(dir.x * 52, 0), p, p + Vector2(0, dir.y * 52)]), color_width[0], color_width[1], true)
 
 
-## A distant green hill behind the roofs, so that Schönbrunn does not float in the sky.
-class Hill extends Control:
-	func _init() -> void:
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	func _draw() -> void:
-		for layer in [[0.0, Color("b9cfa6")], [14.0, Color("a5c08f")]]:
-			var pts := PackedVector2Array()
-			for i in 41:
-				var a := PI * i / 40.0
-				pts.append(Vector2(size.x / 2 - cos(a) * size.x / 2, size.y - sin(a) * (size.y - layer[0])))
-			draw_colored_polygon(pts, layer[1])
-
-
 func _build_world() -> void:
-	_world.clip_contents = false
-	UI.place(self, _world, Rect2(Vector2.ZERO, SCREEN))
-	_world.gui_input.connect(_on_world_input)
-	_add_art("wien_scene", Rect2(Vector2.ZERO, SCREEN))
-	var objects: Array = land.objects.filter(func(o): return o.level_min <= level)
-	for t in tasks:
-		if t.type == "odd":
-			objects.append(t.object)
-	for o: Dictionary in objects:
-		_visible_objects.append(o)
-	UI.place(_world, Hill.new(), Rect2(1080, 345, 800, 200))
-	for o in _visible_objects:
-		if o.layer == "back":
-			_add_art(o.id, rect_of(o))
-	_add_art("wien_scene_front", Rect2(Vector2.ZERO, SCREEN))
-	for o in _visible_objects:
-		if o.layer == "front":
-			_add_art(o.id, rect_of(o))
-	_marks.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UI.place(_world, _marks, Rect2(Vector2.ZERO, SCREEN))
+	place = place_index(land.start_place)
+	_hide_things()
+	_world = _build_place()
+	add_child(_world)
+	_left = UI.place(self, IconButton.new("left", walk.bind(-1), Color("2f6f9f")), LEFT_ARROW) as IconButton
+	_right = UI.place(self, IconButton.new("right", walk.bind(1), Color("2f6f9f")), RIGHT_ARROW) as IconButton
+	UI.place(self, _sign, Rect2(190, 46, 620, 100))
+	UI.place(_sign, _sign_text, Rect2(20, 6, 580, 88))
+	_sign.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_photos = HBoxContainer.new()
 	_photos.alignment = BoxContainer.ALIGNMENT_END
 	_photos.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UI.place(self, _photos, Rect2(1100, 20, 796, 130))
+	UI.place(self, _photos, Rect2(1000, 20, 896, 130))
 	_flash.color = Color(1, 1, 1, 0)
 	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UI.place(self, _flash, Rect2(Vector2.ZERO, SCREEN))
+	_refresh_controls()
 
 
-func _add_art(id: String, rect: Rect2) -> void:
-	UI.place(_world, ArtView.new(id), rect)
+func place_index(id: String) -> int:
+	for i in land.places.size():
+		if land.places[i].id == id:
+			return i
+	push_error("Unknown place " + id)
+	return 0
+
+
+## Give every small or odd thing of this round its own random spot.
+func _hide_things() -> void:
+	var used := {}
+	for t in tasks:
+		if t.type == "choice" or t.object.has("place"):
+			continue
+		var at: Dictionary
+		var spot: int
+		while true:
+			at = land.places[rng.randi_range(0, land.places.size() - 1)]
+			spot = rng.randi_range(0, at.spots.size() - 1)
+			if not used.has([at.id, spot]):
+				break
+		used[[at.id, spot]] = true
+		var thing: Dictionary = t.object.duplicate()
+		var side := ODD_SIZE if t.type == "odd" else SMALL_SIZE
+		thing.place = at.id
+		thing.rect = spot_rect(at.spots[spot], side)
+		thing.hidden = true
+		t.object = thing
+		_hidden.append(thing)
+
+
+## A spot is the point on the ground where the thing stands.
+static func spot_rect(spot: Array, side: float) -> Array:
+	return [spot[0] - side / 2, spot[1] - side, side, side]
+
+
+func _build_place() -> Control:
+	var world := Control.new()
+	world.size = SCREEN
+	world.gui_input.connect(_on_world_input)
+	UI.place(world, ArtView.new(land.places[place].scene), Rect2(Vector2.ZERO, SCREEN))
+	for thing in _hidden:
+		if thing.place == land.places[place].id:
+			UI.place(world, ArtView.new(thing.get("art", thing.id)), rect_of(thing))
+	_marks = Marks.new()
+	_marks.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI.place(world, _marks, Rect2(Vector2.ZERO, SCREEN))
+	return world
 
 
 static func rect_of(o: Dictionary) -> Rect2:
@@ -92,31 +127,70 @@ static func rect_of(o: Dictionary) -> Rect2:
 ## Touch area: never smaller than a child's finger needs.
 static func touch_rect(o: Dictionary) -> Rect2:
 	var r := rect_of(o)
-	return r.grow_individual(maxf(0, (MIN_TARGET - r.size.x) / 2), maxf(0, (MIN_TARGET - r.size.y) / 2), maxf(0, (MIN_TARGET - r.size.x) / 2), maxf(0, (MIN_TARGET - r.size.y) / 2))
+	var extra := (Vector2(MIN_TARGET, MIN_TARGET) - r.size).max(Vector2.ZERO) / 2
+	return Rect2(r.position - extra, r.size + extra * 2)
+
+
+func is_here(o: Dictionary) -> bool:
+	return o.place == land.places[place].id
+
+
+## Direction of the place where the thing is: -1, 0 or 1.
+func direction_to(o: Dictionary) -> int:
+	return signi(place_index(o.place) - place)
+
+
+## The arrows. Walking around is never counted as an error.
+func walk(step: int) -> void:
+	if _walking or not accepting or place + step < 0 or place + step >= land.places.size():
+		return
+	_walking = true
+	_moves += 1
+	place += step
+	var old := _world
+	_world = _build_place()
+	_world.position.x = SCREEN.x * step
+	add_child(_world)
+	move_child(_world, old.get_index() + 1)
+	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	t.tween_property(old, "position:x", -SCREEN.x * step, 0.7)
+	t.tween_property(_world, "position:x", 0.0, 0.7)
+	t.chain().tween_callback(func():
+		old.queue_free()
+		_walking = false)
+	if _moves >= land.places.size() * 2:
+		_guided = true  # Searched for long enough.
+	_refresh_controls()
+	if _guided and is_here(current().object):
+		_marks.ring = rect_of(current().object)
+	Sound.say("place_%s_%s" % [land.places[place].id, current().id], "%s %s" % [land.places[place].line, current().prompt])
+
+
+func _refresh_controls() -> void:
+	var searching: bool = index >= 0 and index < tasks.size() and accepting and current().type != "choice"
+	_left.visible = searching and place > 0
+	_right.visible = searching and place < land.places.size() - 1
+	_sign_text.text = land.places[place].name
+	var direction := direction_to(current().object) if searching and _guided else 0
+	_left.glow = direction < 0
+	_right.glow = direction > 0
 
 
 func _start_task(task: Dictionary) -> void:
 	_marks.ring = Rect2()
 	_marks.frame = Rect2()
 	_marks.queue_redraw()
+	_moves = 0
+	_guided = level == 1  # The youngest always see which way to go.
 	if task.type == "choice":
 		_show_choices(task.question)
-	elif level == 1:
-		_zoom_to(rect_of(task.object).get_center(), 1.3)
+	_refresh_controls.call_deferred()
 
 
 func _end_task(_task: Dictionary) -> void:
 	if _choices:
 		_choices.queue_free()
 		_choices = null
-	_zoom_to(SCREEN / 2, 1.0)
-
-
-func _zoom_to(center: Vector2, zoom: float) -> void:
-	var pos := (SCREEN / 2 - center * zoom).clamp(SCREEN * (1 - zoom), Vector2.ZERO)
-	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	t.tween_property(_world, "scale", Vector2(zoom, zoom), 0.8)
-	t.tween_property(_world, "position", pos, 0.8)
 
 
 func _on_world_input(event: InputEvent) -> void:
@@ -125,10 +199,10 @@ func _on_world_input(event: InputEvent) -> void:
 
 
 func tap(pos: Vector2) -> void:
-	if not accepting or current().type == "choice":
+	if not accepting or _walking or current().type == "choice":
 		return
 	var target: Dictionary = current().object
-	if touch_rect(target).has_point(pos):
+	if is_here(target) and touch_rect(target).has_point(pos):
 		_take_photo(target)
 		return
 	var hit := _object_at(pos)
@@ -136,14 +210,16 @@ func tap(pos: Vector2) -> void:
 	_marks.queue_redraw()
 	if hit:
 		wrong("is_" + hit.id, "%s: %s" % [hit.name, Content.line("try_again")])
-	else:
+	elif is_here(target):
 		wrong("nothing_here", Content.line("nothing_here"))
+	else:
+		wrong("not_this_place", Content.line("not_this_place"))
 
 
 func _object_at(pos: Vector2) -> Dictionary:
 	var best := {}
-	for o in _visible_objects:
-		if touch_rect(o).has_point(pos):
+	for o: Dictionary in _hidden + land.objects:
+		if is_here(o) and touch_rect(o).has_point(pos):
 			if best.is_empty() or pos.distance_to(rect_of(o).get_center()) < pos.distance_to(rect_of(best).get_center()):
 				best = o
 	return best
@@ -157,10 +233,11 @@ func _take_photo(o: Dictionary) -> void:
 	_flash.color.a = 0.85
 	create_tween().tween_property(_flash, "color:a", 0.0, 0.5)
 	_add_photo(o)
-	if current().type == "odd":
-		right("odd_" + o.id, o.text)
-	else:
+	if o.has("fact"):
 		right("fact_" + o.fact, Content.fact(land.id, o.fact).text)
+	else:
+		right("found_" + o.id, o.text)
+	_refresh_controls()
 
 
 func _add_photo(o: Dictionary) -> void:
@@ -168,18 +245,20 @@ func _add_photo(o: Dictionary) -> void:
 	photo.custom_minimum_size = Vector2(120, 126)
 	photo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_photos.add_child(photo)
-	if o.layer == "painted":
-		var crop := AtlasTexture.new()
-		crop.atlas = load(ArtView.path_for("wien_scene"))
-		var k := crop.atlas.get_width() / SCREEN.x
-		crop.region = Rect2(rect_of(o).position * k, rect_of(o).size * k)
-		var view := TextureRect.new()
-		view.texture = crop
-		view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		UI.place(photo, view, Rect2(10, 10, 100, 90))
-	else:
-		UI.place(photo, ArtView.new(o.id), Rect2(10, 10, 100, 90))
+	if o.has("hidden"):
+		UI.place(photo, ArtView.new(o.get("art", o.id)), Rect2(10, 10, 100, 90))
+		return
+	var crop := AtlasTexture.new()
+	crop.atlas = load(ArtView.path_for(land.places[place].scene))
+	var k := crop.atlas.get_width() / SCREEN.x
+	crop.region = Rect2(rect_of(o).position * k, rect_of(o).size * k)
+	var view := TextureRect.new()
+	view.texture = crop
+	view.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	view.clip_contents = true
+	UI.place(photo, view, Rect2(10, 10, 100, 90))
 
 
 func _show_choices(q: Dictionary) -> void:
@@ -222,13 +301,17 @@ func _answer(option: int) -> void:
 		wrong("try_again", Content.line("try_again"))
 
 
-func _show_hint(task: Dictionary) -> void:
+func _show_hint(task: Dictionary) -> String:
 	if task.type == "choice":
 		# Leave only the right answer and, if one is still open, a single wrong one.
 		var open_wrong := choice_buttons().filter(func(b): return not b.disabled and b.get_meta("option") != int(task.question.answer))
 		for b in open_wrong.slice(1):
 			b.disabled = true
-	else:
-		_marks.ring = rect_of(task.object)
-		_marks.queue_redraw()
-		_zoom_to(rect_of(task.object).get_center(), 1.4)
+		return "hint_choice"
+	_guided = true
+	_refresh_controls()
+	if not is_here(task.object):
+		return "hint_arrow"
+	_marks.ring = rect_of(task.object)
+	_marks.queue_redraw()
+	return "hint"

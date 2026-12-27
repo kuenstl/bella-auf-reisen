@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dl2mcaxgktir6"
-path="res://.godot/imported/elefant.webp-ff2816a1219fcc99da1729d13d53e776.ctex"
+uid="uid://cpu1skvx0bftx"
+path="res://.godot/imported/scene_prater.webp-ec49f8f444b73528ff876082f0a28513.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/elefant.webp"
-dest_files=["res://.godot/imported/elefant.webp-ff2816a1219fcc99da1729d13d53e776.ctex"]
+source_file="res://assets/images/scene_prater.webp"
+dest_files=["res://.godot/imported/scene_prater.webp-ec49f8f444b73528ff876082f0a28513.ctex"]
 
 [params]
 

@@ -30,16 +30,22 @@ for land_id in common["playable"]:
     check(land["capital"] == CAPITALS[land_id], f"{land_id}: wrong capital {land['capital']}")
     for f in land["facts"]:
         check(f.get("source", "").startswith("https://") and f.get("verified"), f"{land_id}/{f['id']}: no source or date")
-    for x in land["objects"] + land["questions"] + land["stickers"]:
+    for x in land["objects"] + land["questions"] + land["stickers"] + [s for s in land["small_objects"] if "fact" in s]:
         check(x["fact"] in facts, f"{land_id}/{x['id']}: unknown fact {x['fact']}")
     for q in land["questions"]:
         check(0 <= q["answer"] < len(q["options"]) and len(set(q["options"])) == len(q["options"]), f"{q['id']}: bad options")
-    ids = [x["id"] for k in ("objects", "odd_objects", "questions", "stickers") for x in land[k]]
+    ids = [x["id"] for k in ("objects", "small_objects", "odd_objects", "questions", "stickers") for x in land[k]]
     check(len(ids) == len(set(ids)), f"{land_id}: duplicate ids")
-    for x in land["objects"] + land["odd_objects"] + land["stickers"]:
-        if x.get("layer") != "painted":
-            image(x["id"])
-for name in ["bella_idle", "bella_wave", "bella_walk", "bella_cheer", "bella_think", "bella_sleep", "wien_scene", "wien_scene_front", "taube", "zug", "map_background"]:
+    for x in land["small_objects"] + land["odd_objects"] + land["stickers"]:
+        image(x.get("art", x["id"]))
+    places = {p["id"] for p in land["places"]}
+    check(land["start_place"] in places, f"{land_id}: unknown start place")
+    for o in land["objects"]:
+        check(o["place"] in places, f"{land_id}/{o['id']}: unknown place {o['place']}")
+    for p in land["places"]:
+        check((ROOT / f"assets/images/{p['scene']}.webp").exists(), f"scene {p['scene']} is missing")
+        check(len(p["spots"]) >= 3, f"{land_id}/{p['id']}: needs at least 3 hiding spots")
+for name in ["bella_idle", "bella_wave", "bella_walk", "bella_cheer", "bella_think", "bella_sleep", "riesenrad", "taube", "zug", "map_background"]:
     check((ROOT / f"assets/images/{name}.webp").exists(), f"image {name} is missing")
 for name in ["tap", "shutter", "success", "try_again", "stamp", "fanfare"]:
     check((ROOT / f"assets/audio/sfx/{name}.ogg").exists(), f"sound {name} is missing")

@@ -106,11 +106,15 @@ func _run() -> void:
 		await wait(1.2)
 		var task := game.current()
 		await shot("1%d_%s_%s" % [n, task.type, task.id])
+		if n == 1:
+			await _visit_everything(game)
 		if n == 0:
 			await _miss(game)
 			await _miss(game)
 			await wait(1.2)
 			await shot("1%d_hint" % n)
+		if task.type != "choice":
+			await _walk_to(game, task.object)
 		if task.type == "choice":
 			var wrong: Array = game.choice_buttons().filter(func(b): return b.get_meta("option") != int(task.question.answer))
 			await tap_control(wrong[0])
@@ -162,16 +166,45 @@ func _run() -> void:
 	get_tree().quit(1 if problems else 0)
 
 
-func _miss(game: FotoSafari) -> void:
+## Follow the arrows to the thing, exactly as a child would.
+func _walk_to(game: FotoSafari, o: Dictionary) -> void:
+	for i in 6:
+		var direction := game.direction_to(o)
+		if direction == 0:
+			break
+		var arrow := game._left if direction < 0 else game._right
+		expect(arrow.visible, "arrow towards %s is visible" % o.id)
+		if game._guided:
+			expect(arrow.glow, "arrow towards %s glows" % o.id)
+		await tap_control(arrow)
+		await wait(1.0)
+	expect(game.is_here(o), "reached %s" % o.id)
+	await shot("5_at_" + o.id)
+
+
+## Every place can be reached, and walking is not an error.
+func _visit_everything(game: FotoSafari) -> void:
 	if game.current().type == "choice":
 		return
-	for pos in [Vector2(960, 960), Vector2(60, 760)]:
-		if not FotoSafari.touch_rect(game.current().object).has_point(pos):
-			var before := game.rules.errors
-			var target: Vector2 = game._world.get_global_transform() * pos
-			if not Rect2(0, 180, 1920, 680).has_point(target):
-				target = Vector2(1700, 500)
-			await tap(target)
+	var before := game.rules.errors
+	while game._left.visible:
+		await tap_control(game._left)
+		await wait(1.0)
+	for i in game.land.places.size():
+		expect(game.place == i, "place %d reached" % i)
+		await shot("4_place_%d" % i)
+		if i < game.land.places.size() - 1:
+			await tap_control(game._right)
+			await wait(1.0)
+	expect(not game._right.visible, "no arrow after the last place")
+	expect(game.rules.errors == before, "walking is not an error")
+
+
+func _miss(game: FotoSafari) -> void:
+	var before := game.rules.errors
+	for pos in [Vector2(960, 230), Vector2(960, 700), Vector2(600, 600), Vector2(400, 350)]:
+		if not (game.is_here(game.current().object) and FotoSafari.touch_rect(game.current().object).has_point(pos)):
+			await tap(pos)
 			expect(game.rules.errors == before + 1, "wrong tap is counted")
 			await wait(0.6)
 			return

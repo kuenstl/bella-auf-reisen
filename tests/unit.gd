@@ -59,9 +59,9 @@ func _tasks() -> void:
 	var rng := RandomNumberGenerator.new()
 	for s in 40:
 		rng.seed = s
-		check(Tasks.build(land, 1, [], rng).size() == 3, "level 1 has 3 tasks")
+		check(Tasks.build(land, 1, [], rng).size() == 4, "level 1 has 4 tasks")
 		check(Tasks.build(land, 2, [], rng).size() == 5, "level 2 has 5 tasks")
-		check(Tasks.build(land, 3, [], rng).size() == 6, "level 3 has 6 tasks")
+		check(Tasks.build(land, 3, [], rng).size() == 7, "level 3 has 7 tasks")
 		for t in Tasks.build(land, 1, [], rng):
 			check(t.type == "find" and t.object.level_min == 1, "level 1 only uses easy objects")
 		var ids := Tasks.build(land, 3, ["fiaker", "q_people"], rng).map(func(t): return t.id)
@@ -105,12 +105,34 @@ func _map() -> void:
 
 func _objects() -> void:
 	var land: Dictionary = Content.laender.wien
-	for o: Dictionary in land.objects + land.odd_objects:
+	var screen := Rect2(0, 0, 1920, 1200)
+	# Bubble, Bella, home, sign, photos and arrows must not cover the middle of anything.
+	var controls := [Rect2(300, 1000, 910, 180), Rect2(20, 860, 290, 330), Rect2(24, 24, 144, 144), Rect2(190, 46, 620, 100), Rect2(1000, 20, 896, 130), FotoSafari.LEFT_ARROW, FotoSafari.RIGHT_ARROW]
+	var things: Array = land.objects.duplicate()
+	for p: Dictionary in land.places:
+		for i in p.spots.size():
+			for side in [FotoSafari.SMALL_SIZE, FotoSafari.ODD_SIZE]:
+				things.append({"id": "%s spot %d" % [p.id, i], "rect": FotoSafari.spot_rect(p.spots[i], side)})
+	for o: Dictionary in things:
 		var r := FotoSafari.touch_rect(o)
 		check(r.size.x >= UI.MIN_TOUCH and r.size.y >= UI.MIN_TOUCH, "%s is large enough to touch" % o.id)
-		check(Rect2(0, 0, 1920, 1200).encloses(FotoSafari.rect_of(o)), "%s is on screen" % o.id)
-		for covered in [Rect2(300, 1000, 910, 180), Rect2(24, 24, 144, 144)]:
-			check(not covered.has_point(r.get_center()), "%s is not hidden behind a control" % o.id)
+		check(screen.encloses(FotoSafari.rect_of(o)), "%s is on screen" % o.id)
+		for c: Rect2 in controls:
+			check(not c.has_point(r.get_center()), "%s is not hidden behind a control" % o.id)
+	var seen := {}
+	for n in 30:
+		var game := FotoSafari.new("wien")
+		game.tasks = Tasks.build(land, 3, [], game.rng)
+		game._hide_things()
+		check(game._hidden.size() == 2, "one small and one odd thing are hidden")
+		check(game._hidden[0].rect != game._hidden[1].rect or game._hidden[0].place != game._hidden[1].place, "no two things share a spot")
+		for h in game._hidden:
+			seen[[h.place, h.rect[0]]] = true
+		check(not land.small_objects[0].has("place"), "content itself is not changed")
+		for c: Node in [game.bubble, game._sign, game._sign_text, game._flash]:
+			c.free()
+		game.free()
+	check(seen.size() > 8, "hiding spots change between rounds")
 
 
 func _voices() -> void:
