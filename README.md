@@ -45,7 +45,7 @@ AZURE_SPEECH_ID=<resource id> AZURE_SPEECH_REGION=swedencentral python3 tools/ma
 ```
 
 ## Adding a Bundesland
-Add `content/<id>.json` and the id under `playable` in `content/common.json`, with a `next_<id>` line. `game` chooses the minigame (`safari`, `concert` or `gates`). Ids of facts, tasks and stickers must be unique across all Bundesländer; the content check tells you.
+Add `content/<id>.json` and the id under `playable` in `content/common.json`, with a `next_<id>` line. The order under `playable` is the round trip that Bella suggests. `game` chooses the minigame (`safari`, `concert` or `gates`). Ids of facts, tasks and stickers must be unique across all Bundesländer; the content check tells you.
 
 A melody has all notes with their length for the final concert, and three parts of at least five notes to play back. Only use music whose composer died more than 70 years ago.
 
@@ -62,5 +62,6 @@ The pictures were made with the Gemini API. Its terms bar use in apps aimed at u
 
 ## Credits
 - Borders: Flooh Perlot, based on Statistik Austria (data.statistik.gv.at), CC BY 4.0, simplified: https://github.com/ginseng666/GeoJSON-TopoJSON-Austria
+- Railway lines: Natural Earth, 10m railroads (public domain), plus the Koralmbahn by hand. `tools/build_rails.py` finds the routes between the capitals.
 - Font: Andika, SIL Open Font License 1.1 (`assets/fonts/OFL.txt`)
 - Engine: Godot, MIT license

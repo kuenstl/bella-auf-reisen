@@ -80,6 +80,6 @@ func _confirm_reset() -> void:
 
 func _show_credits() -> void:
 	_new_page("Über das Spiel")
-	var text := "Bilder: mit KI erstellt (Google Gemini). Vorbild für Bella ist eine echte Katze.\n\nKarte: Flooh Perlot, nach Daten von Statistik Austria (data.statistik.gv.at), CC BY 4.0, vereinfacht.\n\nSchrift: Andika, SIL Open Font License 1.1.\n\nErstellt mit der Godot Engine, MIT-Lizenz (godotengine.org/license).\n\nDieses Spiel braucht kein Internet und sammelt keine Daten."
+	var text := "Bilder: mit KI erstellt (Google Gemini). Vorbild für Bella ist eine echte Katze.\n\nKarte: Flooh Perlot, nach Daten von Statistik Austria (data.statistik.gv.at), CC BY 4.0, vereinfacht. Bahnlinien: Natural Earth.\n\nSchrift: Andika, SIL Open Font License 1.1.\n\nErstellt mit der Godot Engine, MIT-Lizenz (godotengine.org/license).\n\nDieses Spiel braucht kein Internet und sammelt keine Daten."
 	UI.place(_page, UI.label(text, 36), Rect2(260, 160, 1400, 760))
 	UI.place(_page, UI.button("Zurück", _show_settings), Rect2(810, 980, 300, 150))

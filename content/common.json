@@ -4,7 +4,7 @@
     "oberoesterreich": "Oberösterreich", "salzburg": "Salzburg", "steiermark": "Steiermark",
     "tirol": "Tirol", "vorarlberg": "Vorarlberg", "wien": "Wien"
   },
-  "playable": ["wien", "salzburg", "kaernten"],
+  "playable": ["wien", "kaernten", "salzburg"],
   "levels": ["Kätzchen", "Katze", "Weltenbummlerin"],
   "story": [
     {"id": "hallo", "bella": "wave", "text": "Hallo! Ich bin Bella. Ich bin eine kleine Katze und sehr neugierig."},

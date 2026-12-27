@@ -99,10 +99,17 @@ func _run() -> void:
 	await tap(map.pin("tirol"))
 	await wait(1)
 	await shot("02_tirol")
+	expect(map._rails.way.is_empty(), "no railway on the map before the trip")
 	await tap(map.pin(land))
-	await wait(1.2)
+	await wait(2.4)
 	await shot("03_train")
-	await wait(3)
+	expect(map._rails.way == MapScreen.route("niederoesterreich" if land == "wien" else "wien", land), "only the line of this trip is shown")
+	expect(map._rails.travelled.size() > 1, "the train leaves a golden line behind")
+	for i in 40:
+		if main.screen != map:
+			break
+		await wait(0.2)
+	expect(Save.data.at == land, "Bella remembers where she is")
 	expect(main.screen is MinigameBase, "tapping the place starts the game")
 	if main.screen is GateGame:
 		await _play_gates(main.screen)
@@ -183,7 +190,8 @@ func _after_round() -> void:
 	await tap_control(find_button(main.screen, "home"))
 	await wait(1)
 	expect(main.screen is MapScreen, "back on the map")
-	expect(Sound.last_id == ("next_salzburg" if land == "wien" else "next_wien"), "Bella names the next stamp")
+	expect(Sound.last_id == ("next_kaernten" if land == "wien" else "next_wien"), "Bella names the next stamp")
+	expect(MapScreen.here() == land, "the train waits where Bella is")
 	await shot("23_map_done")
 	await tap_control(find_button(main.screen, "gear"))
 	await wait(0.5)
