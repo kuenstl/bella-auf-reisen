@@ -9,7 +9,7 @@ An offline learning game about the nine Austrian Bundesländer for Volksschule c
 |---|---|
 | `content/` | Facts (each with a source), questions, spoken lines, map outline |
 | `core/` | Content, save file, difficulty rules, speech, shared controls |
-| `scenes/` | Map, passport, settings, break screen |
+| `scenes/` | Story, map, passport, settings, break screen |
 | `minigames/` | `minigame_base.gd` holds the shared flow; each minigame adds its mechanic |
 | `tools/` | Image generation, sprite cutting, map, sounds, content check, APK export |
 | `art_raw/` | Every generated image and the cost log `ledger.jsonl` |
@@ -43,7 +43,7 @@ For a new version, raise `version/code` and `version/name` in `export_presets.cf
 - Two hints in one round: one level down in the next round.
 - Each visit asks new things first, then the ones not asked for longest. The order is kept in the save file.
 - At most one missed place and one missed question come back per visit, so a round never repeats as a whole.
-- Small and odd things (Poldi, a pyramid) are only in the picture while Bella asks for them, and never appear in the place the child is looking at.
+- Small and odd things (Resi, a pyramid) are only in the picture while Bella asks for them, and never appear in the place the child is looking at.
 
 ## Before publishing
 The pictures were made with the Gemini API. Its terms bar use in apps aimed at under-18s, and it is unresolved whether that covers pictures made beforehand. Get a written answer from Google or replace the pictures before any public release.

@@ -2,7 +2,10 @@ class_name IconButton
 extends Button
 ## Round button with an icon drawn in code.
 
-var icon_name: String
+var icon_name: String:
+	set(value):
+		icon_name = value
+		queue_redraw()
 var tint: Color
 var glow := false:  ## Pulsing golden ring to guide the child.
 	set(value):
@@ -62,6 +65,12 @@ func _draw() -> void:
 			draw_line(Vector2(-14, -6), Vector2(14, -6), tint, 3)
 			draw_line(Vector2(0, -20), Vector2(0, 8), tint, 3)
 			draw_line(Vector2(-14, 21), Vector2(14, 21), tint, 5)
+		"book":
+			draw_colored_polygon(PackedVector2Array([Vector2(-3, -20), Vector2(-36, -28), Vector2(-36, 22), Vector2(-3, 30)]), w)
+			draw_colored_polygon(PackedVector2Array([Vector2(3, -20), Vector2(36, -28), Vector2(36, 22), Vector2(3, 30)]), w)
+			for y in [-10, 4]:
+				draw_line(Vector2(-28, y - 5), Vector2(-11, y), tint, 4)
+				draw_line(Vector2(28, y - 5), Vector2(11, y), tint, 4)
 		"left":
 			draw_colored_polygon(PackedVector2Array([Vector2(-36, 0), Vector2(0, -34), Vector2(0, -14), Vector2(34, -14), Vector2(34, 14), Vector2(0, 14), Vector2(0, 34)]), w)
 		"right":

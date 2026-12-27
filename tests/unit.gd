@@ -167,7 +167,7 @@ func _texts() -> void:
 	var land: Dictionary = Content.laender.wien
 	var bubble := Bubble.new()
 	add_child(bubble)
-	var texts: Array = [land.odd_prompt] + land.places.map(func(p): return p.line)
+	var texts: Array = [land.odd_prompt] + land.places.map(func(p): return p.line) + land.lines.values()
 	for x: Dictionary in land.objects + land.small_objects + land.questions:
 		texts.append(x.prompt)
 	for x: Dictionary in land.facts + land.objects + land.small_objects:
@@ -177,6 +177,9 @@ func _texts() -> void:
 		bubble._show_text(text)
 		var font_size: int = bubble._text.get_theme_font_size("font_size")
 		check(UI.text_height(bubble._text) <= bubble._text.size.y and font_size >= 30, "bubble fits at size %d: %s" % [font_size, text])
+	for line: String in ["first_stamp", "welcome_back", "passport"]:
+		bubble._show_text(Content.line(line))
+		check(UI.text_height(bubble._text) <= bubble._text.size.y, "bubble fits: " + line)
 	bubble.free()
 	for q: Dictionary in land.questions:
 		for option: String in q.options:

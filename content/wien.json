@@ -632,17 +632,21 @@
   ],
   "lines": {
     "arrival": "Servus! Willkommen in Wien!",
-    "friend": "Das ist Poldi, die Taube. Poldi zeigt uns die Stadt!",
-    "intro": "Wir machen eine Foto-Safari durch Wien. Mit den Pfeilen gehen wir weiter!"
+    "friend": "Das ist Resi, die Taube. Sie wohnt hier und hat den Stempel von Wien.",
+    "goal": "Resi wünscht sich Fotos von ihrer Stadt. Dafür bekommen wir den Stempel für Omas Reisepass!",
+    "intro": "Hör gut zu, was Resi sehen will. Mit den Pfeilen gehen wir durch die Stadt.",
+    "friend_again": "Resi freut sich, dass wir wieder da sind! Sie wünscht sich neue Fotos.",
+    "stamp": "Geschafft! Resi drückt den Stempel von Wien in Omas Reisepass.",
+    "stamp_again": "Geschafft! Resi sagt Danke für die schönen neuen Fotos."
   },
   "small_objects": [
     {
-      "id": "klein_poldi",
+      "id": "klein_resi",
       "art": "taube",
-      "name": "Poldi",
+      "name": "Resi",
       "level_min": 1,
-      "prompt": "Poldi hat sich versteckt. Findest du die Taube?",
-      "text": "Da ist Poldi ja!"
+      "prompt": "Resi hat sich versteckt. Findest du die Taube?",
+      "text": "Da ist Resi ja!"
     },
     {
       "id": "klein_schneekugel",

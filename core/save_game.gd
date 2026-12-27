@@ -2,7 +2,7 @@ extends Node
 ## Progress and settings, stored only on this device.
 
 const DEFAULTS := {
-	"level": 1, "auto_level": true, "home_land": "wien", "visits": 0,
+	"level": 1, "auto_level": true, "home_land": "wien", "story": false,
 	"stamps": [], "stickers": [], "missed": [], "seen": [],
 	"voice_volume": 1.0, "sound_volume": 0.7, "subtitles": true,
 }
@@ -42,7 +42,7 @@ func save_game() -> void:
 
 
 func reset_progress() -> void:
-	for key: String in ["level", "visits", "stamps", "stickers", "missed", "seen"]:
+	for key: String in ["level", "story", "stamps", "stickers", "missed", "seen"]:
 		data[key] = DEFAULTS[key].duplicate() if DEFAULTS[key] is Array else DEFAULTS[key]
 	save_game()
 

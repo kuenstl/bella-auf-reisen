@@ -39,15 +39,13 @@ func _ready() -> void:
 		bg.show_behind_parent = true
 	UI.place(self, UI.label("Bellas Österreich-Reise", 72, UI.RED), Rect2(360, 20, 1200, 120))
 	UI.place(self, _bubble, Rect2(30, 850, 1240, 330))
+	UI.place(self, IconButton.new("book", main.show_story, UI.GREEN), Rect2(30, 24, 144, 144))
 	UI.place(self, IconButton.new("gear", main.show_settings, Color("8a7a6a")), Rect2(1746, 24, 144, 144))
 	UI.place(self, IconButton.new("passport", main.show_passport, Color("2f6f9f")), Rect2(1690, 990, 180, 180))
 	_bubble.pose("wave")
-	var first: bool = Save.data.visits == 0
-	Save.data.visits += 1
-	Save.save_game()
 	# The system voice needs a moment after the app starts.
 	await get_tree().create_timer(0.8).timeout
-	var line := "welcome" if first else "welcome_back"
+	var line := "first_stamp" if Save.data.stamps.is_empty() else "welcome_back"
 	Sound.say(line, Content.line(line))
 
 

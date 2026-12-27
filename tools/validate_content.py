@@ -38,6 +38,8 @@ for land_id in common["playable"]:
     check(len(ids) == len(set(ids)), f"{land_id}: duplicate ids")
     for x in land["small_objects"] + land["odd_objects"] + land["stickers"]:
         image(x.get("art", x["id"]))
+    for line in ["arrival", "friend", "goal", "intro", "friend_again", "stamp", "stamp_again"]:
+        check(land["lines"].get(line), f"{land_id}: line {line} is missing")
     places = {p["id"] for p in land["places"]}
     check(land["start_place"] in places, f"{land_id}: unknown start place")
     for o in land["objects"]:

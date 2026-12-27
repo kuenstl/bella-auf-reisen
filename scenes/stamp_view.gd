@@ -4,11 +4,13 @@ extends Control
 
 var _name: String
 var _done: bool
+var _ink: Color
 
 
-func _init(land_name: String, done: bool) -> void:
+func _init(land_name: String, done: bool, ink := UI.RED) -> void:
 	_name = land_name
 	_done = done
+	_ink = ink
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
@@ -16,9 +18,9 @@ func _draw() -> void:
 	var c := Vector2(size.x / 2, size.y / 2 - 14)
 	var r := 76.0
 	var font := get_theme_default_font()
-	var color := UI.RED if _done else Color("cbb88f")
+	var color := _ink if _done else Color("cbb88f")
 	if _done:
-		draw_circle(c, r, Color(UI.RED, 0.12), true, -1, true)
+		draw_circle(c, r, Color(_ink, 0.12), true, -1, true)
 		draw_circle(c, r, color, false, 7, true)
 		draw_circle(c, r - 13, color, false, 3, true)
 		_draw_paw(c, color)
