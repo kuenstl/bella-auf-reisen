@@ -73,6 +73,132 @@
       "grade_min": 1,
       "source": "https://www.sn.at/wochenende/das-erste-fohlen-art-530380",
       "verified": "2026-12-27"
+    },
+    {
+      "id": "dach",
+      "text": "Das bunte Dach vom Stephansdom hat mehr als 200.000 Ziegel.",
+      "grade_min": 2,
+      "source": "https://austria-forum.org/af/AustriaWiki/Stephansdom_(Wien)",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "pummerin",
+      "text": "Die größte Glocke im Stephansdom heißt Pummerin. Sie wiegt ungefähr 20.000 Kilo.",
+      "grade_min": 2,
+      "source": "https://www.wien.info/de/sightseeing/sehenswuerdigkeiten/stephansdom",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "waggons",
+      "text": "Das Riesenrad hat 15 rote Waggons. Früher waren es 30.",
+      "grade_min": 2,
+      "source": "https://wien.orf.at/v2/news/stories/2852611/",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "prater",
+      "text": "Im Prater ging früher der Kaiser auf die Jagd. Heute dürfen alle hinein.",
+      "grade_min": 2,
+      "source": "https://wien.orf.at/v2/news/stories/2751527/",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "ringelspiel",
+      "text": "Ringelspiel ist das österreichische Wort für Karussell.",
+      "grade_min": 1,
+      "source": "https://www.duden.de/rechtschreibung/Ringelspiel",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "naschmarkt",
+      "text": "Der größte Markt in Wien heißt Naschmarkt. Dort gibt es viel Obst und Gemüse.",
+      "grade_min": 1,
+      "source": "https://www.austria.info/de-at/locations/naschmarkt/",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "semmel",
+      "text": "Eine Kaisersemmel hat oben einen Stern mit fünf Teilen.",
+      "grade_min": 1,
+      "source": "https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/backerzeugnisse/kaisersemmel.html",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "sachertorte",
+      "text": "Die Sachertorte ist eine Schokoladentorte mit Marillenmarmelade.",
+      "grade_min": 1,
+      "source": "https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/backerzeugnisse/sachertorte.html",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "brunnen",
+      "text": "Man erzählt: Ein Kaiser fand hier eine Quelle und rief: Welch schöner Brunn! So kam Schönbrunn zu seinem Namen.",
+      "grade_min": 2,
+      "source": "https://www.austria.info/de-at/locations/schloss-schoenbrunn/",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "zimmer",
+      "text": "Das Schloss Schönbrunn hat mehr als 1.400 Zimmer.",
+      "grade_min": 2,
+      "source": "https://www.austria.info/en-us/locations/schoenbrunn-palace/",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "adler",
+      "text": "Ein Adler ist auch auf dem Wappen von Österreich.",
+      "grade_min": 2,
+      "source": "https://www.milak.at/geschichte/bundeswappen",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "pavillon",
+      "text": "Im Kaiserpavillon frühstückte früher die Kaiserfamilie. Rundherum waren die Tiere.",
+      "grade_min": 2,
+      "source": "https://www.zoovienna.at/media/uploads/kaiserpavillon_eventsheet_s_dp.pdf",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "ruessel",
+      "text": "Elefanten saugen Wasser in den Rüssel und spritzen es sich ins Maul. So trinken sie.",
+      "grade_min": 1,
+      "source": "https://www.deutscherpresseindex.de/?p=367864",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "panda",
+      "text": "Im Tiergarten Schönbrunn leben auch Große Pandas. Sie kommen aus China.",
+      "grade_min": 1,
+      "source": "https://wien.orf.at/stories/3305332/",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "bezirke",
+      "text": "Wien hat 23 Bezirke.",
+      "grade_min": 2,
+      "source": "https://austria-forum.org/af/AustriaWiki/Wien",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "donau",
+      "text": "Durch Wien fließt ein großer Fluss: die Donau.",
+      "grade_min": 1,
+      "source": "https://www.wien.gv.at/umwelt/gewaesser/donau/",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "strauss",
+      "text": "Der Donauwalzer ist von Johann Strauss. Er hat ihn in Wien geschrieben.",
+      "grade_min": 3,
+      "source": "https://www.wienmuseum.at/johann_strauss_wohnung_presse_en",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "hofreitschule",
+      "text": "In der Spanischen Hofreitschule in Wien zeigen die Lipizzaner ihre Kunststücke.",
+      "grade_min": 2,
+      "source": "https://www.austria.info/de-at/locations/spanische-hofreitschule/",
+      "verified": "2026-12-27"
     }
   ],
   "objects": [
@@ -120,23 +246,116 @@
       "level_min": 2,
       "rect": [1110, 745, 265, 165],
       "place": "platz"
+    },
+    {
+      "id": "ringelspiel",
+      "name": "Ringelspiel",
+      "prompt": "Mach ein Foto vom Ringelspiel!",
+      "level_min": 1,
+      "rect": [290, 665, 185, 190],
+      "place": "prater",
+      "fact": "ringelspiel"
+    },
+    {
+      "id": "luftballons",
+      "name": "Luftballons",
+      "prompt": "Wo gibt es bunte Luftballons? Mach ein Foto!",
+      "level_min": 1,
+      "rect": [705, 695, 170, 210],
+      "place": "prater",
+      "text": "So viele bunte Luftballons!"
+    },
+    {
+      "id": "obststand",
+      "name": "Obststand",
+      "prompt": "Mach ein Foto vom Stand mit dem Obst!",
+      "level_min": 1,
+      "rect": [1495, 770, 170, 150],
+      "place": "platz",
+      "fact": "naschmarkt"
+    },
+    {
+      "id": "baeckerstand",
+      "name": "Stand mit dem Gebäck",
+      "prompt": "Bella hat Hunger! Wo gibt es Brot und Gebäck?",
+      "level_min": 1,
+      "rect": [1680, 772, 190, 180],
+      "place": "platz",
+      "fact": "semmel"
+    },
+    {
+      "id": "teich",
+      "name": "Wasser für den Elefanten",
+      "prompt": "Wo kann der Elefant trinken und baden?",
+      "level_min": 1,
+      "rect": [1200, 900, 600, 160],
+      "place": "tiergarten",
+      "fact": "ruessel"
+    },
+    {
+      "id": "dach",
+      "name": "buntes Dach",
+      "prompt": "Mach ein Foto vom bunten Dach!",
+      "level_min": 2,
+      "rect": [860, 570, 310, 190],
+      "place": "stephansplatz",
+      "fact": "dach"
+    },
+    {
+      "id": "schlossbrunnen",
+      "name": "Brunnen",
+      "prompt": "Mach ein Foto vom Brunnen vor dem Schloss Schönbrunn!",
+      "level_min": 2,
+      "rect": [1390, 740, 360, 180],
+      "place": "schoenbrunn",
+      "fact": "brunnen"
+    },
+    {
+      "id": "pavillon",
+      "name": "Kaiserpavillon",
+      "prompt": "Im Tiergarten steht ein gelbes Haus mit rundem Dach. Findest du es?",
+      "level_min": 2,
+      "rect": [550, 388, 365, 335],
+      "place": "tiergarten",
+      "fact": "pavillon"
+    },
+    {
+      "id": "adler",
+      "name": "Adler",
+      "prompt": "Hoch oben auf dem Schloss sitzt ein Adler. Findest du ihn?",
+      "level_min": 3,
+      "rect": [925, 422, 70, 40],
+      "place": "schoenbrunn",
+      "fact": "adler"
+    },
+    {
+      "id": "tierpfleger",
+      "name": "Tierpfleger",
+      "prompt": "Wer passt im Tiergarten auf die Tiere auf? Schau genau!",
+      "level_min": 3,
+      "rect": [1028, 685, 38, 70],
+      "place": "tiergarten",
+      "text": "Das ist der Tierpfleger. Er kümmert sich um die Tiere."
     }
   ],
   "odd_objects": [
     {
       "id": "iglu",
       "name": "Iglu",
-      "text": "Ein Iglu aus Schnee gehört nicht nach Wien."
+      "text": "Ein Iglu aus Schnee gehört nicht nach Wien.",
+      "size": 220
     },
     {
       "id": "pyramide",
       "name": "Pyramide",
-      "text": "Die Pyramiden stehen in Ägypten."
+      "text": "Die Pyramiden stehen in Ägypten.",
+      "size": 220
     },
     {
       "id": "eiffelturm",
       "name": "Eiffelturm",
-      "text": "Der Eiffelturm steht in Paris."
+      "text": "Der Eiffelturm steht in Paris.",
+      "size": 220
     }
   ],
   "odd_prompt": "Was gehört nicht nach Wien?",
@@ -174,6 +393,222 @@
         "Über 2 Millionen",
         "Ungefähr 2.000",
         "Ungefähr 200"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_donau",
+      "fact": "donau",
+      "level_min": 2,
+      "prompt": "Welcher Fluss fließt durch Wien?",
+      "options": [
+        "Die Donau",
+        "Der Inn",
+        "Die Mur"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_pferde",
+      "fact": "fiaker",
+      "level_min": 2,
+      "prompt": "Wie viele Pferde ziehen einen Fiaker?",
+      "options": [
+        "Zwei",
+        "Eines",
+        "Zehn"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_schnitzel",
+      "fact": "schnitzel",
+      "level_min": 2,
+      "prompt": "Woraus ist ein echtes Wiener Schnitzel?",
+      "options": [
+        "Aus Kalbfleisch",
+        "Aus Fisch",
+        "Aus Käse"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_prater",
+      "fact": "riesenrad",
+      "level_min": 2,
+      "prompt": "Wo steht das Riesenrad?",
+      "options": [
+        "Im Prater",
+        "Im Tiergarten",
+        "Beim Stephansdom"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_ringelspiel",
+      "fact": "ringelspiel",
+      "level_min": 2,
+      "prompt": "Was ist ein Ringelspiel?",
+      "options": [
+        "Ein Karussell",
+        "Ein Kartenspiel",
+        "Eine Torte"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_sachertorte",
+      "fact": "sachertorte",
+      "level_min": 2,
+      "prompt": "Welche Marmelade ist in der Sachertorte?",
+      "options": [
+        "Marillenmarmelade",
+        "Erdbeermarmelade",
+        "Kirschmarmelade"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_panda",
+      "fact": "panda",
+      "level_min": 2,
+      "prompt": "Woher kommen die Großen Pandas im Tiergarten?",
+      "options": [
+        "Aus China",
+        "Aus Afrika",
+        "Aus Tirol"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_fohlen",
+      "fact": "lipizzaner",
+      "level_min": 2,
+      "prompt": "Welche Farbe haben kleine Lipizzaner meistens?",
+      "options": [
+        "Dunkel",
+        "Weiß",
+        "Gefleckt"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_adler",
+      "fact": "adler",
+      "level_min": 2,
+      "prompt": "Welches Tier ist auf dem Wappen von Österreich?",
+      "options": [
+        "Ein Adler",
+        "Ein Löwe",
+        "Ein Bär"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_zoo",
+      "fact": "tiergarten",
+      "level_min": 3,
+      "prompt": "Was ist am Tiergarten Schönbrunn besonders?",
+      "options": [
+        "Der älteste Zoo der Welt",
+        "Er hat nur Elefanten",
+        "Er ist unter der Erde"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_bezirke",
+      "fact": "bezirke",
+      "level_min": 3,
+      "prompt": "Wie viele Bezirke hat Wien?",
+      "options": [
+        "23",
+        "9",
+        "100"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_pummerin",
+      "fact": "pummerin",
+      "level_min": 3,
+      "prompt": "Was ist die Pummerin?",
+      "options": [
+        "Eine Glocke",
+        "Eine Kutsche",
+        "Eine Torte"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_waggons",
+      "fact": "waggons",
+      "level_min": 3,
+      "prompt": "Wie viele Waggons hat das Riesenrad heute?",
+      "options": [
+        "15",
+        "5",
+        "50"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_jagd",
+      "fact": "prater",
+      "level_min": 3,
+      "prompt": "Was machte der Kaiser früher im Prater?",
+      "options": [
+        "Er ging auf die Jagd",
+        "Er fuhr Riesenrad",
+        "Er fütterte Pandas"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_zimmer",
+      "fact": "zimmer",
+      "level_min": 3,
+      "prompt": "Wie viele Zimmer hat das Schloss Schönbrunn?",
+      "options": [
+        "Mehr als 1.400",
+        "Ungefähr 100",
+        "Genau 12"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_strauss",
+      "fact": "strauss",
+      "level_min": 3,
+      "prompt": "Wer hat den Donauwalzer geschrieben?",
+      "options": [
+        "Johann Strauss",
+        "Maria Theresia",
+        "Erwin Perzy"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_hofreitschule",
+      "fact": "hofreitschule",
+      "level_min": 3,
+      "prompt": "Wo zeigen die Lipizzaner ihre Kunststücke?",
+      "options": [
+        "In der Hofreitschule",
+        "Im Stephansdom",
+        "Im Riesenrad"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_schneekugel",
+      "fact": "schneekugel",
+      "level_min": 3,
+      "prompt": "Was hat Erwin Perzy erfunden?",
+      "options": [
+        "Die Schneekugel",
+        "Das Schnitzel",
+        "Den Fiaker"
       ],
       "answer": 0
     }
@@ -216,6 +651,23 @@
       "level_min": 1,
       "prompt": "Jemand hat eine Schneekugel verloren. Findest du sie?",
       "fact": "schneekugel"
+    },
+    {
+      "id": "klein_schnitzel",
+      "art": "sticker_schnitzel",
+      "name": "Wiener Schnitzel",
+      "level_min": 1,
+      "prompt": "Mmh, hier riecht es nach Schnitzel! Findest du es?",
+      "fact": "schnitzel"
+    },
+    {
+      "id": "klein_lipizzaner",
+      "art": "sticker_lipizzaner",
+      "name": "Lipizzaner",
+      "level_min": 1,
+      "size": 220,
+      "prompt": "Zwei Lipizzaner machen einen Ausflug. Findest du sie?",
+      "fact": "lipizzaner"
     }
   ],
   "start_place": "platz",
@@ -229,7 +681,9 @@
         [420, 880],
         [660, 800],
         [1560, 1170],
-        [1030, 935]
+        [1030, 935],
+        [330, 985],
+        [1420, 1160]
       ]
     },
     {
@@ -241,7 +695,9 @@
         [640, 960],
         [960, 970],
         [1350, 980],
-        [1540, 1130]
+        [1540, 1130],
+        [420, 1000],
+        [1130, 960]
       ]
     },
     {
@@ -253,7 +709,9 @@
         [480, 960],
         [700, 890],
         [1360, 1160],
-        [1270, 970]
+        [1270, 970],
+        [1610, 1130],
+        [340, 900]
       ]
     },
     {
@@ -265,7 +723,8 @@
         [400, 985],
         [1440, 1030],
         [1660, 1150],
-        [1790, 1010]
+        [1790, 1010],
+        [650, 1010]
       ]
     },
     {
@@ -277,7 +736,9 @@
         [400, 880],
         [800, 970],
         [1500, 1160],
-        [1660, 940]
+        [1660, 940],
+        [1240, 985],
+        [960, 900]
       ]
     }
   ]

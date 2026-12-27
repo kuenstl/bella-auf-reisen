@@ -19,6 +19,7 @@ func _ready() -> void:
 	_save()
 	_map()
 	_objects()
+	_texts()
 	_voices()
 	DirAccess.remove_absolute(Save.path)
 	print("%d checks, %d failed" % [checks, failed])
@@ -59,17 +60,44 @@ func _tasks() -> void:
 	var rng := RandomNumberGenerator.new()
 	for s in 40:
 		rng.seed = s
-		check(Tasks.build(land, 1, [], rng).size() == 4, "level 1 has 4 tasks")
-		check(Tasks.build(land, 2, [], rng).size() == 5, "level 2 has 5 tasks")
-		check(Tasks.build(land, 3, [], rng).size() == 7, "level 3 has 7 tasks")
-		for t in Tasks.build(land, 1, [], rng):
+		check(Tasks.build(land, 1, [], [], rng).size() == 4, "level 1 has 4 tasks")
+		check(Tasks.build(land, 2, [], [], rng).size() == 5, "level 2 has 5 tasks")
+		check(Tasks.build(land, 3, [], [], rng).size() == 7, "level 3 has 7 tasks")
+		for t in Tasks.build(land, 1, [], [], rng):
 			check(t.type == "find" and t.object.level_min == 1, "level 1 only uses easy objects")
-		var ids := Tasks.build(land, 3, ["fiaker", "q_people"], rng).map(func(t): return t.id)
+		var ids := Tasks.build(land, 3, ["fiaker", "q_people"], land.objects.map(func(o): return o.id), rng).map(func(t): return t.id)
 		check("fiaker" in ids and "q_people" in ids, "missed tasks come back")
 		var unique := {}
 		for id in ids:
 			unique[id] = true
 		check(unique.size() == ids.size(), "no task appears twice")
+	for level in [1, 2, 3]:
+		for s in 20:
+			rng.seed = s
+			_visits(land, level, rng)
+
+
+## Several visits in a row must bring new tasks, even if some were missed.
+func _visits(land: Dictionary, level: int, rng: RandomNumberGenerator) -> void:
+	Save.reset_progress()
+	var last: Array = []
+	var asked := {}
+	var facts := {}
+	for visit in 4:
+		var tasks := Tasks.build(land, level, [], Save.data.seen, rng)
+		var ids: Array = tasks.map(func(t): return t.id)
+		check(not ids.any(func(id): return id in last), "level %d visit %d repeats nothing from the visit before" % [level, visit])
+		facts.clear()
+		for t in tasks:
+			var fact: String = t.get("question", t.get("object", {})).get("fact", t.id)
+			check(not facts.has(fact), "fact %s is told once per round" % fact)
+			facts[fact] = true
+			asked[t.id] = true
+			Save.mark_seen(t.id)
+		last = ids
+	check(asked.size() >= {1: 12, 2: 17, 3: 26}[level], "level %d: %d different tasks in four visits" % [level, asked.size()])
+	var again := Tasks.build(land, level, Save.data.seen.duplicate(), Save.data.seen, rng)
+	check(again.filter(func(t): return t.id in last).size() <= 2, "missing everything does not repeat the round")
 
 
 func _save() -> void:
@@ -111,7 +139,7 @@ func _objects() -> void:
 	var things: Array = land.objects.duplicate()
 	for p: Dictionary in land.places:
 		for i in p.spots.size():
-			for side in [FotoSafari.SMALL_SIZE, FotoSafari.ODD_SIZE]:
+			for side in [FotoSafari.SMALL_SIZE, 220.0]:
 				things.append({"id": "%s spot %d" % [p.id, i], "rect": FotoSafari.spot_rect(p.spots[i], side)})
 	for o: Dictionary in things:
 		var r := FotoSafari.touch_rect(o)
@@ -119,20 +147,43 @@ func _objects() -> void:
 		check(screen.encloses(FotoSafari.rect_of(o)), "%s is on screen" % o.id)
 		for c: Rect2 in controls:
 			check(not c.has_point(r.get_center()), "%s is not hidden behind a control" % o.id)
-	var seen := {}
-	for n in 30:
-		var game := FotoSafari.new("wien")
-		game.tasks = Tasks.build(land, 3, [], game.rng)
-		game._hide_things()
-		check(game._hidden.size() == 2, "one small and one odd thing are hidden")
-		check(game._hidden[0].rect != game._hidden[1].rect or game._hidden[0].place != game._hidden[1].place, "no two things share a spot")
-		for h in game._hidden:
-			seen[[h.place, h.rect[0]]] = true
-		check(not land.small_objects[0].has("place"), "content itself is not changed")
-		for c: Node in [game.bubble, game._sign, game._sign_text, game._flash]:
-			c.free()
-		game.free()
-	check(seen.size() > 8, "hiding spots change between rounds")
+	for o: Dictionary in land.small_objects + land.odd_objects:
+		check(o.get("size", FotoSafari.SMALL_SIZE) <= 220, "%s fits the hiding spots" % o.id)
+	var spots := {}
+	var game := FotoSafari.new("wien")
+	for n in 200:
+		game.place = n % land.places.size()
+		var thing := game._hide(land.odd_objects[0])
+		check(not game.is_here(thing), "nothing pops up in front of the child")
+		spots[[thing.place, thing.rect[0]]] = true
+	check(spots.size() > 20, "hiding spots change")
+	check(not land.odd_objects[0].has("place"), "content itself is not changed")
+	for c: Node in [game.bubble, game._sign, game._sign_text, game._flash, game]:
+		c.free()
+
+
+## Everything Bella says must fit into her bubble in large letters, every answer on its button.
+func _texts() -> void:
+	var land: Dictionary = Content.laender.wien
+	var bubble := Bubble.new()
+	add_child(bubble)
+	var texts: Array = [land.odd_prompt] + land.places.map(func(p): return p.line)
+	for x: Dictionary in land.objects + land.small_objects + land.questions:
+		texts.append(x.prompt)
+	for x: Dictionary in land.facts + land.objects + land.small_objects:
+		if x.has("text"):
+			texts.append("%s %s" % [Content.line("found"), x.text])
+	for text: String in texts:
+		bubble._show_text(text)
+		var font_size: int = bubble._text.get_theme_font_size("font_size")
+		check(UI.text_height(bubble._text) <= bubble._text.size.y and font_size >= 30, "bubble fits at size %d: %s" % [font_size, text])
+	bubble.free()
+	for q: Dictionary in land.questions:
+		for option: String in q.options:
+			var b := UI.button(option, func(): pass, UI.RED, 56)
+			add_child(b)
+			check(b.get_minimum_size().x <= 900, "answer fits its button: " + option)
+			b.free()
 
 
 func _voices() -> void:

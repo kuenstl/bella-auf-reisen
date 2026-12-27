@@ -1,30 +1,44 @@
 class_name Tasks
 extends RefCounted
-## Chooses the tasks of one round. Things missed earlier come first.
+## Chooses the tasks of one round. New things come first, then the ones not asked for longest.
+## At most one place or question missed earlier comes back per round, so no round is a repeat.
 
 const FIND_COUNT := {1: 3, 2: 3, 3: 3}
 const QUESTION_COUNT := {1: 0, 2: 1, 3: 2}
 
 
-static func build(land: Dictionary, level: int, missed: Array, rng: RandomNumberGenerator) -> Array[Dictionary]:
+## `seen` holds the ids of all tasks asked so far, the latest at the end.
+static func build(land: Dictionary, level: int, missed: Array, seen: Array, rng: RandomNumberGenerator) -> Array[Dictionary]:
 	var tasks: Array[Dictionary] = []
-	for o in _choose(land.objects, level, missed, FIND_COUNT[level], rng):
+	var facts := {}  # No fact is told twice in one round.
+	for o in _choose(land.objects, level, missed, seen, FIND_COUNT[level], facts, rng):
 		tasks.append({"type": "find", "id": o.id, "object": o, "prompt": o.prompt})
-	for o in _choose(land.small_objects, level, missed, 1, rng):
+	for o in _choose(land.small_objects, level, [], seen, 1, facts, rng):
 		tasks.append({"type": "find", "id": o.id, "object": o, "prompt": o.prompt})
 	if level == 3:
-		var odd: Array = _shuffled(land.odd_objects, rng)
-		tasks.append({"type": "odd", "id": odd[0].id, "object": odd[0], "prompt": land.odd_prompt})
-	for q in _choose(land.questions, level, missed, QUESTION_COUNT[level], rng):
+		for o in _choose(land.odd_objects, level, [], seen, 1, facts, rng):
+			tasks.append({"type": "odd", "id": o.id, "object": o, "prompt": land.odd_prompt})
+	for q in _choose(land.questions, level, missed, seen, QUESTION_COUNT[level], facts, rng):
 		tasks.append({"type": "choice", "id": q.id, "question": q, "prompt": q.prompt})
 	return tasks
 
 
-static func _choose(items: Array, level: int, missed: Array, count: int, rng: RandomNumberGenerator) -> Array:
-	var allowed := _shuffled(items.filter(func(i): return i.level_min <= level), rng)
-	var first := allowed.filter(func(i): return i.id in missed)
-	var rest := allowed.filter(func(i): return i.id not in missed)
-	return (first + rest).slice(0, count)
+static func _choose(items: Array, level: int, missed: Array, seen: Array, count: int, facts: Dictionary, rng: RandomNumberGenerator) -> Array:
+	var allowed := _shuffled(items.filter(func(i): return i.get("level_min", 1) <= level), rng)
+	var order := allowed.filter(func(i): return i.id not in seen)
+	for id in seen:
+		order += allowed.filter(func(i): return i.id == id)
+	var again := order.filter(func(i): return i.id in missed).slice(0, 1)
+	var out := []
+	for item in again + order:
+		if out.size() == count:
+			break
+		if item in out or facts.has(item.get("fact", "")):
+			continue
+		out.append(item)
+		if item.has("fact"):
+			facts[item.fact] = true
+	return out
 
 
 static func _shuffled(items: Array, rng: RandomNumberGenerator) -> Array:

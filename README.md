@@ -41,7 +41,9 @@ For a new version, raise `version/code` and `version/name` in `export_presets.cf
 - Two errors in a row on a task: a hint appears.
 - Three tasks in a row solved at the first try: one level up in the next round.
 - Two hints in one round: one level down in the next round.
-- Missed tasks come back first in the next round.
+- Each visit asks new things first, then the ones not asked for longest. The order is kept in the save file.
+- At most one missed place and one missed question come back per visit, so a round never repeats as a whole.
+- Small and odd things (Poldi, a pyramid) are only in the picture while Bella asks for them, and never appear in the place the child is looking at.
 
 ## Before publishing
 The pictures were made with the Gemini API. Its terms bar use in apps aimed at under-18s, and it is unresolved whether that covers pictures made beforehand. Get a written answer from Google or replace the pictures before any public release.

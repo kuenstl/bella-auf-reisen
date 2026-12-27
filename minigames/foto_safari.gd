@@ -1,17 +1,18 @@
 class_name FotoSafari
 extends MinigameBase
 ## Wien: walk between five real places, find the right thing and take a photo of it.
-## Landmarks belong to one place. Small things hide in a new spot every round.
+## Landmarks belong to one place. Small and odd things hide in a random spot and are only
+## in the picture while Bella asks for them.
 
 const SCREEN := Vector2(1920, 1200)
 const MIN_TARGET := 160.0
 const SMALL_SIZE := 140.0
-const ODD_SIZE := 220.0
 const LEFT_ARROW := Rect2(24, 500, 160, 160)
 const RIGHT_ARROW := Rect2(1736, 500, 160, 160)
 
 var place := 0  ## Index into land.places, ordered as on a walk from west to east.
-var _hidden: Array[Dictionary] = []  ## Small and odd things with their place and rect.
+var _hidden := {}  ## The small or odd thing of the current task with its place and rect. Empty otherwise.
+var _hidden_view: ArtView  ## Its picture, if it is in the current place.
 var _world: Control
 var _marks: Marks
 var _left: IconButton
@@ -52,7 +53,6 @@ class Marks extends Control:
 
 func _build_world() -> void:
 	place = place_index(land.start_place)
-	_hide_things()
 	_world = _build_place()
 	add_child(_world)
 	_left = UI.place(self, IconButton.new("left", walk.bind(-1), Color("2f6f9f")), LEFT_ARROW) as IconButton
@@ -78,27 +78,16 @@ func place_index(id: String) -> int:
 	return 0
 
 
-## Give every small or odd thing of this round its own random spot.
-func _hide_things() -> void:
-	var used := {}
-	for t in tasks:
-		if t.type == "choice" or t.object.has("place"):
-			continue
-		var at: Dictionary
-		var spot: int
-		while true:
-			at = land.places[rng.randi_range(0, land.places.size() - 1)]
-			spot = rng.randi_range(0, at.spots.size() - 1)
-			if not used.has([at.id, spot]):
-				break
-		used[[at.id, spot]] = true
-		var thing: Dictionary = t.object.duplicate()
-		var side := ODD_SIZE if t.type == "odd" else SMALL_SIZE
-		thing.place = at.id
-		thing.rect = spot_rect(at.spots[spot], side)
-		thing.hidden = true
-		t.object = thing
-		_hidden.append(thing)
+## Put the small or odd thing of this task on a random spot. Never in the place the child
+## is looking at, or it would pop up before their eyes.
+func _hide(o: Dictionary) -> Dictionary:
+	var others: Array = land.places.filter(func(p): return p.id != land.places[place].id)
+	var at: Dictionary = others[rng.randi_range(0, others.size() - 1)]
+	var thing := o.duplicate()
+	thing.place = at.id
+	thing.rect = spot_rect(at.spots[rng.randi_range(0, at.spots.size() - 1)], o.get("size", SMALL_SIZE))
+	thing.hidden = true
+	return thing
 
 
 ## A spot is the point on the ground where the thing stands.
@@ -111,9 +100,9 @@ func _build_place() -> Control:
 	world.size = SCREEN
 	world.gui_input.connect(_on_world_input)
 	UI.place(world, ArtView.new(land.places[place].scene), Rect2(Vector2.ZERO, SCREEN))
-	for thing in _hidden:
-		if thing.place == land.places[place].id:
-			UI.place(world, ArtView.new(thing.get("art", thing.id)), rect_of(thing))
+	_hidden_view = null
+	if _hidden and is_here(_hidden):
+		_hidden_view = UI.place(world, ArtView.new(_hidden.get("art", _hidden.id)), rect_of(_hidden)) as ArtView
 	_marks = Marks.new()
 	_marks.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UI.place(world, _marks, Rect2(Vector2.ZERO, SCREEN))
@@ -182,12 +171,21 @@ func _start_task(task: Dictionary) -> void:
 	_marks.queue_redraw()
 	_moves = 0
 	_guided = level == 1  # The youngest always see which way to go.
+	if task.type != "choice" and not task.object.has("place"):
+		_hidden = _hide(task.object)
+		task.object = _hidden
 	if task.type == "choice":
 		_show_choices(task.question)
 	_refresh_controls.call_deferred()
 
 
 func _end_task(_task: Dictionary) -> void:
+	_hidden = {}
+	if _hidden_view:
+		var t := create_tween()
+		t.tween_property(_hidden_view, "modulate:a", 0.0, 0.4)
+		t.tween_callback(_hidden_view.queue_free)
+		_hidden_view = null
 	if _choices:
 		_choices.queue_free()
 		_choices = null
@@ -218,7 +216,7 @@ func tap(pos: Vector2) -> void:
 
 func _object_at(pos: Vector2) -> Dictionary:
 	var best := {}
-	for o: Dictionary in _hidden + land.objects:
+	for o: Dictionary in land.objects + ([_hidden] if _hidden else []):
 		if is_here(o) and touch_rect(o).has_point(pos):
 			if best.is_empty() or pos.distance_to(rect_of(o).get_center()) < pos.distance_to(rect_of(best).get_center()):
 				best = o

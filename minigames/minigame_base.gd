@@ -24,7 +24,7 @@ func _init(land_id: String) -> void:
 
 
 func _ready() -> void:
-	tasks = Tasks.build(land, level, Save.data.missed, rng)
+	tasks = Tasks.build(land, level, Save.data.missed, Save.data.seen, rng)
 	_build_world()
 	UI.place(self, bubble, Rect2(20, 860, 1190, 330))
 	UI.place(self, IconButton.new("home", main.show_map), Rect2(24, 24, 144, 144))
@@ -56,6 +56,8 @@ func next_task() -> void:
 		_finish()
 		return
 	bubble.pose("idle")
+	Save.mark_seen(current().id)
+	Save.save_game()  # So the next visit brings new tasks even after leaving early.
 	_start_task(current())
 	Sound.say("task_" + current().id, current().prompt)
 	accepting = true

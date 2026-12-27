@@ -30,8 +30,8 @@ for land_id in common["playable"]:
     check(land["capital"] == CAPITALS[land_id], f"{land_id}: wrong capital {land['capital']}")
     for f in land["facts"]:
         check(f.get("source", "").startswith("https://") and f.get("verified"), f"{land_id}/{f['id']}: no source or date")
-    for x in land["objects"] + land["questions"] + land["stickers"] + [s for s in land["small_objects"] if "fact" in s]:
-        check(x["fact"] in facts, f"{land_id}/{x['id']}: unknown fact {x['fact']}")
+    for x in land["objects"] + land["small_objects"] + land["questions"] + land["stickers"]:
+        check(x["fact"] in facts if "fact" in x else x.get("text"), f"{land_id}/{x['id']}: unknown fact {x.get('fact')} and no text")
     for q in land["questions"]:
         check(0 <= q["answer"] < len(q["options"]) and len(set(q["options"])) == len(q["options"]), f"{q['id']}: bad options")
     ids = [x["id"] for k in ("objects", "small_objects", "odd_objects", "questions", "stickers") for x in land[k]]

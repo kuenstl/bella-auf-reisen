@@ -3,7 +3,7 @@ extends Node
 
 const DEFAULTS := {
 	"level": 1, "auto_level": true, "home_land": "wien", "visits": 0,
-	"stamps": [], "stickers": [], "missed": [],
+	"stamps": [], "stickers": [], "missed": [], "seen": [],
 	"voice_volume": 1.0, "sound_volume": 0.7, "subtitles": true,
 }
 
@@ -42,9 +42,15 @@ func save_game() -> void:
 
 
 func reset_progress() -> void:
-	for key: String in ["level", "visits", "stamps", "stickers", "missed"]:
+	for key: String in ["level", "visits", "stamps", "stickers", "missed", "seen"]:
 		data[key] = DEFAULTS[key].duplicate() if DEFAULTS[key] is Array else DEFAULTS[key]
 	save_game()
+
+
+## Remember that a task was asked. The latest is always at the end.
+func mark_seen(id: String) -> void:
+	data.seen.erase(id)
+	data.seen.append(id)
 
 
 func add_unique(key: String, value: String) -> bool:

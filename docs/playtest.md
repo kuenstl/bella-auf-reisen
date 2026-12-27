@@ -18,6 +18,7 @@ Höchstens 20 Minuten, ein Elternteil ist dabei. Nur beobachten, nicht helfen. K
 | Helfen der gelbe Kreis und der leuchtende Pfeil? | |
 | Was sagt es zu Bella? | |
 | Will es noch einmal spielen? | |
+| Findet es beim zweiten und dritten Besuch genug Neues? | |
 
 **Eine Woche später fragen**
 1. Wo steht das Riesenrad?

@@ -105,6 +105,8 @@ func _run() -> void:
 			await game.task_ready
 		await wait(1.2)
 		var task := game.current()
+		# A pyramid must not stand around while the child looks for something else.
+		expect(game._hidden.get("id", "") == (task.id if task.type != "choice" and task.object.has("hidden") else ""), "only the thing asked for is hidden")
 		await shot("1%d_%s_%s" % [n, task.type, task.id])
 		if n == 1:
 			await _visit_everything(game)
@@ -130,6 +132,7 @@ func _run() -> void:
 		if n <= 1 or task.type != "find":
 			await shot("1%d_found" % n)
 		expect(not game.accepting, "task %s was solved" % task.id)
+		expect(task.id in Save.data.seen, "task %s is remembered" % task.id)
 	while not main.screen is PassportScreen:
 		await wait(0.5)
 	await wait(1.5)
