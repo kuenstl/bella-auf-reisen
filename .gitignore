@@ -1,0 +1,9 @@
+private_photos/
+.godot/
+build/
+*.apk
+*.aab
+*.idsig
+*.keystore
+*.jks
+__pycache__/

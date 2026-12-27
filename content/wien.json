@@ -1,0 +1,44 @@
+{
+  "id": "wien",
+  "name": "Wien",
+  "capital": "Wien",
+  "facts": [
+    {"id": "wien_both", "text": "Wien ist eine Stadt und auch ein Bundesland. Und Wien ist die Hauptstadt von Österreich.", "grade_min": 1, "source": "https://www.wien.gv.at/spezial/organisation-verwaltung/wien-als-gebietskorperschaft/wien-als-bundeshauptstadt/", "verified": "2026-12-27"},
+    {"id": "wien_people", "text": "In Wien leben mehr als zwei Millionen Menschen.", "grade_min": 3, "source": "https://www.statistik.at/fileadmin/announcement/2026/02/20260209Bevoelkerung1.1.2026EN.pdf", "verified": "2026-12-27"},
+    {"id": "stephansdom", "text": "Der hohe Turm vom Stephansdom ist mehr als 130 Meter hoch.", "grade_min": 1, "source": "https://www.austria.info/de-at/locations/stephansdom/", "verified": "2026-12-27"},
+    {"id": "riesenrad", "text": "Das Riesenrad steht im Prater. Es ist mehr als 100 Jahre alt.", "grade_min": 1, "source": "https://www.austria.info/de-at/locations/riesenrad/", "verified": "2026-12-27"},
+    {"id": "tiergarten", "text": "Der Tiergarten Schönbrunn ist der älteste Zoo der Welt.", "grade_min": 1, "source": "https://www.zoovienna.at/ueber-uns/tiergarten-schonbrunn/", "verified": "2026-12-27"},
+    {"id": "schoenbrunn", "text": "Im Schloss Schönbrunn wohnte früher im Sommer Maria Theresia mit ihrer Familie.", "grade_min": 2, "source": "https://www.wien.info/de/kunst-kultur/imperiales/schoenbrunn-357504", "verified": "2026-12-27"},
+    {"id": "fiaker", "text": "Ein Fiaker ist eine Kutsche mit zwei Pferden.", "grade_min": 1, "source": "https://austria-forum.org/af/Heimatlexikon/Fiaker", "verified": "2026-12-27"},
+    {"id": "schneekugel", "text": "Die Wiener Schneekugel gibt es seit über 100 Jahren. Erfunden hat sie Erwin Perzy.", "grade_min": 1, "source": "https://www.wien.info/de/sehen-erleben/shopping/schneekugel-357468", "verified": "2026-12-27"},
+    {"id": "schnitzel", "text": "Ein echtes Wiener Schnitzel ist aus Kalbfleisch.", "grade_min": 1, "source": "https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/speisen/wiener_schnitzel.html", "verified": "2026-12-27"},
+    {"id": "lipizzaner", "text": "Kleine Lipizzaner sind meistens dunkel. Erst nach Jahren werden sie weiß.", "grade_min": 1, "source": "https://www.sn.at/wochenende/das-erste-fohlen-art-530380", "verified": "2026-12-27"}
+  ],
+  "objects": [
+    {"id": "riesenrad", "fact": "riesenrad", "name": "Riesenrad", "prompt": "Mach ein Foto vom Riesenrad!", "level_min": 1, "layer": "back", "rect": [324, 50, 471, 490]},
+    {"id": "stephansdom", "fact": "stephansdom", "name": "Stephansdom", "prompt": "Mach ein Foto vom Stephansdom!", "level_min": 1, "layer": "back", "rect": [740, 50, 441, 580]},
+    {"id": "elefant", "fact": "tiergarten", "name": "Elefant", "prompt": "Mach ein Foto vom Elefanten aus dem Tiergarten!", "level_min": 1, "layer": "front", "rect": [385, 770, 240, 215]},
+    {"id": "schoenbrunn", "fact": "schoenbrunn", "name": "Schloss Schönbrunn", "prompt": "Mach ein Foto vom Schloss Schönbrunn!", "level_min": 2, "layer": "back", "rect": [1330, 125, 400, 225]},
+    {"id": "fiaker", "fact": "fiaker", "name": "Fiaker", "prompt": "Mach ein Foto vom Fiaker!", "level_min": 2, "layer": "painted", "rect": [1110, 745, 265, 165]}
+  ],
+  "odd_objects": [
+    {"id": "iglu", "name": "Iglu", "text": "Genau! Ein Iglu aus Schnee gehört nicht nach Wien.", "layer": "front", "rect": [1290, 1030, 220, 150]},
+    {"id": "pyramide", "name": "Pyramide", "text": "Genau! Die Pyramiden stehen in Ägypten.", "layer": "front", "rect": [640, 960, 220, 170]},
+    {"id": "eiffelturm", "name": "Eiffelturm", "text": "Genau! Der Eiffelturm steht in Paris.", "layer": "back", "rect": [1180, 60, 150, 400]}
+  ],
+  "odd_prompt": "Was gehört nicht nach Wien?",
+  "questions": [
+    {"id": "q_both", "fact": "wien_both", "level_min": 3, "prompt": "Ist Wien eine Stadt oder ein Bundesland?", "options": ["Beides!", "Nur eine Stadt", "Nur ein Bundesland"], "answer": 0},
+    {"id": "q_capital", "fact": "wien_both", "level_min": 2, "prompt": "Wie heißt die Hauptstadt von Österreich?", "options": ["Wien", "Graz", "Salzburg"], "answer": 0},
+    {"id": "q_people", "fact": "wien_people", "level_min": 3, "prompt": "Wie viele Menschen leben in Wien?", "options": ["Über 2 Millionen", "Ungefähr 2.000", "Ungefähr 200"], "answer": 0}
+  ],
+  "stickers": [
+    {"id": "sticker_schneekugel", "fact": "schneekugel", "name": "Schneekugel"},
+    {"id": "sticker_schnitzel", "fact": "schnitzel", "name": "Wiener Schnitzel"},
+    {"id": "sticker_lipizzaner", "fact": "lipizzaner", "name": "Lipizzaner"}
+  ],
+  "lines": {
+    "arrival": "Servus! Willkommen in Wien!",
+    "intro": "Wir machen eine Foto-Safari. Tippe auf das, was ich dir sage!"
+  }
+}
