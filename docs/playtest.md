@@ -18,6 +18,7 @@ Höchstens 20 Minuten, ein Elternteil ist dabei. Nur beobachten, nicht helfen. K
 | Findet es die kleinen Dinge (Resi, Schneekugel)? | |
 | Helfen der gelbe Kreis und der leuchtende Pfeil? | |
 | Salzburg: Versteht es, dass es die Glocken nachspielen soll? Hört es zu oder schaut es auf die Farben? | |
+| Kärnten: Welches Rätsel mag es am liebsten (Paare, Schatten, Reihe)? Ist eines zu schwer? | |
 | Was sagt es zu Bella? | |
 | Will es noch einmal spielen? | |
 | Findet es beim zweiten und dritten Besuch genug Neues? | |

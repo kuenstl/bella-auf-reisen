@@ -4,7 +4,7 @@
     "oberoesterreich": "Oberösterreich", "salzburg": "Salzburg", "steiermark": "Steiermark",
     "tirol": "Tirol", "vorarlberg": "Vorarlberg", "wien": "Wien"
   },
-  "playable": ["wien", "salzburg"],
+  "playable": ["wien", "salzburg", "kaernten"],
   "levels": ["Kätzchen", "Katze", "Weltenbummlerin"],
   "story": [
     {"id": "hallo", "bella": "wave", "text": "Hallo! Ich bin Bella. Ich bin eine kleine Katze und sehr neugierig."},
@@ -16,9 +16,11 @@
   ],
   "lines": {
     "first_stamp": "Tippe auf Wien! Dort holen wir den ersten Stempel für Omas Reisepass.",
-    "next_wien": "Ein Stempel ist schon im Reisepass! Jetzt holen wir den Stempel von Wien.",
-    "next_salzburg": "Ein Stempel ist schon im Reisepass! Jetzt fahren wir nach Salzburg.",
-    "welcome_back": "Schon zwei Stempel! In Wien und in Salzburg gibt es noch viel mehr zu entdecken.",
+    "next_wien": "Im Reisepass ist noch Platz! Jetzt holen wir den Stempel von Wien.",
+    "next_salzburg": "Im Reisepass ist noch Platz! Jetzt fahren wir nach Salzburg.",
+    "next_kaernten": "Im Reisepass ist noch Platz! Jetzt fahren wir nach Kärnten.",
+    "welcome_back": "So viele schöne Stempel! Wohin fahren wir heute? Überall gibt es noch mehr zu entdecken.",
+    "hint_pair": "Ich helfe dir. Dreh eine Karte um, dann leuchtet die zweite!",
     "hint_bell": "Ich helfe dir. Tippe auf die Glocke, die leuchtet!",
     "travel": "Alle einsteigen! Wir fahren nach %s!",
     "coming_soon": "Da fahren wir bald hin!",

@@ -29,28 +29,37 @@ used = {}  # ids name saved progress and recordings, so they must differ between
 for land_id in common["playable"]:
     land = json.loads((ROOT / f"content/{land_id}.json").read_text())
     facts = {f["id"] for f in land["facts"]}
+    get = lambda key: land.get(key, [])
     check(land["capital"] == CAPITALS[land_id], f"{land_id}: wrong capital {land['capital']}")
     for f in land["facts"]:
         check(f.get("source", "").startswith("https://") and f.get("verified"), f"{land_id}/{f['id']}: no source or date")
-    for x in land["objects"] + land["small_objects"] + land["questions"] + land["stickers"]:
+    for x in get("objects") + get("small_objects") + get("things") + land["questions"] + land["stickers"]:
         check(x["fact"] in facts if "fact" in x else x.get("text"), f"{land_id}/{x['id']}: unknown fact {x.get('fact')} and no text")
     for q in land["questions"]:
         check(0 <= q["answer"] < len(q["options"]) and len(set(q["options"])) == len(q["options"]), f"{q['id']}: bad options")
-    ids = [x["id"] for k in ("objects", "small_objects", "odd_objects", "questions", "stickers") for x in land[k]]
+    ids = [x["id"] for k in ("objects", "small_objects", "odd_objects", "things", "questions", "stickers") for x in get(k)]
     check(len(ids) == len(set(ids)), f"{land_id}: duplicate ids")
     for kind, items in {"fact": facts, "task": ids[:len(ids) - len(land["stickers"])], "sticker": [s["id"] for s in land["stickers"]]}.items():
         for i in items:
             check(used.setdefault((kind, i), land_id) == land_id, f"{land_id}: {kind} {i} is also used in {used.get((kind, i))}")
-    check(land["game"] in ("safari", "concert"), f"{land_id}: unknown game")
+    check(land["game"] in ("safari", "concert", "gates"), f"{land_id}: unknown game")
     image(land["map_icon"])
     image(land["friend"])
-    for melody in land.get("melodies", []):
+    for melody in get("melodies"):
         check(len(melody["parts"]) == len(land["tunes"]) == 3 and all(len(p) >= 5 for p in melody["parts"]), f"{melody['id']}: needs three parts of five notes")
         check({n for p in melody["parts"] for n in p} <= {n for n, _ in melody["notes"]}, f"{melody['id']}: a part has notes that the melody does not have")
-    for x in land["small_objects"] + land["odd_objects"] + land["stickers"]:
+    for x in get("small_objects") + get("odd_objects") + get("things") + land["stickers"]:
         image(x.get("art", x["id"]))
     for line in ["arrival", "friend", "goal", "intro", "friend_again", "stamp", "stamp_again"]:
         check(land["lines"].get(line), f"{land_id}: line {line} is missing")
+    if land["game"] == "gates":
+        check(len(land["gates"]) == 14, f"{land_id}: needs 14 gates")
+        check(len(get("things")) >= 8, f"{land_id}: needs at least 8 things for the puzzles")
+        check(set(land["puzzles"]) == {"pairs", "shadow", "row"}, f"{land_id}: a puzzle has no prompt")
+        check((ROOT / f"assets/images/{land['scene']}.webp").exists(), f"scene {land['scene']} is missing")
+        for line in ["friend_restart", "treasure"]:
+            check(land["lines"].get(line), f"{land_id}: line {line} is missing")
+        continue
     places = {p["id"] for p in land["places"]}
     check(land["start_place"] in places, f"{land_id}: unknown start place")
     for o in land["objects"]:
