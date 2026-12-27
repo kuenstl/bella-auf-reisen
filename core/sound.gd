@@ -66,7 +66,10 @@ func stop() -> void:
 
 ## Seconds to wait so that a line can be heard and read before the next one.
 func duration(text: String) -> float:
-	return 1.0 + text.length() * 0.075
+	var seconds := 1.0 + text.length() * 0.075
+	if text == last_text and _voice.playing:
+		seconds = maxf(seconds, _voice.stream.get_length() + 0.4)  # Never cut off a recording.
+	return seconds
 
 
 func play(id: String) -> void:
