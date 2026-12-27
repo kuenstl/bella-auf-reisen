@@ -1,0 +1,869 @@
+{
+  "id": "salzburg",
+  "name": "Salzburg",
+  "capital": "Salzburg",
+  "friend": "murmel",
+  "game": "concert",
+  "map_icon": "geige",
+  "facts": [
+    {
+      "id": "mozart_haus",
+      "text": "In diesem Haus wurde Wolfgang Amadeus Mozart geboren. Er war ein berühmter Musiker.",
+      "grade_min": 1,
+      "source": "https://www.salzburg.info/de/reiseinfos/salzburg-a-z/mozarts-geburtshaus_az_13748",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "mozart_klein",
+      "text": "Mozart schrieb schon mit fünf Jahren seine ersten eigenen Stücke.",
+      "grade_min": 1,
+      "source": "https://www.planet-wissen.de/geschichte/persoenlichkeiten/wolfgang_amadeus_mozart/index.html",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "kindergeige",
+      "text": "Als Kind spielte Mozart auf einer kleinen Geige. Man kann sie heute noch in Salzburg sehen.",
+      "grade_min": 1,
+      "source": "https://www.news.at/a/mozart-geburtshaus",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "schilder",
+      "text": "Früher konnten viele Menschen nicht lesen. Darum zeigten Bilder aus Eisen, was es im Geschäft gab.",
+      "grade_min": 2,
+      "source": "https://www.salzburgerland.com/de/magazin/die-zunftschilder-in-der-salzburger-getreidegasse/",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "festung",
+      "text": "Die Festung Hohensalzburg ist mehr als 900 Jahre alt.",
+      "grade_min": 1,
+      "source": "https://www.salzburg.info/de/sehenswertes/top10/festung-hohensalzburg",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "festungsbahn",
+      "text": "Die Festungsbahn fährt schon seit 1892 den Berg hinauf.",
+      "grade_min": 2,
+      "source": "https://www.salzburg.info/de/reiseinfos/salzburg-a-z/festung-hohensalzburg_az_7955",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "salzach",
+      "text": "Der Fluss in Salzburg heißt Salzach. Früher brachten Schiffe hier Salz in andere Länder.",
+      "grade_min": 1,
+      "source": "https://www.salzburgerland.com/de/magazin/das-salz-in-salzburg/",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "dom",
+      "text": "Im Salzburger Dom wurde Mozart getauft. Das Taufbecken gibt es noch.",
+      "grade_min": 2,
+      "source": "https://en.wikipedia.org/wiki/Salzburg_Cathedral",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "pegasus",
+      "text": "Das Pferd mit den Flügeln heißt Pegasus.",
+      "grade_min": 1,
+      "source": "https://www.salzburg.info/de/reiseinfos/salzburg-a-z/schloss-mirabell-mirabellgarten_az_11350",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "zwerge",
+      "text": "In Salzburg steht der älteste Zwergerlgarten von Europa.",
+      "grade_min": 1,
+      "source": "https://www.salzburg.info/de/magazin/schauplaetze/im-reich-der-zwerge-der-salzburger-zwergelgarten_a_274269",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "wasserspiele",
+      "text": "In Hellbrunn spritzt Wasser aus Tischen und Hockern. So hat ein Erzbischof seine Gäste nass gemacht!",
+      "grade_min": 1,
+      "source": "https://austria-forum.org/af/Heimatlexikon/Hellbrunn",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "hellbrunn",
+      "text": "Das Schloss Hellbrunn ist mehr als 400 Jahre alt.",
+      "grade_min": 2,
+      "source": "https://www.hellbrunn.at/en/historisches/markus-sittikus",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "krimml",
+      "text": "Die Krimmler Wasserfälle sind die höchsten in Österreich. Das Wasser fällt 380 Meter tief.",
+      "grade_min": 1,
+      "source": "https://www.austria.info/de-at/locations/krimmler-wasserfaelle/",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "pinzgauer",
+      "text": "Diese Kuh ist eine Pinzgauerin. Sie ist braun und hat einen weißen Rücken.",
+      "grade_min": 1,
+      "source": "https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/Fleisch/Rind/pinzgauer_rind.html",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "murmeltier",
+      "text": "Murmeltiere schlafen im Winter mehr als sechs Monate lang.",
+      "grade_min": 1,
+      "source": "https://www.bergwelten.com/a/schuetzenswerte-tiere-der-alpen",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "pfiff",
+      "text": "Murmeltiere warnen ihre Familie mit einem lauten Pfiff.",
+      "grade_min": 2,
+      "source": "https://hohetauern.at/images/dateien/RangerRudi%20Nationalpark%20Report/RangerRudi_Interview_Murmeltier.pdf",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "mozartkugel",
+      "text": "Die Mozartkugel kommt aus Salzburg. Innen ist Marzipan, außen Schokolade.",
+      "grade_min": 1,
+      "source": "https://austria-forum.org/af/AustriaWiki/Mozartkugel",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "nockerl",
+      "text": "Salzburger Nockerl sind eine Süßspeise aus Eischnee. Sie sehen aus wie Berge mit Schnee.",
+      "grade_min": 1,
+      "source": "https://www.salzburgerland.com/de/kulinarik-salzburger-spezialitaeten/",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "salz",
+      "text": "Salz war früher sehr wertvoll. Man nannte es das weiße Gold.",
+      "grade_min": 1,
+      "source": "https://www.salzburgerland.com/de/magazin/das-salz-in-salzburg/",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "stille_nacht",
+      "text": "Das Lied Stille Nacht wurde 1818 in Oberndorf bei Salzburg zum ersten Mal gesungen.",
+      "grade_min": 2,
+      "source": "https://www.salzburgerland.com/de/magazin/stille-nacht-ort-oberndorf-die-urauffuehrung/",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "salzburg_both",
+      "text": "Salzburg ist eine Stadt und auch ein Bundesland. Die Stadt Salzburg ist die Hauptstadt davon.",
+      "grade_min": 2,
+      "source": "https://austria-forum.org/af/AEIOU/Salzburg_Stadt",
+      "verified": "2026-12-27"
+    }
+  ],
+  "objects": [
+    {
+      "id": "geburtshaus",
+      "name": "Mozarts Geburtshaus",
+      "prompt": "Mozart wohnte in einem großen gelben Haus. Findest du es?",
+      "level_min": 1,
+      "rect": [985, 300, 395, 690],
+      "place": "getreidegasse",
+      "fact": "mozart_haus"
+    },
+    {
+      "id": "brezel",
+      "name": "goldene Brezel",
+      "prompt": "Wo hängt eine goldene Brezel?",
+      "level_min": 1,
+      "rect": [305, 430, 125, 105],
+      "place": "getreidegasse",
+      "fact": "schilder"
+    },
+    {
+      "id": "geiger",
+      "name": "Geiger",
+      "prompt": "Wer spielt hier Geige?",
+      "level_min": 1,
+      "rect": [1300, 875, 105, 210],
+      "place": "getreidegasse",
+      "fact": "mozart_klein"
+    },
+    {
+      "id": "regenschirm",
+      "name": "Regenschirm",
+      "prompt": "Wo hängt ein roter Regenschirm?",
+      "level_min": 2,
+      "rect": [550, 690, 80, 80],
+      "place": "getreidegasse",
+      "text": "Der Schirm zeigt: In diesem Geschäft gibt es Regenschirme."
+    },
+    {
+      "id": "stiefel",
+      "name": "Schild mit dem Stiefel",
+      "prompt": "Welches Schild zeigt einen Stiefel? Schau genau!",
+      "level_min": 3,
+      "rect": [893, 700, 45, 85],
+      "place": "getreidegasse",
+      "text": "Der Stiefel zeigt: Hier gibt es Schuhe."
+    },
+    {
+      "id": "festung",
+      "name": "Festung Hohensalzburg",
+      "prompt": "Wo ist die große Festung?",
+      "level_min": 1,
+      "rect": [900, 260, 665, 230],
+      "place": "salzach",
+      "fact": "festung"
+    },
+    {
+      "id": "boot",
+      "name": "Boot",
+      "prompt": "Wo fährt ein Boot auf dem Fluss?",
+      "level_min": 1,
+      "rect": [470, 845, 185, 70],
+      "place": "salzach",
+      "fact": "salzach"
+    },
+    {
+      "id": "seifenblasen",
+      "name": "Seifenblasen",
+      "prompt": "Wer macht hier Seifenblasen?",
+      "level_min": 1,
+      "rect": [1335, 1005, 110, 150],
+      "place": "salzach",
+      "text": "So schöne Seifenblasen!"
+    },
+    {
+      "id": "dom",
+      "name": "Salzburger Dom",
+      "prompt": "Such den Dom! Er hat eine grüne Kuppel.",
+      "level_min": 2,
+      "rect": [700, 440, 365, 200],
+      "place": "salzach",
+      "fact": "dom"
+    },
+    {
+      "id": "festungsbahn",
+      "name": "Festungsbahn",
+      "prompt": "Eine kleine rote Bahn fährt zur Festung. Findest du sie?",
+      "level_min": 2,
+      "rect": [1205, 495, 55, 40],
+      "place": "salzach",
+      "fact": "festungsbahn"
+    },
+    {
+      "id": "pegasus",
+      "name": "Pegasus",
+      "prompt": "Wo ist das Pferd mit den Flügeln?",
+      "level_min": 1,
+      "rect": [865, 595, 175, 180],
+      "place": "mirabell",
+      "fact": "pegasus"
+    },
+    {
+      "id": "zwerg",
+      "name": "Zwerg",
+      "prompt": "Wo steht ein Zwerg aus Stein?",
+      "level_min": 1,
+      "rect": [130, 665, 135, 245],
+      "place": "mirabell",
+      "fact": "zwerge"
+    },
+    {
+      "id": "rosengang",
+      "name": "Rosengang",
+      "prompt": "Such den grünen Gang mit den Rosen!",
+      "level_min": 2,
+      "rect": [1360, 565, 530, 260],
+      "place": "mirabell",
+      "text": "Hier duftet es nach Rosen!"
+    },
+    {
+      "id": "schloss_mirabell",
+      "name": "Schloss Mirabell",
+      "prompt": "Such das Schloss Mirabell!",
+      "level_min": 2,
+      "rect": [388, 395, 1145, 325],
+      "place": "mirabell",
+      "text": "Zum Schloss Mirabell gehört dieser schöne Garten."
+    },
+    {
+      "id": "gaertner",
+      "name": "Gärtner",
+      "prompt": "Wer gießt hier die Blumen? Schau genau!",
+      "level_min": 3,
+      "rect": [655, 722, 60, 85],
+      "place": "mirabell",
+      "text": "Der Gärtner kümmert sich um die Blumen."
+    },
+    {
+      "id": "steintisch",
+      "name": "Steintisch",
+      "prompt": "Wo spritzt Wasser aus den Hockern?",
+      "level_min": 1,
+      "rect": [740, 710, 440, 360],
+      "place": "hellbrunn",
+      "fact": "wasserspiele"
+    },
+    {
+      "id": "schwan",
+      "name": "Schwan",
+      "prompt": "Wer schwimmt hier im Teich?",
+      "level_min": 1,
+      "rect": [1635, 865, 115, 90],
+      "place": "hellbrunn",
+      "text": "Ein schöner weißer Schwan!"
+    },
+    {
+      "id": "schloss_hellbrunn",
+      "name": "Schloss Hellbrunn",
+      "prompt": "Such das gelbe Schloss Hellbrunn!",
+      "level_min": 2,
+      "rect": [180, 260, 340, 570],
+      "place": "hellbrunn",
+      "fact": "hellbrunn"
+    },
+    {
+      "id": "steingesicht",
+      "name": "Gesicht aus Stein",
+      "prompt": "Wer schaut hier so grimmig? Such das Gesicht aus Stein!",
+      "level_min": 3,
+      "rect": [1655, 540, 90, 110],
+      "place": "hellbrunn",
+      "text": "Keine Angst, das Gesicht ist nur aus Stein!"
+    },
+    {
+      "id": "wasserfall",
+      "name": "Wasserfall",
+      "prompt": "Wo ist der große Wasserfall?",
+      "level_min": 1,
+      "rect": [1090, 385, 280, 420],
+      "place": "krimml",
+      "fact": "krimml"
+    },
+    {
+      "id": "kuh",
+      "name": "Kuh",
+      "prompt": "Wo ist die braune Kuh?",
+      "level_min": 1,
+      "rect": [560, 875, 255, 165],
+      "place": "krimml",
+      "fact": "pinzgauer"
+    },
+    {
+      "id": "almhuette",
+      "name": "Almhütte",
+      "prompt": "Wo steht eine Hütte aus Holz?",
+      "level_min": 1,
+      "rect": [130, 625, 465, 235],
+      "place": "krimml",
+      "text": "Das ist eine Almhütte. Hier rasten die Wanderer."
+    },
+    {
+      "id": "wanderer",
+      "name": "Wanderer",
+      "prompt": "Wer geht mit einem roten Rucksack über die Brücke?",
+      "level_min": 2,
+      "rect": [1505, 812, 70, 150],
+      "place": "krimml",
+      "text": "Der Wanderer geht auf den Berg."
+    },
+    {
+      "id": "bergblumen",
+      "name": "rosa Blumen",
+      "prompt": "Wo blühen rosa Blumen am Bach?",
+      "level_min": 3,
+      "rect": [1345, 1065, 290, 125],
+      "place": "krimml",
+      "text": "So schön blüht es in den Bergen!"
+    }
+  ],
+  "small_objects": [
+    {
+      "id": "klein_mozartkugel",
+      "art": "mozartkugel",
+      "name": "Mozartkugel",
+      "level_min": 1,
+      "prompt": "Mmh, Schokolade! Wo ist die Mozartkugel?",
+      "fact": "mozartkugel"
+    },
+    {
+      "id": "klein_nockerl",
+      "art": "nockerl",
+      "name": "Salzburger Nockerl",
+      "level_min": 1,
+      "size": 170,
+      "prompt": "Hier riecht es süß! Findest du die Salzburger Nockerl?",
+      "fact": "nockerl"
+    },
+    {
+      "id": "klein_salz",
+      "art": "salzkristall",
+      "name": "Salzkristall",
+      "level_min": 1,
+      "prompt": "Irgendwo glitzert ein Salzkristall. Findest du ihn?",
+      "fact": "salz"
+    },
+    {
+      "id": "klein_mozartgeige",
+      "art": "geige",
+      "name": "kleine Geige",
+      "level_min": 1,
+      "size": 180,
+      "prompt": "Jemand hat eine kleine Geige liegen gelassen. Findest du sie?",
+      "fact": "kindergeige"
+    },
+    {
+      "id": "klein_resi_sbg",
+      "art": "taube",
+      "name": "Resi",
+      "level_min": 1,
+      "size": 150,
+      "prompt": "Resi ist uns nachgeflogen! Findest du die Taube?",
+      "text": "Resi will das Konzert hören!"
+    },
+    {
+      "id": "klein_oma",
+      "art": "oma",
+      "name": "Oma",
+      "level_min": 1,
+      "size": 210,
+      "prompt": "Oma ist mitgekommen! Findest du sie?",
+      "text": "Oma freut sich schon auf das Konzert!"
+    }
+  ],
+  "odd_objects": [],
+  "odd_prompt": "",
+  "questions": [
+    {
+      "id": "q_mozart",
+      "fact": "mozart_haus",
+      "level_min": 2,
+      "prompt": "Welcher Musiker wurde in Salzburg geboren?",
+      "options": [
+        "Mozart",
+        "Johann Strauss",
+        "Beethoven"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_salzach",
+      "fact": "salzach",
+      "level_min": 2,
+      "prompt": "Welcher Fluss fließt durch die Stadt Salzburg?",
+      "options": [
+        "Die Salzach",
+        "Die Donau",
+        "Die Mur"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_mozartkugel",
+      "fact": "mozartkugel",
+      "level_min": 2,
+      "prompt": "Was ist innen in einer Mozartkugel?",
+      "options": [
+        "Marzipan",
+        "Käse",
+        "Salz"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_nockerl",
+      "fact": "nockerl",
+      "level_min": 2,
+      "prompt": "Was sind Salzburger Nockerl?",
+      "options": [
+        "Eine Süßspeise",
+        "Kleine Berge",
+        "Holzschuhe"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_murmeltier",
+      "fact": "murmeltier",
+      "level_min": 2,
+      "prompt": "Was machen Murmeltiere im Winter?",
+      "options": [
+        "Sie schlafen",
+        "Sie fliegen fort",
+        "Sie fahren Ski"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_hellbrunn",
+      "fact": "wasserspiele",
+      "level_min": 2,
+      "prompt": "Was passiert in Hellbrunn?",
+      "options": [
+        "Man wird nass!",
+        "Es schneit immer",
+        "Man trifft Löwen"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_sbg_hauptstadt",
+      "fact": "salzburg_both",
+      "level_min": 2,
+      "prompt": "Wie heißt die Hauptstadt vom Land Salzburg?",
+      "options": [
+        "Salzburg",
+        "Linz",
+        "Innsbruck"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_festung",
+      "fact": "festung",
+      "level_min": 3,
+      "prompt": "Wie alt ist die Festung Hohensalzburg?",
+      "options": [
+        "Mehr als 900 Jahre",
+        "Ungefähr 100 Jahre",
+        "Genau 10 Jahre"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_krimml",
+      "fact": "krimml",
+      "level_min": 3,
+      "prompt": "Was ist in Krimml besonders hoch?",
+      "options": [
+        "Der Wasserfall",
+        "Das Riesenrad",
+        "Der Dom"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_stille_nacht",
+      "fact": "stille_nacht",
+      "level_min": 3,
+      "prompt": "Welches Lied kommt aus Oberndorf bei Salzburg?",
+      "options": [
+        "Stille Nacht",
+        "O Tannenbaum",
+        "Der Donauwalzer"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_salz",
+      "fact": "salz",
+      "level_min": 3,
+      "prompt": "Was nannte man früher das weiße Gold?",
+      "options": [
+        "Salz",
+        "Schnee",
+        "Milch"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_fuenf",
+      "fact": "mozart_klein",
+      "level_min": 3,
+      "prompt": "Wie alt war Mozart bei seinen ersten Stücken?",
+      "options": [
+        "Fünf Jahre",
+        "Fünfzehn Jahre",
+        "Fünfzig Jahre"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_pfiff",
+      "fact": "pfiff",
+      "level_min": 3,
+      "prompt": "Wie warnen Murmeltiere ihre Familie?",
+      "options": [
+        "Mit einem Pfiff",
+        "Mit einer Glocke",
+        "Mit einem Brief"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_schilder",
+      "fact": "schilder",
+      "level_min": 3,
+      "prompt": "Warum hängen in der Getreidegasse Bilder aus Eisen?",
+      "options": [
+        "Viele konnten nicht lesen",
+        "Gegen den Regen",
+        "Für die Vögel"
+      ],
+      "answer": 0
+    }
+  ],
+  "stickers": [
+    {
+      "id": "sticker_mozartkugel",
+      "art": "mozartkugel",
+      "fact": "mozartkugel",
+      "name": "Mozartkugel"
+    },
+    {
+      "id": "sticker_nockerl",
+      "art": "nockerl",
+      "fact": "nockerl",
+      "name": "Salzburger Nockerl"
+    },
+    {
+      "id": "sticker_geige",
+      "art": "geige",
+      "fact": "kindergeige",
+      "name": "Geige"
+    },
+    {
+      "id": "sticker_salz",
+      "art": "salzkristall",
+      "fact": "salz",
+      "name": "Salzkristall"
+    }
+  ],
+  "tunes": [
+    {
+      "prompt": "Da ist eine Note! Hör gut zu und spiel die Glocken nach.",
+      "text": "Das erste Stück der Melodie ist wieder da."
+    },
+    {
+      "prompt": "Noch eine Note! Hör gut zu und spiel die Glocken nach.",
+      "text": "Jetzt fehlt nur noch ein Stück der Melodie."
+    },
+    {
+      "prompt": "Das ist die letzte Note! Hör gut zu und spiel die Glocken nach.",
+      "text": "Jetzt haben wir die ganze Melodie!"
+    }
+  ],
+  "melodies": [
+    {
+      "id": "nachtmusik",
+      "text": "Murmel hat alle Noten wieder! Jetzt hören wir die Kleine Nachtmusik von Mozart.",
+      "beat": 0.5,
+      "parts": [
+        ["G4", "D4", "G4", "D4", "G4"],
+        ["G4", "D4", "G4", "B4", "D5"],
+        ["C5", "A4", "F#4", "A4", "D4"]
+      ],
+      "notes": [
+        ["G4", 1.5],
+        ["D4", 0.5],
+        ["G4", 1.5],
+        ["D4", 0.5],
+        ["G4", 0.5],
+        ["D4", 0.5],
+        ["G4", 0.5],
+        ["B4", 0.5],
+        ["D5", 2.0],
+        ["C5", 1.5],
+        ["A4", 0.5],
+        ["C5", 1.5],
+        ["A4", 0.5],
+        ["C5", 0.5],
+        ["A4", 0.5],
+        ["F#4", 0.5],
+        ["A4", 0.5],
+        ["D4", 2.0]
+      ]
+    },
+    {
+      "id": "ah_vous",
+      "text": "Murmel hat alle Noten wieder! Jetzt hören wir ein Kinderlied. Mozart hat dazu viele neue Stücke erfunden.",
+      "beat": 0.48,
+      "parts": [
+        ["C5", "C5", "G5", "G5", "A5"],
+        ["A5", "A5", "G5", "F5", "F5"],
+        ["E5", "E5", "D5", "D5", "C5"]
+      ],
+      "notes": [
+        ["C5", 1],
+        ["C5", 1],
+        ["G5", 1],
+        ["G5", 1],
+        ["A5", 1],
+        ["A5", 1],
+        ["G5", 2.0],
+        ["F5", 1],
+        ["F5", 1],
+        ["E5", 1],
+        ["E5", 1],
+        ["D5", 1],
+        ["D5", 1],
+        ["C5", 2.0]
+      ]
+    },
+    {
+      "id": "sinfonie_40",
+      "text": "Murmel hat alle Noten wieder! Jetzt hören wir den Anfang einer Sinfonie von Mozart.",
+      "beat": 0.46,
+      "parts": [
+        ["Eb5", "D5", "D5", "Eb5", "D5"],
+        ["Bb5", "A5", "G5", "G5", "F5"],
+        ["Eb5", "Eb5", "D5", "C5", "C5"]
+      ],
+      "notes": [
+        ["Eb5", 0.5],
+        ["D5", 0.5],
+        ["D5", 1],
+        ["Eb5", 0.5],
+        ["D5", 0.5],
+        ["D5", 1],
+        ["Eb5", 0.5],
+        ["D5", 0.5],
+        ["D5", 1],
+        ["Bb5", 2.0],
+        ["Bb5", 0.5],
+        ["A5", 0.5],
+        ["G5", 1],
+        ["G5", 0.5],
+        ["F5", 0.5],
+        ["Eb5", 1],
+        ["Eb5", 0.5],
+        ["D5", 0.5],
+        ["C5", 1],
+        ["C5", 2.0]
+      ]
+    },
+    {
+      "id": "klaviersonate",
+      "text": "Murmel hat alle Noten wieder! Jetzt hören wir ein Klavierstück von Mozart.",
+      "beat": 0.5,
+      "parts": [
+        ["C5", "E5", "G5", "B4", "C5"],
+        ["B4", "C5", "D5", "C5", "A5"],
+        ["G5", "C6", "G5", "F5", "E5"]
+      ],
+      "notes": [
+        ["C5", 2.0],
+        ["E5", 1],
+        ["G5", 1],
+        ["B4", 1.5],
+        ["C5", 0.25],
+        ["D5", 0.25],
+        ["C5", 2.0],
+        ["A5", 2.0],
+        ["G5", 1],
+        ["C6", 1],
+        ["G5", 1],
+        ["F5", 1],
+        ["E5", 2.0]
+      ]
+    },
+    {
+      "id": "tuerkischer_marsch",
+      "text": "Murmel hat alle Noten wieder! Jetzt hören wir den Türkischen Marsch von Mozart.",
+      "beat": 0.17,
+      "parts": [
+        ["B4", "A4", "G#4", "A4", "C5"],
+        ["D5", "C5", "B4", "C5", "E5"],
+        ["F5", "E5", "D#5", "E5", "B5"]
+      ],
+      "notes": [
+        ["B4", 1],
+        ["A4", 1],
+        ["G#4", 1],
+        ["A4", 1],
+        ["C5", 4.0],
+        ["D5", 1],
+        ["C5", 1],
+        ["B4", 1],
+        ["C5", 1],
+        ["E5", 4.0],
+        ["F5", 1],
+        ["E5", 1],
+        ["D#5", 1],
+        ["E5", 1],
+        ["B5", 1],
+        ["A5", 1],
+        ["G#5", 1],
+        ["A5", 1],
+        ["B5", 1],
+        ["A5", 1],
+        ["G#5", 1],
+        ["A5", 1],
+        ["C6", 5.0]
+      ]
+    }
+  ],
+  "lines": {
+    "arrival": "Grüß Gott! Willkommen in Salzburg!",
+    "friend": "Das ist Murmel, das Murmeltier. Murmel will heute ein Konzert geben.",
+    "goal": "Aber der Wind hat alle Noten verweht! Wenn wir sie finden, bekommen wir den Stempel für Omas Reisepass.",
+    "intro": "Mit den Pfeilen gehen wir durch das Land Salzburg. Auf Glocken spielen wir die Melodie nach.",
+    "friend_again": "Murmel freut sich! Der Wind hat wieder Noten verweht. Hilfst du suchen?",
+    "stamp": "Geschafft! Murmel drückt den Stempel von Salzburg in Omas Reisepass. Oma freut sich!",
+    "stamp_again": "Geschafft! Murmel sagt Danke für das schöne Konzert."
+  },
+  "start_place": "salzach",
+  "places": [
+    {
+      "id": "getreidegasse",
+      "name": "Getreidegasse",
+      "line": "Das ist die Getreidegasse.",
+      "scene": "scene_getreidegasse",
+      "spots": [
+        [340, 985],
+        [760, 985],
+        [1520, 1000],
+        [1480, 1175],
+        [1660, 1160]
+      ]
+    },
+    {
+      "id": "salzach",
+      "name": "Salzach",
+      "line": "Das ist der Fluss Salzach.",
+      "scene": "scene_festung",
+      "spots": [
+        [740, 985],
+        [900, 985],
+        [1570, 1185],
+        [1780, 1190]
+      ]
+    },
+    {
+      "id": "mirabell",
+      "name": "Mirabellgarten",
+      "line": "Das ist der Mirabellgarten.",
+      "scene": "scene_mirabell",
+      "spots": [
+        [450, 800],
+        [540, 960],
+        [960, 985],
+        [1400, 900],
+        [1330, 1165],
+        [1660, 1170]
+      ]
+    },
+    {
+      "id": "hellbrunn",
+      "name": "Hellbrunn",
+      "line": "Das ist der Schlosspark Hellbrunn.",
+      "scene": "scene_hellbrunn",
+      "spots": [
+        [430, 960],
+        [560, 985],
+        [1320, 1060],
+        [1500, 1180],
+        [1740, 1185]
+      ]
+    },
+    {
+      "id": "krimml",
+      "name": "Krimml",
+      "line": "Das sind die Berge bei Krimml.",
+      "scene": "scene_krimml",
+      "spots": [
+        [440, 960],
+        [880, 970],
+        [1090, 995],
+        [1490, 800],
+        [1300, 1170],
+        [1680, 800]
+      ]
+    }
+  ]
+}

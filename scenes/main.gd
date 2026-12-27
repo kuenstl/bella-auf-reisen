@@ -53,8 +53,9 @@ func show_settings() -> void:
 
 
 func play(land: String) -> void:
-	match land:
-		"wien": _go(FotoSafari.new(land))
+	match Content.laender[land].game:
+		"safari": _go(FotoSafari.new(land))
+		"concert": _go(ConcertGame.new(land))
 
 
 func _notification(what: int) -> void:

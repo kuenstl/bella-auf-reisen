@@ -12,11 +12,17 @@ var last_id := ""
 var _voice := AudioStreamPlayer.new()
 var _sfx := AudioStreamPlayer.new()
 var _tts_voice := ""
+var _bells: Array[AudioStreamPlayer] = []  ## Several, so that notes may overlap.
 
 
 func _ready() -> void:
 	add_child(_voice)
 	add_child(_sfx)
+	for i in 6:
+		var player := AudioStreamPlayer.new()
+		player.stream = load(SFX % "bell")
+		_bells.append(player)
+		add_child(player)
 
 
 ## The system reports its voices only some time after start, so look again until one is found.
@@ -76,3 +82,12 @@ func play(id: String) -> void:
 	_sfx.stream = load(SFX % id)
 	_sfx.volume_db = linear_to_db(maxf(Save.data.sound_volume, 0.0001))
 	_sfx.play()
+
+
+## The recorded bell is a C5; other notes are the same sound, faster or slower.
+func bell(pitch: float) -> void:
+	var player: AudioStreamPlayer = _bells.pop_front()
+	_bells.append(player)
+	player.pitch_scale = pitch
+	player.volume_db = linear_to_db(maxf(Save.data.sound_volume, 0.0001))
+	player.play()

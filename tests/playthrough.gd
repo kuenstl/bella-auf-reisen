@@ -3,6 +3,7 @@ extends Node
 ## Run: xvfb-run godot --path . --fixed-fps 60 res://tests/playthrough.tscn -- level=1 out=/tmp/shots
 
 var level := 1
+var land := "wien"
 var out := "/tmp/shots"
 var main: Control
 var problems := 0
@@ -12,10 +13,12 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("level="):
 			level = int(a.trim_prefix("level="))
+		elif a.begins_with("land="):
+			land = a.trim_prefix("land=")
 		elif a.begins_with("out="):
 			out = a.trim_prefix("out=")
 	DirAccess.make_dir_recursive_absolute(out)
-	Save.path = "user://playthrough_%d.json" % level
+	Save.path = "user://playthrough_%s_%d.json" % [land, level]
 	DirAccess.remove_absolute(Save.path)
 	Save.load_game()
 	Save.data.level = level
@@ -30,7 +33,7 @@ func _ready() -> void:
 func expect(ok: bool, what: String) -> void:
 	if not ok:
 		problems += 1
-		printerr("PROBLEM level %d: %s" % [level, what])
+		printerr("PROBLEM %s level %d: %s" % [land, level, what])
 
 
 func wait(seconds: float) -> void:
@@ -65,7 +68,7 @@ func shot(id: String) -> void:
 	for i in 5:
 		await RenderingServer.frame_post_draw
 	RenderingServer.render_loop_enabled = false
-	get_viewport().get_texture().get_image().save_jpg("%s/L%d_%s.jpg" % [out, level, id], 0.9)
+	get_viewport().get_texture().get_image().save_jpg("%s/%sL%d_%s.jpg" % [out, "" if land == "wien" else land + "_", level, id], 0.9)
 	_check_layout(id)
 
 
@@ -94,24 +97,32 @@ func _run() -> void:
 	await tap(map.pin("tirol"))
 	await wait(1)
 	await shot("02_tirol")
-	await tap(map.pin("wien"))
+	await tap(map.pin(land))
 	await wait(1.2)
 	await shot("03_train")
 	await wait(3)
-	expect(main.screen is FotoSafari, "tapping Wien starts the game")
+	expect(main.screen is FotoSafari, "tapping the place starts the game")
 	var game: FotoSafari = main.screen
 	await wait(Sound.duration(game.land.lines.arrival))
-	expect(Sound.last_id == "friend_wien", "Resi is introduced")
+	expect(Sound.last_id == "friend_" + land, "the friend is introduced")
 	await shot("04_friend")
+	var toured := false
+	var missed_bell := false
 	for n in game.tasks.size():
 		if not game.accepting:
 			await game.task_ready
 		await wait(1.2)
 		var task := game.current()
 		# A pyramid must not stand around while the child looks for something else.
-		expect(game._hidden.get("id", "") == (task.id if task.type != "choice" and task.object.has("hidden") else ""), "only the thing asked for is hidden")
+		expect(game._hidden.get("id", "") == (task.id if task.get("object", {}).has("hidden") else ""), "only the thing asked for is hidden")
 		await shot("1%d_%s_%s" % [n, task.type, task.id])
-		if n == 1:
+		if task.type == "tune":
+			await _play_bells(game, not missed_bell)
+			missed_bell = true
+			expect(task.id in Save.data.seen, "task %s is remembered" % task.id)
+			continue
+		if n > 0 and not toured:
+			toured = true
 			await _visit_everything(game)
 		if n == 0:
 			await _miss(game)
@@ -136,20 +147,25 @@ func _run() -> void:
 			await shot("1%d_found" % n)
 		expect(not game.accepting, "task %s was solved" % task.id)
 		expect(task.id in Save.data.seen, "task %s is remembered" % task.id)
+	if game is ConcertGame:
+		while game.index < game.tasks.size():
+			await wait(0.2)
+		await wait(Sound.duration(Sound.last_text) + 1)
+		await shot("7_concert")
 	while not main.screen is PassportScreen:
 		await wait(0.5)
 	await wait(1.5)
 	await shot("20_stamp")
 	await wait(6)
 	await shot("21_sticker")
-	expect(Save.data.stamps == ["wien"] and Save.data.stickers.size() == 1, "stamp and sticker saved")
+	expect(Save.data.stamps == [land] and Save.data.stickers.size() == 1, "stamp and sticker saved")
 	await tap_control(find_button(main.screen, "Schön!"))
 	await wait(0.5)
 	await shot("22_passport")
 	await tap_control(find_button(main.screen, "home"))
 	await wait(1)
 	expect(main.screen is MapScreen, "back on the map")
-	expect(Sound.last_id == "welcome_back", "Bella knows about the first stamp")
+	expect(Sound.last_id == ("next_salzburg" if land == "wien" else "next_wien"), "Bella names the next stamp")
 	await shot("23_map_done")
 	await tap_control(find_button(main.screen, "gear"))
 	await wait(0.5)
@@ -166,15 +182,19 @@ func _run() -> void:
 		s._show_settings()
 		await wait(0.2)
 	# A second visit greets shortly, gives no second stamp, and says so.
-	main.play("wien")
+	main.play(land)
 	game = main.screen
 	await wait(Sound.duration(game.land.lines.arrival) + 1)
-	expect(Sound.last_id == "friend_again_wien", "short hello on the second visit")
+	expect(Sound.last_id == "friend_again_" + land, "short hello on the second visit")
 	await shot("35_again")
-	main.show_passport("wien", false, "")
+	main.show_passport(land, false, "")
 	await wait(1)
-	expect(Sound.last_id == "stamp_again_wien", "no second stamp is promised")
+	expect(Sound.last_id == "stamp_again_" + land, "no second stamp is promised")
 	await shot("36_stamp_again")
+	await tap_control(find_button(main.screen, "right"))
+	await wait(0.3)
+	expect(main.screen._page_land != land, "the arrow turns to the next sticker page")
+	await shot("37_next_page")
 	main._go(StartScreen.new())  # Used in the browser only.
 	await wait(0.5)
 	await shot("39_start")
@@ -185,7 +205,7 @@ func _run() -> void:
 	await wait(0.5)
 	await shot("40_sleep")
 	DirAccess.remove_absolute(Save.path)
-	print("playthrough level %d done, %d problems" % [level, problems])
+	print("playthrough %s level %d done, %d problems" % [land, level, problems])
 	get_tree().quit(1 if problems else 0)
 
 
@@ -206,6 +226,30 @@ func _read_story() -> void:
 			await wait(0.3)
 		await tap_control(story._next)
 	expect(main.screen is MapScreen, "the story leads to the map")
+
+
+## Listen, then ring the bells. With `miss` first two wrong bells, which must bring the glowing help.
+func _play_bells(game: ConcertGame, miss: bool) -> void:
+	var task := game.current()
+	while game._listening:
+		await wait(0.2)
+	await shot("6_%s" % task.id)
+	if miss:
+		for i in 2:
+			while game._listening:
+				await wait(0.2)
+			var others: Array = game._bells.keys().filter(func(b): return b != task.notes[0])
+			await tap_control(game._bells[others[0]])
+			await wait(0.3)
+		expect(Sound.last_id == "hint_bell" and game._bells[task.notes[0]].glow, "the right bell glows after two misses")
+		await shot("6_hint")
+	for note: String in task.notes:
+		expect(game.current() == task and game.accepting, "the piece is not finished too early")
+		await tap_control(game._bells[note])
+		await wait(0.3)
+	await wait(0.8)
+	expect(not game.accepting, "%s was played" % task.id)
+	await shot("6_%s_done" % task.id)
 
 
 ## Follow the arrows to the thing, exactly as a child would.

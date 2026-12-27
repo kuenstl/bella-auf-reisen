@@ -32,6 +32,7 @@ SOUNDS = {
     "success": melody([523, 659, 784], 0.1, 0.6),
     "try_again": melody([392, 349], 0.16, 0.4),
     "stamp": np.concatenate([tone(95, 0.25, 18, (1, 0.6, 0.4)), tone(784, 0.5)]),
+    "bell": tone(523.25, 1.8, 3.2, (1, 0.45, 0.12, 0.22, 0, 0.08)),
     "fanfare": melody([523, 523, 659, 784, 1047], 0.13, 0.9),
 }
 OUT.mkdir(parents=True, exist_ok=True)

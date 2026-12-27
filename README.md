@@ -2,7 +2,7 @@
 
 An offline learning game about the nine Austrian Bundesländer for Volksschule children (ages 6–10), made for the Samsung Galaxy Tab A11+. Bella, a black-and-white kitten, collects passport stamps on a journey across Austria.
 
-**Status:** prototype with one playable Bundesland (Wien, photo safari). No internet permission, no ads, no accounts, no data collection.
+**Status:** prototype with two playable Bundesländer: Wien (photo safari) and Salzburg (concert: find the notes, play the melody on bells). No internet permission, no ads, no accounts, no data collection.
 
 ## Structure
 | Folder | Content |
@@ -35,7 +35,7 @@ The build needs two repository secrets: `BELLA_KEYSTORE_BASE64` (the keystore as
 For a new version, raise `version/code` and `version/name` in `export_presets.cfg` and `config/version` in `project.godot`.
 
 ## Replacing pictures and voices
-- All pictures for Wien are final. An image is used as soon as `assets/images/<id>.webp` exists. Until then `core/art_view.gd` draws a placeholder.
+- All pictures for Wien and Salzburg are final. An image is used as soon as `assets/images/<id>.webp` exists. Until then `core/art_view.gd` draws a placeholder.
 - A recorded line is used as soon as `assets/audio/voice/<id>.ogg` exists. Until then the tablet's own German voice reads the text.
 - The Austrian computer voice Ingrid (Azure Speech) reads all lines. After changing a text, run this again; it only makes new or changed lines and never overwrites your own recordings. The content check fails if a recording says an old text; `--clean` deletes such files. `--list` shows all ids and texts without sending anything.
 
@@ -43,6 +43,11 @@ For a new version, raise `version/code` and `version/name` in `export_presets.cf
 az login
 AZURE_SPEECH_ID=<resource id> AZURE_SPEECH_REGION=swedencentral python3 tools/make_voices.py
 ```
+
+## Adding a Bundesland
+Add `content/<id>.json` and the id under `playable` in `content/common.json`, with a `next_<id>` line. `game` chooses the minigame (`safari` or `concert`). Ids of facts, tasks and stickers must be unique across all Bundesländer; the content check tells you.
+
+A melody has all notes with their length for the final concert, and three parts of at least five notes to play back. Only use music whose composer died more than 70 years ago.
 
 ## Difficulty rules
 - Two errors in a row on a task: a hint appears.
