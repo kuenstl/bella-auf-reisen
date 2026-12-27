@@ -3,6 +3,8 @@
   "name": "Wien",
   "capital": "Wien",
   "friend": "taube",
+  "game": "safari",
+  "map_icon": "riesenrad",
   "facts": [
     {
       "id": "wien_both",

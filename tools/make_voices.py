@@ -45,6 +45,11 @@ def lines():
             add(f"{name}_{land_id}", text)
         tasks = [(x["id"], x["prompt"]) for x in land["objects"] + land["small_objects"]]
         tasks += [(x["id"], land["odd_prompt"]) for x in land["odd_objects"]]
+        for i, tune in enumerate(land.get("tunes", []), 1):
+            add(f"task_tune_{i}", tune["prompt"])
+            add(f"found_tune_{i}", f"{say['found']} {tune['text']}")
+        for melody in land.get("melodies", []):
+            add(f"concert_{melody['id']}", melody["text"])
         for name, prompt in tasks + [(q["id"], q["prompt"]) for q in land["questions"]]:
             add(f"task_{name}", prompt)
         for place in land["places"]:

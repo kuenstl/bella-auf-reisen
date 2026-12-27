@@ -273,6 +273,86 @@
         "pick:bella_idle"
       ],
       "prompt": "Use the attached illustration only for painting style; do not show the cat. One friendly young giant panda sitting upright and facing the viewer, waving with one paw. Nothing in its paws, no bamboo, no plants."
+    },
+    "scene_getreidegasse": {
+      "kind": "scene",
+      "aspect": "16:9",
+      "refs": [
+        "pick:wien_scene"
+      ],
+      "prompt": "Use the attached picture only for painting style and colours. Do not copy its layout, houses, fountain, benches, lamp posts, flower beds or people: the composition must look clearly different. The Getreidegasse in the old town of Salzburg, architecturally faithful: a long narrow cobbled street of tall, tightly joined historic burgher houses in different pastel colours with small stone-framed windows, opening towards the viewer into a wider paved area. Slightly right of the centre stands Mozart's birthplace, a tall warm yellow house of five storeys with stone portal, clearly the most striking house. Several ornate golden wrought-iron guild signs hang over the street on long arms; the largest one, on the left, shows a big golden pretzel, another one shows an open red umbrella. On the right a street musician plays the violin with an open violin case in front. Children's hidden-object game scene seen from eye level on a bright day, wide panorama. Composition: everything important is completely visible in the middle band of the picture, not at the very top, not at the very left or right edge, and not in the lower fifth, which is calm open ground; several small calm spots on the ground, on walls or beside bushes where little things could be hidden later. A few small friendly people. No cats, no pigeons, no marmots, no lettering or numbers anywhere."
+    },
+    "scene_festung": {
+      "kind": "scene",
+      "aspect": "16:9",
+      "refs": [
+        "pick:wien_scene"
+      ],
+      "prompt": "Use the attached picture only for painting style and colours. Do not copy its layout, houses, fountain, benches, lamp posts, flower beds or people: the composition must look clearly different. Salzburg seen across the turquoise river Salzach: the white fortress Hohensalzburg, architecturally faithful, large on its green rocky hill slightly right of the centre, below it the old town with the pale cathedral with two towers and a green dome, left of the fortress. One small red funicular railway car climbs a straight track up the hill to the fortress. One small wooden excursion boat with a striped canopy is on the river in front on the left half. In front a wide riverside promenade. Children's hidden-object game scene seen from eye level on a bright day, wide panorama. Composition: everything important is completely visible in the middle band of the picture, not at the very top, not at the very left or right edge, and not in the lower fifth, which is calm open ground; several small calm spots on the ground, on walls or beside bushes where little things could be hidden later. A few small friendly people. No cats, no pigeons, no marmots, no lettering or numbers anywhere."
+    },
+    "scene_mirabell": {
+      "kind": "scene",
+      "aspect": "16:9",
+      "refs": [
+        "pick:wien_scene"
+      ],
+      "prompt": "Use the attached picture only for painting style and colours. Do not copy its layout, houses, fountain, benches, lamp posts, flower beds or people: the composition must look clearly different. The Mirabell garden in Salzburg: the long pale Baroque Mirabell Palace in the background; in the middle a round fountain basin with the dark bronze statue of the winged horse Pegasus rearing up, large and clearly visible; on the left, on a low stone pedestal, one funny old Baroque stone statue of a dwarf with a pointed hat; on the right a green arched trellis tunnel (Heckentheater arbour) covered with roses; flat lawns with sweeping curved ornaments of red and yellow flowers. No fortress in the background. Children's hidden-object game scene seen from eye level on a bright day, wide panorama. Composition: everything important is completely visible in the middle band of the picture, not at the very top, not at the very left or right edge, and not in the lower fifth, which is calm open ground; several small calm spots on the ground, on walls or beside bushes where little things could be hidden later. A few small friendly people. No cats, no pigeons, no marmots, no lettering or numbers anywhere."
+    },
+    "scene_hellbrunn": {
+      "kind": "scene",
+      "aspect": "16:9",
+      "refs": [
+        "pick:wien_scene"
+      ],
+      "prompt": "Use the attached picture only for painting style and colours. Do not copy its layout, houses, fountain, benches, lamp posts, flower beds or people: the composition must look clearly different. The trick fountains of Hellbrunn near Salzburg: in the middle a long stone table with ten stone stools in the open air, thin jets of water shooting up out of the stools in arcs, laughing children and a father getting wet; behind it a semicircular Roman theatre wall with niches and statues; on the left the bright yellow Hellbrunn Palace; on the right a dark mossy grotto entrance with a stone mask face and a pond with one swan; large trees. Children's hidden-object game scene seen from eye level on a bright day, wide panorama. Composition: everything important is completely visible in the middle band of the picture, not at the very top, not at the very left or right edge, and not in the lower fifth, which is calm open ground; several small calm spots on the ground, on walls or beside bushes where little things could be hidden later. A few small friendly people. No cats, no pigeons, no marmots, no lettering or numbers anywhere."
+    },
+    "scene_krimml": {
+      "kind": "scene",
+      "aspect": "16:9",
+      "refs": [
+        "pick:wien_scene"
+      ],
+      "prompt": "Use the attached picture only for painting style and colours. Do not copy its layout, houses, fountain, benches, lamp posts, flower beds or people: the composition must look clearly different. The Krimml waterfalls in the mountains of the province of Salzburg: a mighty white waterfall falling in three steps between dark spruce forest and rocks, slightly right of the centre; high snowy Alpine mountains behind; on the left on a green alpine meadow a small wooden mountain hut with flower boxes, and one chestnut-brown Pinzgau cow with a broad white stripe along its back and a bell; on the right a wooden footbridge over the stream with one hiker with a red backpack; boulders and alpine flowers in front. Children's hidden-object game scene seen from eye level on a bright day, wide panorama. Composition: everything important is completely visible in the middle band of the picture, not at the very top, not at the very left or right edge, and not in the lower fifth, which is calm open ground; several small calm spots on the ground, on walls or beside bushes where little things could be hidden later. A few small friendly people. No cats, no pigeons, no marmots, no lettering or numbers anywhere."
+    },
+    "murmel": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One friendly plump Alpine marmot standing upright on its hind legs, golden-brown fur, two visible front teeth, wearing a small red bow tie and holding a thin conductor's baton in one paw, looking at the viewer."
+    },
+    "mozartkugel": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. Two round Salzburg chocolate confections: one wrapped in shiny silver and blue foil without any lettering or portrait, and beside it one cut in half, showing a green-tinted pistachio marzipan core painted in pale yellowish beige instead of green, surrounded by nougat and dark chocolate."
+    },
+    "nockerl": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One oval white baking dish with Salzburger Nockerl: three tall fluffy golden-brown baked meringue-like peaks side by side, dusted with powdered sugar like snowy mountains."
+    },
+    "salzkristall": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One cluster of large cube-shaped translucent rock salt crystals, white to pale pink, sparkling."
+    },
+    "glocke": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One simple hand bell seen straight from the front, complete with a short ring handle at the top and the round clapper visible at the bottom, perfectly symmetrical, painted entirely in white and very light grey without any colour, with soft light shading, no ornaments."
     }
   }
 }

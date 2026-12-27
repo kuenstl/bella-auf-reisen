@@ -9,6 +9,8 @@ const QUESTION_COUNT := {1: 0, 2: 1, 3: 2}
 
 ## `seen` holds the ids of all tasks asked so far, the latest at the end.
 static func build(land: Dictionary, level: int, missed: Array, seen: Array, rng: RandomNumberGenerator) -> Array[Dictionary]:
+	if land.game == "concert":
+		return _concert(land, level, missed, seen, rng)
 	var tasks: Array[Dictionary] = []
 	var facts := {}  # No fact is told twice in one round.
 	for o in _choose(land.objects, level, missed, seen, FIND_COUNT[level], facts, rng):
@@ -20,6 +22,24 @@ static func build(land: Dictionary, level: int, missed: Array, seen: Array, rng:
 			tasks.append({"type": "odd", "id": o.id, "object": o, "prompt": land.odd_prompt})
 	for q in _choose(land.questions, level, missed, seen, QUESTION_COUNT[level], facts, rng):
 		tasks.append({"type": "choice", "id": q.id, "question": q, "prompt": q.prompt})
+	return tasks
+
+
+## Three searches, each followed by a piece of one melody. The questions come before the last search.
+static func _concert(land: Dictionary, level: int, missed: Array, seen: Array, rng: RandomNumberGenerator) -> Array[Dictionary]:
+	var facts := {}
+	var finds := _choose(land.objects, level, missed, seen, 2, facts, rng) + _choose(land.small_objects, level, [], seen, 1, facts, rng)
+	finds = _shuffled(finds, rng)
+	var melody: Dictionary = _choose(land.melodies, level, [], seen, 1, facts, rng)[0]
+	var tasks: Array[Dictionary] = []
+	for i in finds.size():
+		if i == finds.size() - 1:
+			for q in _choose(land.questions, level, missed, seen, QUESTION_COUNT[level], facts, rng):
+				tasks.append({"type": "choice", "id": q.id, "question": q, "prompt": q.prompt})
+		tasks.append({"type": "find", "id": finds[i].id, "object": finds[i], "prompt": finds[i].prompt})
+		var tune: Dictionary = land.tunes[i]
+		var notes: Array = melody.parts[i].slice(0, ConcertGame.NOTES[level][i])
+		tasks.append({"type": "tune", "id": "tune_%d" % (i + 1), "melody": melody, "notes": notes, "prompt": tune.prompt, "text": tune.text})
 	return tasks
 
 

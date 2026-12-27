@@ -25,6 +25,7 @@ def image(name):
 
 
 check(set(common["laender"]) == set(CAPITALS), "common.json must list all nine Bundesländer")
+used = {}  # ids name saved progress and recordings, so they must differ between the Bundesländer
 for land_id in common["playable"]:
     land = json.loads((ROOT / f"content/{land_id}.json").read_text())
     facts = {f["id"] for f in land["facts"]}
@@ -37,6 +38,15 @@ for land_id in common["playable"]:
         check(0 <= q["answer"] < len(q["options"]) and len(set(q["options"])) == len(q["options"]), f"{q['id']}: bad options")
     ids = [x["id"] for k in ("objects", "small_objects", "odd_objects", "questions", "stickers") for x in land[k]]
     check(len(ids) == len(set(ids)), f"{land_id}: duplicate ids")
+    for kind, items in {"fact": facts, "task": ids[:len(ids) - len(land["stickers"])], "sticker": [s["id"] for s in land["stickers"]]}.items():
+        for i in items:
+            check(used.setdefault((kind, i), land_id) == land_id, f"{land_id}: {kind} {i} is also used in {used.get((kind, i))}")
+    check(land["game"] in ("safari", "concert"), f"{land_id}: unknown game")
+    image(land["map_icon"])
+    image(land["friend"])
+    for melody in land.get("melodies", []):
+        check(len(melody["parts"]) == len(land["tunes"]) == 3 and all(len(p) >= 5 for p in melody["parts"]), f"{melody['id']}: needs three parts of five notes")
+        check({n for p in melody["parts"] for n in p} <= {n for n, _ in melody["notes"]}, f"{melody['id']}: a part has notes that the melody does not have")
     for x in land["small_objects"] + land["odd_objects"] + land["stickers"]:
         image(x.get("art", x["id"]))
     for line in ["arrival", "friend", "goal", "intro", "friend_again", "stamp", "stamp_again"]:
@@ -48,9 +58,9 @@ for land_id in common["playable"]:
     for p in land["places"]:
         check((ROOT / f"assets/images/{p['scene']}.webp").exists(), f"scene {p['scene']} is missing")
         check(len(p["spots"]) >= 3, f"{land_id}/{p['id']}: needs at least 3 hiding spots")
-for name in ["bella_idle", "bella_wave", "bella_walk", "bella_cheer", "bella_think", "bella_sleep", "oma", "reisepass", "riesenrad", "taube", "zug", "map_background"]:
+for name in ["bella_idle", "bella_wave", "bella_walk", "bella_cheer", "bella_think", "bella_sleep", "oma", "reisepass", "riesenrad", "taube", "zug", "glocke", "map_background"]:
     check((ROOT / f"assets/images/{name}.webp").exists(), f"image {name} is missing")
-for name in ["tap", "shutter", "success", "try_again", "stamp", "fanfare"]:
+for name in ["tap", "shutter", "success", "try_again", "stamp", "fanfare", "bell"]:
     check((ROOT / f"assets/audio/sfx/{name}.ogg").exists(), f"sound {name} is missing")
 
 for name in make_voices.outdated():

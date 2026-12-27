@@ -16,6 +16,7 @@ func _ready() -> void:
 	Save.path = "user://test_save.json"
 	_adaptivity()
 	_tasks()
+	_concert()
 	_save()
 	_map()
 	_objects()
@@ -100,6 +101,42 @@ func _visits(land: Dictionary, level: int, rng: RandomNumberGenerator) -> void:
 	check(again.filter(func(t): return t.id in last).size() <= 2, "missing everything does not repeat the round")
 
 
+func _concert() -> void:
+	var land: Dictionary = Content.laender.salzburg
+	var rng := RandomNumberGenerator.new()
+	check(is_equal_approx(ConcertGame.pitch_scale("C5"), 1.0) and is_equal_approx(ConcertGame.pitch_scale("C6"), 2.0), "an octave doubles the pitch")
+	check(ConcertGame.midi("A4") == 69 and ConcertGame.midi("Eb5") == 75, "notes are read correctly")
+	for level in [1, 2, 3]:
+		for s in 20:
+			rng.seed = s
+			Save.reset_progress()
+			var last: Array = []
+			var melodies := {}
+			for visit in 5:
+				var tasks := Tasks.build(land, level, [], Save.data.seen, rng)
+				check(tasks.map(func(t): return t.type).filter(func(t): return t != "choice") == ["find", "tune", "find", "tune", "find", "tune"], "every search is followed by a piece of the melody")
+				check(tasks.size() == 6 + Tasks.QUESTION_COUNT[level], "level %d: number of questions" % level)
+				var ids: Array = tasks.filter(func(t): return t.type != "tune").map(func(t): return t.id)
+				check(not ids.any(func(id): return id in last), "level %d visit %d repeats nothing from the visit before" % [level, visit])
+				last = ids
+				for t in tasks:
+					Save.mark_seen(t.id)
+					if t.type == "tune":
+						Save.mark_seen(t.melody.id)
+						melodies[t.melody.id] = true
+						var bells := ConcertGame.bells_for(t.notes, t.melody, level)
+						check(bells.size() >= ConcertGame.MIN_BELLS[level] and bells.size() <= 6, "level %d: %d bells" % [level, bells.size()])
+						check(t.notes.all(func(n): return n in bells), "every note has a bell")
+			check(melodies.size() == 5, "five visits bring five melodies")
+	for count in range(3, 13):
+		var before := Rect2()
+		for rect in ConcertGame.bell_rects(count, 760):
+			check(Rect2(0, 0, 1920, 1200).encloses(rect) and rect.size.x >= 140 and not rect.intersects(before), "%d bells fit side by side" % count)
+			before = rect
+	for melody: Dictionary in land.melodies:
+		check(ConcertGame.by_pitch(ConcertGame.melody_notes(melody)).size() <= ConcertGame.COLORS.size(), "enough colours for " + melody.id)
+
+
 func _save() -> void:
 	Save.data.level = 2
 	Save.data.stamps = ["wien"]
@@ -127,19 +164,33 @@ func _map() -> void:
 		check(m.land_at(m.pin(land)) == land, "capital of %s lies in %s" % [land, land])
 	check(m.land_at(Vector2(10, 10)) == "", "outside Austria is empty")
 	check(m._bubble != null, "map has Bella")
+	Save.reset_progress()
+	check(MapScreen.greeting() == "first_stamp", "starts with the first stamp")
+	Save.data.stamps = ["wien"]
+	check(MapScreen.greeting() == "next_salzburg", "then Salzburg")
+	Save.data.stamps = ["salzburg"]
+	check(MapScreen.greeting() == "next_wien", "or Wien")
+	Save.data.stamps = Content.common.playable.duplicate()
+	check(MapScreen.greeting() == "welcome_back", "all stamps are there")
+	Save.reset_progress()
 	m._bubble.free()
 	m.free()
 
 
 func _objects() -> void:
-	var land: Dictionary = Content.laender.wien
+	for id: String in Content.common.playable:
+		_objects_in(Content.laender[id])
+
+
+func _objects_in(land: Dictionary) -> void:
+	var largest: float = (land.small_objects + land.odd_objects).map(func(o): return o.get("size", FotoSafari.SMALL_SIZE)).max()
 	var screen := Rect2(0, 0, 1920, 1200)
 	# Bubble, Bella, home, sign, photos and arrows must not cover the middle of anything.
 	var controls := [Rect2(300, 1000, 910, 180), Rect2(20, 860, 290, 330), Rect2(24, 24, 144, 144), Rect2(190, 46, 620, 100), Rect2(1000, 20, 896, 130), FotoSafari.LEFT_ARROW, FotoSafari.RIGHT_ARROW]
 	var things: Array = land.objects.duplicate()
 	for p: Dictionary in land.places:
 		for i in p.spots.size():
-			for side in [FotoSafari.SMALL_SIZE, 290.0]:
+			for side in [FotoSafari.SMALL_SIZE, largest]:
 				things.append({"id": "%s spot %d" % [p.id, i], "rect": FotoSafari.spot_rect(p.spots[i], side)})
 	for o: Dictionary in things:
 		var r := FotoSafari.touch_rect(o)
@@ -147,37 +198,39 @@ func _objects() -> void:
 		check(screen.encloses(FotoSafari.rect_of(o)), "%s is on screen" % o.id)
 		for c: Rect2 in controls:
 			check(not c.has_point(r.get_center()), "%s is not hidden behind a control" % o.id)
-	for o: Dictionary in land.small_objects + land.odd_objects:
-		check(o.get("size", FotoSafari.SMALL_SIZE) <= 290, "%s fits the hiding spots" % o.id)
 	var spots := {}
-	var game := FotoSafari.new("wien")
+	var game := FotoSafari.new(land.id)
 	for n in 200:
 		game.place = n % land.places.size()
-		var thing := game._hide(land.odd_objects[0])
+		var thing := game._hide(land.small_objects[0])
 		check(not game.is_here(thing), "nothing pops up in front of the child")
 		spots[[thing.place, thing.rect[0]]] = true
 	check(spots.size() > 20, "hiding spots change")
-	check(not land.odd_objects[0].has("place"), "content itself is not changed")
+	check(not land.small_objects[0].has("place"), "content itself is not changed")
 	for c: Node in [game.bubble, game._sign, game._sign_text, game._flash, game]:
 		c.free()
 
 
 ## Everything Bella says must fit into her bubble in large letters, every answer on its button.
 func _texts() -> void:
-	var land: Dictionary = Content.laender.wien
+	for id: String in Content.common.playable:
+		_texts_in(Content.laender[id])
+
+
+func _texts_in(land: Dictionary) -> void:
 	var bubble := Bubble.new()
 	add_child(bubble)
-	var texts: Array = [land.odd_prompt] + land.places.map(func(p): return p.line) + land.lines.values()
+	var texts: Array = [land.odd_prompt] + land.places.map(func(p): return p.line) + land.lines.values() + land.get("tunes", []).map(func(t): return t.prompt) + land.get("melodies", []).map(func(m): return m.text)
 	for x: Dictionary in land.objects + land.small_objects + land.questions:
 		texts.append(x.prompt)
-	for x: Dictionary in land.facts + land.objects + land.small_objects:
+	for x: Dictionary in land.facts + land.objects + land.small_objects + land.get("tunes", []):
 		if x.has("text"):
 			texts.append("%s %s" % [Content.line("found"), x.text])
 	for text: String in texts:
 		bubble._show_text(text)
 		var font_size: int = bubble._text.get_theme_font_size("font_size")
 		check(UI.text_height(bubble._text) <= bubble._text.size.y and font_size >= 30, "bubble fits at size %d: %s" % [font_size, text])
-	for line: String in ["first_stamp", "welcome_back", "passport"]:
+	for line: String in ["first_stamp", "next_wien", "next_salzburg", "welcome_back", "passport", "hint_bell"]:
 		bubble._show_text(Content.line(line))
 		check(UI.text_height(bubble._text) <= bubble._text.size.y, "bubble fits: " + line)
 	bubble.free()

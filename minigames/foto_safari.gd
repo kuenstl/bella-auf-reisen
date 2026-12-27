@@ -120,6 +120,10 @@ static func touch_rect(o: Dictionary) -> Rect2:
 	return Rect2(r.position - extra, r.size + extra * 2)
 
 
+static func is_search(task: Dictionary) -> bool:
+	return task.type in ["find", "odd"]
+
+
 func is_here(o: Dictionary) -> bool:
 	return o.place == land.places[place].id
 
@@ -156,7 +160,7 @@ func walk(step: int) -> void:
 
 
 func _refresh_controls() -> void:
-	var searching: bool = index >= 0 and index < tasks.size() and accepting and current().type != "choice"
+	var searching: bool = index >= 0 and index < tasks.size() and accepting and is_search(current())
 	_left.visible = searching and place > 0
 	_right.visible = searching and place < land.places.size() - 1
 	_sign_text.text = land.places[place].name
@@ -171,7 +175,7 @@ func _start_task(task: Dictionary) -> void:
 	_marks.queue_redraw()
 	_moves = 0
 	_guided = level == 1  # The youngest always see which way to go.
-	if task.type != "choice" and not task.object.has("place"):
+	if is_search(task) and not task.object.has("place"):
 		_hidden = _hide(task.object)
 		task.object = _hidden
 	if task.type == "choice":
@@ -197,7 +201,7 @@ func _on_world_input(event: InputEvent) -> void:
 
 
 func tap(pos: Vector2) -> void:
-	if not accepting or _walking or current().type == "choice":
+	if not accepting or _walking or not is_search(current()):
 		return
 	var target: Dictionary = current().object
 	if is_here(target) and touch_rect(target).has_point(pos):
@@ -231,11 +235,15 @@ func _take_photo(o: Dictionary) -> void:
 	_flash.color.a = 0.85
 	create_tween().tween_property(_flash, "color:a", 0.0, 0.5)
 	_add_photo(o)
+	_tell(o)
+	_refresh_controls()
+
+
+func _tell(o: Dictionary) -> void:
 	if o.has("fact"):
 		right("fact_" + o.fact, Content.fact(land.id, o.fact).text)
 	else:
 		right("found_" + o.id, o.text)
-	_refresh_controls()
 
 
 func _add_photo(o: Dictionary) -> void:

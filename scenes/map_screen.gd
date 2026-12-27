@@ -3,7 +3,7 @@ extends Control
 ## The map of Austria. Real borders, drawn in code.
 
 const MAP_RECT := Rect2(150, 135, 1640, 845)
-const WIEN_TOUCH := 80.0  ## Wien is tiny on the map, so it gets a larger touch circle.
+const PLACE_TOUCH := 80.0  ## Touch circle of a playable Bundesland. Wien itself is tiny on the map.
 const COLORS := {
 	"burgenland": "e8a33d", "kaernten": "6fa8c9", "niederoesterreich": "e6c84f",
 	"oberoesterreich": "b98bb8", "salzburg": "e08a7a", "steiermark": "7fb069",
@@ -16,10 +16,12 @@ var _polys := {}  ## land -> Array[PackedVector2Array] in screen coordinates
 var _pins := {}
 var _pulse := 0.0
 var _travelling := false
-var _wheel: Texture2D = load(ArtView.path_for("riesenrad"))
+var _icons := {}  ## playable land -> Texture2D
 
 
 func _init() -> void:
+	for land: String in Content.common.playable:
+		_icons[land] = load(ArtView.path_for(Content.laender[land].map_icon))
 	var k := MAP_RECT.size.x / 1000.0
 	for land: String in Content.map.laender:
 		var info: Dictionary = Content.map.laender[land]
@@ -45,8 +47,18 @@ func _ready() -> void:
 	_bubble.pose("wave")
 	# The system voice needs a moment after the app starts.
 	await get_tree().create_timer(0.8).timeout
-	var line := "first_stamp" if Save.data.stamps.is_empty() else "welcome_back"
+	var line := greeting()
 	Sound.say(line, Content.line(line))
+
+
+## Bella always names the next stamp that is still missing.
+static func greeting() -> String:
+	if Save.data.stamps.is_empty():
+		return "first_stamp"
+	for land: String in Content.common.playable:
+		if land not in Save.data.stamps:
+			return "next_" + land
+	return "welcome_back"
 
 
 func _process(delta: float) -> void:
@@ -55,8 +67,9 @@ func _process(delta: float) -> void:
 
 
 func land_at(pos: Vector2) -> String:
-	if pos.distance_to(_pins.wien) <= WIEN_TOUCH:
-		return "wien"
+	for land: String in Content.common.playable:
+		if pos.distance_to(_pins[land]) <= PLACE_TOUCH:
+			return land
 	for land: String in _polys:
 		for ring: PackedVector2Array in _polys[land]:
 			if Geometry2D.is_point_in_polygon(pos, ring):
@@ -111,27 +124,36 @@ func _draw() -> void:
 	var font := get_theme_default_font()
 	for land: String in _pins:
 		var p: Vector2 = _pins[land]
-		if land == "wien":
-			var r := 62 + sin(_pulse * 3) * 7
-			draw_circle(p, r, UI.CARD, true, -1, true)
-			draw_circle(p, r, UI.RED, false, 8, true)
+		var playable: bool = land in Content.common.playable
+		if playable:
+			_draw_place(land, p)
 		else:
 			draw_circle(p, 9, UI.INK, true, -1, true)
 			draw_circle(p, 5, Color.WHITE, true, -1, true)
-			if land == Save.data.home_land:
-				_draw_house(p + Vector2(0, -34))
+		if land == Save.data.home_land:
+			_draw_house(p + (Vector2(-58, -44) if playable else Vector2(0, -34)))
 		if land != "wien" and Save.data.level >= 2:
 			var text: String = Content.common.laender[land]
 			var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x
 			var center := p.x - 50 if land == "niederoesterreich" else p.x  # Leave room for Wien.
 			var x := clampf(center - w / 2, 20, 1900 - w)
-			draw_string_outline(font, Vector2(x, p.y + 42), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, 10, Color(1, 1, 1, 0.85))
-			draw_string(font, Vector2(x, p.y + 42), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, UI.INK)
-	var w: Vector2 = _pins.wien
-	draw_texture_rect(_wheel, Rect2(w - Vector2(43, 45), Vector2(86, 90)), false)
-	if "wien" in Save.data.stamps:
-		draw_circle(w + Vector2(48, -48), 24, UI.GREEN, true, -1, true)
-		draw_polyline(PackedVector2Array([w + Vector2(37, -48), w + Vector2(46, -39), w + Vector2(60, -58)]), Color.WHITE, 6, true)
+			var y := p.y + (104 if playable else 42)
+			draw_string_outline(font, Vector2(x, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, 10, Color(1, 1, 1, 0.85))
+			draw_string(font, Vector2(x, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, UI.INK)
+
+
+## A round picture. It pulses until the stamp is earned, then it gets a green tick.
+func _draw_place(land: String, p: Vector2) -> void:
+	var done: bool = land in Save.data.stamps
+	var r := 62.0 if done else 62 + sin(_pulse * 3) * 7
+	draw_circle(p, r, UI.CARD, true, -1, true)
+	draw_circle(p, r, UI.RED, false, 8, true)
+	var icon: Texture2D = _icons[land]
+	var s := icon.get_size() * (90 / icon.get_size().y)
+	draw_texture_rect(icon, Rect2(p - s / 2, s), false)
+	if done:
+		draw_circle(p + Vector2(48, -48), 24, UI.GREEN, true, -1, true)
+		draw_polyline(PackedVector2Array([p + Vector2(37, -48), p + Vector2(46, -39), p + Vector2(60, -58)]), Color.WHITE, 6, true)
 
 
 func _draw_house(c: Vector2) -> void:
