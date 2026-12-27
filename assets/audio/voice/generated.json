@@ -1,11 +1,35 @@
 {
+ "arrival_salzburg": {
+  "text": "Grüß Gott! Willkommen in Salzburg!",
+  "sha256": "ec2be243a87cc5b28a60824cf8f8f5ecde2eb472cb9724a49617a06055fa923b"
+ },
  "arrival_wien": {
   "text": "Servus! Willkommen in Wien!",
   "sha256": "dabf1664d9fd78e8e085ccabae6fd27e711db2738cb51b402021aa8abdd7943f"
  },
+ "card_kindergeige": {
+  "text": "Als Kind spielte Mozart auf einer kleinen Geige. Man kann sie heute noch in Salzburg sehen.",
+  "sha256": "046b507c4cfdb9562ef5f5590359295b6b03d6b1b5fe3add0a2000bbf7c900d0"
+ },
  "card_lipizzaner": {
   "text": "Kleine Lipizzaner sind meistens dunkel. Erst nach Jahren werden sie weiß.",
   "sha256": "ecb56b08ea93a90d0dad2cf084aac374cb606fc57d3b18fcf8f6d8310a435121"
+ },
+ "card_mozartkugel": {
+  "text": "Die Mozartkugel kommt aus Salzburg. Innen ist Marzipan, außen Schokolade.",
+  "sha256": "d855798b62cbd20732254694d1e38ade2f44852945eaf75b9b4f22b53362fb79"
+ },
+ "card_nockerl": {
+  "text": "Salzburger Nockerl sind eine Süßspeise aus Eischnee. Sie sehen aus wie Berge mit Schnee.",
+  "sha256": "2b5ec8180aa51e39c0b1fc73ddb84eb005143e25d362e2b3399949905f7416e7"
+ },
+ "card_sachertorte": {
+  "text": "Die Sachertorte ist eine Schokoladentorte mit Marillenmarmelade.",
+  "sha256": "1f82f13529687f74f56c4c5b92956da3aa29c7a8c7f3c6cffed3d2ee5b256f7d"
+ },
+ "card_salz": {
+  "text": "Salz war früher sehr wertvoll. Man nannte es das weiße Gold.",
+  "sha256": "a3a5af3280f2bc40e32f61ba89fe7a967a7e23e0a7672160d4e4122d69015a84"
  },
  "card_schneekugel": {
   "text": "Die Wiener Schneekugel gibt es seit über 100 Jahren. Erfunden hat sie Erwin Perzy.",
@@ -15,29 +39,205 @@
   "text": "Ein echtes Wiener Schnitzel ist aus Kalbfleisch.",
   "sha256": "b336cbd4631c4f50659f0e3f5f4408eff7f39f488e597a7efe28250fa77e8926"
  },
+ "concert_ah_vous": {
+  "text": "Murmel hat alle Noten wieder! Jetzt hören wir ein Kinderlied. Mozart hat dazu viele neue Stücke erfunden.",
+  "sha256": "19e73a3c0f1282924214f9804e2e8afd1e16603fe3bf87a0a187f97ec87ac040"
+ },
+ "concert_klaviersonate": {
+  "text": "Murmel hat alle Noten wieder! Jetzt hören wir ein Klavierstück von Mozart.",
+  "sha256": "de72dce6de31b1c452eb3ca940bb74b319b73197d4b4cb4bbd91c333d3621b46"
+ },
+ "concert_nachtmusik": {
+  "text": "Murmel hat alle Noten wieder! Jetzt hören wir die Kleine Nachtmusik von Mozart.",
+  "sha256": "7f2fb27da4809c6c36012ff1d076e7de1f2c045c22293fad5a616e647f4a594d"
+ },
+ "concert_sinfonie_40": {
+  "text": "Murmel hat alle Noten wieder! Jetzt hören wir den Anfang einer Sinfonie von Mozart.",
+  "sha256": "57ff00c1934487f0c69c12511129f309404a992f52c346ba7b0a5aa8ad336447"
+ },
+ "concert_tuerkischer_marsch": {
+  "text": "Murmel hat alle Noten wieder! Jetzt hören wir den Türkischen Marsch von Mozart.",
+  "sha256": "6653417d238e07429a3e63ea8c830cd1711310b356a4d9979aa3ecf894838cbb"
+ },
+ "fact_adler": {
+  "text": "Super! Ein Adler ist auch auf dem Wappen von Österreich.",
+  "sha256": "f89bc5030ee9458669c1ec5adb90cd516c54fb7d31d5736a9e5fdbe1821e15ba"
+ },
+ "fact_bezirke": {
+  "text": "Super! Wien hat 23 Bezirke.",
+  "sha256": "17d1c5471b8cdcd230fb5f5706ed222e400220da371df6728594a35667e3cc9d"
+ },
+ "fact_brunnen": {
+  "text": "Super! Man erzählt: Ein Kaiser fand hier eine Quelle und rief: Welch schöner Brunn! So kam Schönbrunn zu seinem Namen.",
+  "sha256": "704f648a3c4c80bf0acb0d575692982c334b7ad1fd2a12e534b511b881cc3b30"
+ },
+ "fact_dach": {
+  "text": "Super! Das bunte Dach vom Stephansdom hat mehr als 200.000 Ziegel.",
+  "sha256": "0fd9c30671a0cc13c00f62007e5f29781b3df3c837980d1ba2302831c7482670"
+ },
+ "fact_dom": {
+  "text": "Super! Im Salzburger Dom wurde Mozart getauft. Das Taufbecken gibt es noch.",
+  "sha256": "0b973de3119efe3a32e931d49c3001bb3dc4f1ca06f1aaa700e3d4ccc2a41f41"
+ },
+ "fact_donau": {
+  "text": "Super! Durch Wien fließt ein großer Fluss: die Donau.",
+  "sha256": "17155ef0868b6c91dc8c431ebfeea66cd058aefd54b1d4f95c4ee62d47333db2"
+ },
+ "fact_festung": {
+  "text": "Super! Die Festung Hohensalzburg ist mehr als 900 Jahre alt.",
+  "sha256": "6275faf4068a8e5c32c435ee88af9d18e17ee35736f258b3d02011e636123bbc"
+ },
+ "fact_festungsbahn": {
+  "text": "Super! Die Festungsbahn fährt schon seit 1892 den Berg hinauf.",
+  "sha256": "4bf770ed59f697c69b7a4ba0641a4c1146d6e24876a81dc4a68eef4938f1fed6"
+ },
  "fact_fiaker": {
   "text": "Super! Ein Fiaker ist eine Kutsche mit zwei Pferden.",
   "sha256": "61ad119e34f572ca322af3b244b79b0d173c19ed0d603d73a9d7e63c3b2ab779"
+ },
+ "fact_hellbrunn": {
+  "text": "Super! Das Schloss Hellbrunn ist mehr als 400 Jahre alt.",
+  "sha256": "6719a7df6e28cd9e01e7f5f023592e9d61d78cee46ade61fd6351ef5dbecce99"
+ },
+ "fact_hofreitschule": {
+  "text": "Super! In der Spanischen Hofreitschule in Wien zeigen die Lipizzaner ihre Kunststücke.",
+  "sha256": "9f3a9fc5ed4d9bcdb443b1ba9dad5d2f15b5356b61438e99b1b02fc2607ba7cc"
+ },
+ "fact_kindergeige": {
+  "text": "Super! Als Kind spielte Mozart auf einer kleinen Geige. Man kann sie heute noch in Salzburg sehen.",
+  "sha256": "475ce4b485646192c64fa03b9e7f8435592c80841d03b927d51fb9f3973d8948"
+ },
+ "fact_krimml": {
+  "text": "Super! Die Krimmler Wasserfälle sind die höchsten in Österreich. Das Wasser fällt 380 Meter tief.",
+  "sha256": "928f1e29420fe39da2b8e2cade2badb25aded360cc0d8c533ec730eef0b74e7f"
+ },
+ "fact_lipizzaner": {
+  "text": "Super! Kleine Lipizzaner sind meistens dunkel. Erst nach Jahren werden sie weiß.",
+  "sha256": "117f14a466e9198bc9eb6a9316812c1cf27e8e0bdcd6246b8de3a45d4a19ba6e"
+ },
+ "fact_mozart_haus": {
+  "text": "Super! In diesem Haus wurde Wolfgang Amadeus Mozart geboren. Er war ein berühmter Musiker.",
+  "sha256": "114200ef0b0d4f7a0e58971e83f1d892fa4b9e6f729be3e0fd2bbb3c24c0d684"
+ },
+ "fact_mozart_klein": {
+  "text": "Super! Mozart schrieb schon mit fünf Jahren seine ersten eigenen Stücke.",
+  "sha256": "3923e8edccc46429aee8edf875f42cd4cb0432baab61788f48fbae990057c039"
+ },
+ "fact_mozartkugel": {
+  "text": "Super! Die Mozartkugel kommt aus Salzburg. Innen ist Marzipan, außen Schokolade.",
+  "sha256": "56ca87effaf3221679099458a19121b93316d33a64a2d070ec54f2f766641546"
+ },
+ "fact_murmeltier": {
+  "text": "Super! Murmeltiere schlafen im Winter mehr als sechs Monate lang.",
+  "sha256": "ee9106d7d5cbe2c70e81cc4341689ca7e4afa41a1da8802007bc0870df3b22a2"
+ },
+ "fact_naschmarkt": {
+  "text": "Super! Der größte Markt in Wien heißt Naschmarkt. Dort gibt es viel Obst und Gemüse.",
+  "sha256": "2658a73bbc0c6898f7cb3bfa673a4c2482ce1a583def264aa1244c6d6f7a4b8c"
+ },
+ "fact_nockerl": {
+  "text": "Super! Salzburger Nockerl sind eine Süßspeise aus Eischnee. Sie sehen aus wie Berge mit Schnee.",
+  "sha256": "fb739f2d91e51f7c5ff2a22fe5ae6d1235ea78dc8e7891892ba1e2ee8ca579f7"
+ },
+ "fact_panda": {
+  "text": "Super! Im Tiergarten Schönbrunn leben auch Große Pandas. Sie kommen aus China.",
+  "sha256": "1abf3f1c6b51225a135eea570d0a3d3f4fa07421b0697a1d750cda90080345d8"
+ },
+ "fact_pavillon": {
+  "text": "Super! Im Kaiserpavillon frühstückte früher die Kaiserfamilie. Rundherum waren die Tiere.",
+  "sha256": "2932582db1c7504120567fab3dfdf5a7ee286dcfc504bd428e25a9de864b5b32"
+ },
+ "fact_pegasus": {
+  "text": "Super! Das Pferd mit den Flügeln heißt Pegasus.",
+  "sha256": "790c80be861ce3dd5df21087af9e272be7df3e13f3b98acec9b3260f8c54aac3"
+ },
+ "fact_pfiff": {
+  "text": "Super! Murmeltiere warnen ihre Familie mit einem lauten Pfiff.",
+  "sha256": "7ea4e81d0f79e524e33843d9a564369796b7f7c803ceb1fc9661a5a9310a08a8"
+ },
+ "fact_pinzgauer": {
+  "text": "Super! Diese Kuh ist eine Pinzgauerin. Sie ist braun und hat einen weißen Rücken.",
+  "sha256": "f9a68fc9f36c748cabd6512f9325f049e831198ee0fae975c71969fe4ab1b9c7"
+ },
+ "fact_prater": {
+  "text": "Super! Im Prater ging früher der Kaiser auf die Jagd. Heute dürfen alle hinein.",
+  "sha256": "d70f12f0b132d024111b42f5549eec81c4f9ae520a665ce5679494848681aa22"
+ },
+ "fact_pummerin": {
+  "text": "Super! Die größte Glocke im Stephansdom heißt Pummerin. Sie wiegt ungefähr 20.000 Kilo.",
+  "sha256": "b4227a88a6a70b0a3ea59139626efb7dfcf22778aafe274384b1394bc9846fd2"
  },
  "fact_riesenrad": {
   "text": "Super! Das Riesenrad steht im Prater. Es ist mehr als 100 Jahre alt.",
   "sha256": "9fcdee4dcf7a0271521e560cce562d5c7d3c1c76368a2c9fe48cedc8449a8359"
  },
+ "fact_ringelspiel": {
+  "text": "Super! Ringelspiel ist das österreichische Wort für Karussell.",
+  "sha256": "e74139396dd1fca0ebd04ad7704cca34cb9f3a5ea049873c0a01f814fa8d4a54"
+ },
+ "fact_ruessel": {
+  "text": "Super! Elefanten saugen Wasser in den Rüssel und spritzen es sich ins Maul. So trinken sie.",
+  "sha256": "57dee0211336c3c9e25d45aae19235a96c52c5a972783cee35b23d7768041660"
+ },
+ "fact_sachertorte": {
+  "text": "Super! Die Sachertorte ist eine Schokoladentorte mit Marillenmarmelade.",
+  "sha256": "66c5e7e5ddfaa17c34367ed63c49b470f916977449e1515efd0918edb3af6535"
+ },
+ "fact_salz": {
+  "text": "Super! Salz war früher sehr wertvoll. Man nannte es das weiße Gold.",
+  "sha256": "4ed97d7e7e5a2a447c9fb7fa3196cce4f2b039927ccae51d0a867d8f04cffc4c"
+ },
+ "fact_salzach": {
+  "text": "Super! Der Fluss in Salzburg heißt Salzach. Früher brachten Schiffe hier Salz in andere Länder.",
+  "sha256": "7f486808ae3d1802de341bb718ba2c1de42af2f6791eb41709642a3491908487"
+ },
+ "fact_salzburg_both": {
+  "text": "Super! Salzburg ist eine Stadt und auch ein Bundesland. Die Stadt Salzburg ist die Hauptstadt davon.",
+  "sha256": "7df600a4f93d0410a8daaa7a3b7cf6f157f608c9b91c20bbd25e17a6f59b455a"
+ },
+ "fact_schilder": {
+  "text": "Super! Früher konnten viele Menschen nicht lesen. Darum zeigten Bilder aus Eisen, was es im Geschäft gab.",
+  "sha256": "8135b86bbf5b13dd2a544cdcb69155bfd704509eba4b4e032160d94be44fe3cb"
+ },
  "fact_schneekugel": {
   "text": "Super! Die Wiener Schneekugel gibt es seit über 100 Jahren. Erfunden hat sie Erwin Perzy.",
   "sha256": "37ba38b5ddb29208c664099e4afe6fcc848fd11e0d4b4c9dd4fcc1a6362cc990"
+ },
+ "fact_schnitzel": {
+  "text": "Super! Ein echtes Wiener Schnitzel ist aus Kalbfleisch.",
+  "sha256": "d7be3962597455b3faa5773d03438c1f61269eee6b0c423d2961d86d3255270d"
  },
  "fact_schoenbrunn": {
   "text": "Super! Im Schloss Schönbrunn wohnte früher im Sommer Maria Theresia mit ihrer Familie.",
   "sha256": "0caff429af7a09a130951974635172a603fe8e28900b2f7ff63591ff4002da84"
  },
+ "fact_semmel": {
+  "text": "Super! Eine Kaisersemmel hat oben einen Stern mit fünf Teilen.",
+  "sha256": "668ac7c34cf51ae8f2b4ec0716e415f4064cf211058cc5d63cfebef51609b156"
+ },
  "fact_stephansdom": {
   "text": "Super! Der hohe Turm vom Stephansdom ist mehr als 130 Meter hoch.",
   "sha256": "aaba4c31367c05d2160510d7b7e6652344565ec6edf003f1507b4994b0f0644e"
  },
+ "fact_stille_nacht": {
+  "text": "Super! Das Lied Stille Nacht wurde 1818 in Oberndorf bei Salzburg zum ersten Mal gesungen.",
+  "sha256": "c295c6ca33031c95a3f256f866941df3cf861b6a27fb8a8ada945795dafb59c3"
+ },
+ "fact_strauss": {
+  "text": "Super! Der Donauwalzer ist von Johann Strauss. Er hat ihn in Wien geschrieben.",
+  "sha256": "1e6e6bcba3e841ce6d92df8cafe404d5648d5f27a83b9019e882ca67e5db1b2b"
+ },
  "fact_tiergarten": {
   "text": "Super! Der Tiergarten Schönbrunn ist der älteste Zoo der Welt.",
   "sha256": "b8ba66540c7f3a412a6a69e47014c6f7370499e1998790d59edcf29b558c6246"
+ },
+ "fact_waggons": {
+  "text": "Super! Das Riesenrad hat 15 rote Waggons. Früher waren es 30.",
+  "sha256": "f4ba14efd636f6961a79932031b9318f18c914193c1affd7853b64feee2d452b"
+ },
+ "fact_wasserspiele": {
+  "text": "Super! In Hellbrunn spritzt Wasser aus Tischen und Hockern. So hat ein Erzbischof seine Gäste nass gemacht!",
+  "sha256": "5d323c08ea27917e9278e33c356ee8930a6b9031a670e3d873901c35f9ad1eb9"
  },
  "fact_wien_both": {
   "text": "Super! Wien ist eine Stadt und auch ein Bundesland. Und Wien ist die Hauptstadt von Österreich.",
@@ -47,17 +247,141 @@
   "text": "Super! In Wien leben mehr als zwei Millionen Menschen.",
   "sha256": "76c4bdc39d0fadab969aabca0b530254df4b7e880d0e52d9b77002154920284c"
  },
+ "fact_zimmer": {
+  "text": "Super! Das Schloss Schönbrunn hat mehr als 1.400 Zimmer.",
+  "sha256": "01f9d6e033fecdf3b355dcac293d8e2de3a34fa1ba36a10cde28f87e1c346996"
+ },
+ "fact_zwerge": {
+  "text": "Super! In Salzburg steht der älteste Zwergerlgarten von Europa.",
+  "sha256": "13c0ec2a1037fec12a97d8270526f90b4986b405062fed2a3c9b0ebe4cf7048d"
+ },
+ "first_stamp": {
+  "text": "Tippe auf Wien! Dort holen wir den ersten Stempel für Omas Reisepass.",
+  "sha256": "c320e830e20c7c8eb59035a57b60495f695f3e734232b8dd30028da17670c041"
+ },
+ "found_almhuette": {
+  "text": "Super! Das ist eine Almhütte. Hier rasten die Wanderer.",
+  "sha256": "c7f101dc5b88d3977bae201a1b2c2ce726bb9e820f002407fd617e3c5a0abaee"
+ },
+ "found_bergblumen": {
+  "text": "Super! So schön blüht es in den Bergen!",
+  "sha256": "c8c48c7a056fc22119b721730aa84bacb65f4e479176733a256b583d0eef97a6"
+ },
+ "found_bigben": {
+  "text": "Super! Big Ben steht in London.",
+  "sha256": "a5f141ed0f00c4b0270e4ee01f906e7997ca8d05e4a145897f6eef1f715c25e3"
+ },
  "found_eiffelturm": {
   "text": "Super! Der Eiffelturm steht in Paris.",
   "sha256": "ede64f59722d6753bccb68635756e7398510528ef67eebf2fde6e42311e43c89"
+ },
+ "found_freiheitsstatue": {
+  "text": "Super! Die Freiheitsstatue steht in New York.",
+  "sha256": "f0d795a4f1905ad6335db917c2af68a94a8ddc70964d511b68740c368645b90d"
+ },
+ "found_gaertner": {
+  "text": "Super! Der Gärtner kümmert sich um die Blumen.",
+  "sha256": "39f382f7fad01bf67bd12f8eeb2e90de68eaaecd111af2828a7590263f79f437"
  },
  "found_iglu": {
   "text": "Super! Ein Iglu aus Schnee gehört nicht nach Wien.",
   "sha256": "3d15f4248091ef8a0d1f66f4215f70fb42ae541c37d20804b8a41d584de01001"
  },
+ "found_klein_oma": {
+  "text": "Super! Oma freut sich schon auf das Konzert!",
+  "sha256": "4ca9057e6ede461dac51cd9ccf37c04f3d6aa42b65253e8afaeeacfa17064bfb"
+ },
+ "found_klein_resi": {
+  "text": "Super! Da ist Resi ja!",
+  "sha256": "b30f78f6919ed33ed3a745caca23933e20ee6d7d3f4fa627ed7cb6cd0f03c69d"
+ },
+ "found_klein_resi_sbg": {
+  "text": "Super! Resi will das Konzert hören!",
+  "sha256": "848939ee6db74c989a46105361bcd4e618ecc57fd4571a0872a6cf12fc23af9e"
+ },
+ "found_luftballons": {
+  "text": "Super! So viele bunte Luftballons!",
+  "sha256": "f67a840ddb46a5026cb86281d7c832bb153fb5c43f59bf51ce32ad9affb74dfa"
+ },
  "found_pyramide": {
   "text": "Super! Die Pyramiden stehen in Ägypten.",
   "sha256": "f630d707098a63e9bd47c7e87419c0ec4fb0663f42475df43a56b9a99a9d824d"
+ },
+ "found_regenschirm": {
+  "text": "Super! Der Schirm zeigt: In diesem Geschäft gibt es Regenschirme.",
+  "sha256": "e44391e9d40596373b1c0afebf2b2df9e23ab23e1fce44ebf1c4f97c8b23e0a5"
+ },
+ "found_rosengang": {
+  "text": "Super! Hier duftet es nach Rosen!",
+  "sha256": "dd018a6fc2d5a78376209a31da519bc7ce06cf035e01a3c8319107837516b567"
+ },
+ "found_schieferturm": {
+  "text": "Super! Der Schiefe Turm steht in Pisa. Das ist in Italien.",
+  "sha256": "9f68066a7a0f56a63033f5947a0f644013a354888143e27f1474ef190bd2f282"
+ },
+ "found_schloss_mirabell": {
+  "text": "Super! Zum Schloss Mirabell gehört dieser schöne Garten.",
+  "sha256": "5f4985ad01d0d64e04ab73582448c9e3f566a9d67e342973e6f1122ce53b4e48"
+ },
+ "found_schwan": {
+  "text": "Super! Ein schöner weißer Schwan!",
+  "sha256": "0ba88c0f1abf5c27597d936cedb7d7ab7cd20141535eb426f3273de0f8ad4343"
+ },
+ "found_seifenblasen": {
+  "text": "Super! So schöne Seifenblasen!",
+  "sha256": "3948c9c65b24cde26a1a8b5e38988b1542b16d4005935811bb8f3d56f3098fb0"
+ },
+ "found_steingesicht": {
+  "text": "Super! Keine Angst, das Gesicht ist nur aus Stein!",
+  "sha256": "89c681cc720652301798aef586ee57d7c11480bd09bc511450999c88bdb13ce3"
+ },
+ "found_stiefel": {
+  "text": "Super! Der Stiefel zeigt: Hier gibt es Schuhe.",
+  "sha256": "79dc6a7371630dfd2639b11b1cf3cd80d42edaf04a9dd4fac025309fa6bb6471"
+ },
+ "found_tierpfleger": {
+  "text": "Super! Das ist der Tierpfleger. Er kümmert sich um die Tiere.",
+  "sha256": "6b8854499c58ea501d7a3acc2c0bc0e3460648c95a082ec41b46944954f84d90"
+ },
+ "found_tune_1": {
+  "text": "Super! Das erste Stück der Melodie ist wieder da.",
+  "sha256": "7798ca84ba28f0a4cd73b716ece94350a53322711d9482879d6e4e0ec81a474b"
+ },
+ "found_tune_2": {
+  "text": "Super! Jetzt fehlt nur noch ein Stück der Melodie.",
+  "sha256": "f6145cedd3153e5574d90881d8f546e9e01c5cba165f8be4b982a4788ced4082"
+ },
+ "found_tune_3": {
+  "text": "Super! Jetzt haben wir die ganze Melodie!",
+  "sha256": "de7d152390d32dbcf218ccb45b6a6dbe8032f1b422fac332f021a18220709d62"
+ },
+ "found_wanderer": {
+  "text": "Super! Der Wanderer geht auf den Berg.",
+  "sha256": "f2ee82512d7696beeb8532ae113f28e8b86e961f9cb25430becb38cf359e76d0"
+ },
+ "friend_again_salzburg": {
+  "text": "Murmel freut sich! Der Wind hat wieder Noten verweht. Hilfst du suchen?",
+  "sha256": "fa78b643debcf8954b5c115e90c76b4f8b13442821c09d9baa0428b22a6ac769"
+ },
+ "friend_again_wien": {
+  "text": "Resi freut sich, dass wir wieder da sind! Sie wünscht sich neue Fotos.",
+  "sha256": "f052a9aa8ba8058c06f451af33ad726ed793eb4d1659fd411bee923a5ffbddce"
+ },
+ "friend_salzburg": {
+  "text": "Das ist Murmel, das Murmeltier. Murmel will heute ein Konzert geben.",
+  "sha256": "ea5381b8fc9538d323bac50e07cdf81bde43d543daa79aad5d30540bcc6213ab"
+ },
+ "friend_wien": {
+  "text": "Das ist Resi, die Taube. Sie wohnt hier und hat den Stempel von Wien.",
+  "sha256": "4dd69558951ae82e2e2b7d89134f059e5153ff7bc9c156e520fc38006c8e65be"
+ },
+ "goal_salzburg": {
+  "text": "Aber der Wind hat alle Noten verweht! Wenn wir sie finden, bekommen wir den Stempel für Omas Reisepass.",
+  "sha256": "61048a230ffa7f6a2b85236ee3d3fc861ce726c9cea1628d9098196e85cfa69a"
+ },
+ "goal_wien": {
+  "text": "Resi wünscht sich Fotos von ihrer Stadt. Dafür bekommen wir den Stempel für Omas Reisepass!",
+  "sha256": "1f2d2b8d99dfed593bce2c2f693a00115aa46db46b7953a8cfc835cb4326cbb8"
  },
  "hint": {
   "text": "Ich helfe dir. Schau, wo es leuchtet!",
@@ -67,9 +391,57 @@
   "text": "Ich helfe dir. Folge dem Pfeil, der leuchtet!",
   "sha256": "850edce094848f8a5263d3adbacac0f3141ab89db5c034b152e71e2e89840d04"
  },
+ "hint_bell": {
+  "text": "Ich helfe dir. Tippe auf die Glocke, die leuchtet!",
+  "sha256": "e56822a3b08b6e7f31ac2dfe221f5edfc94ead1bdceed392429d15d17d242995"
+ },
  "hint_choice": {
   "text": "Ich helfe dir. Jetzt sind es weniger Antworten.",
   "sha256": "01678fa30a4db312437aae5a218d5854604f32ae9c322f0b303466fb0ef7f3ca"
+ },
+ "intro_salzburg": {
+  "text": "Mit den Pfeilen gehen wir durch das Land Salzburg. Auf Glocken spielen wir die Melodie nach.",
+  "sha256": "d4368f3bdeb49e96376f027fa659c95b3dd9e0c000cebceb00edda43e859d408"
+ },
+ "intro_wien": {
+  "text": "Hör gut zu, was Resi sehen will. Mit den Pfeilen gehen wir durch die Stadt.",
+  "sha256": "e5d22f9ceac5dec8b44c7c6808416bf943503f2939fadec5417f2b5cd5538388"
+ },
+ "is_adler": {
+  "text": "Adler: Fast! Versuch es noch einmal.",
+  "sha256": "019986b651aed02e6449d62fbb15dc5089f5e9bdc2d707902a45566aa3af873d"
+ },
+ "is_almhuette": {
+  "text": "Almhütte: Fast! Versuch es noch einmal.",
+  "sha256": "ba7a23669579b3666bb1c477f24094f131b98792190c69c370f18f3dbd97e1a8"
+ },
+ "is_baeckerstand": {
+  "text": "Stand mit dem Gebäck: Fast! Versuch es noch einmal.",
+  "sha256": "8e95964125ef6bca3eca1a15aa6d28d8c3203407836396ceb3cc4bc26c62ab70"
+ },
+ "is_bergblumen": {
+  "text": "rosa Blumen: Fast! Versuch es noch einmal.",
+  "sha256": "5f139dec0efd4edd02944cc8b8c99e7e118683aebafa3409d00ab1763fac393d"
+ },
+ "is_bigben": {
+  "text": "Big Ben: Fast! Versuch es noch einmal.",
+  "sha256": "beea55318ce6b65ed43d2d27d16026ccea8dc0b393b93ff2a527ff2d4269f37d"
+ },
+ "is_boot": {
+  "text": "Boot: Fast! Versuch es noch einmal.",
+  "sha256": "0dfba032b2abfc4b84b457b39376522b93914bc4380da0d4a29a600dcf2d5a3d"
+ },
+ "is_brezel": {
+  "text": "goldene Brezel: Fast! Versuch es noch einmal.",
+  "sha256": "7b63e65c555b59a43ceebafbbed6e5331716d082542b5c7082ad8533e3eee429"
+ },
+ "is_dach": {
+  "text": "buntes Dach: Fast! Versuch es noch einmal.",
+  "sha256": "741488f4c9f72b05bd58fb7434a9b0972364ffd38e754b3751224497e01ba345"
+ },
+ "is_dom": {
+  "text": "Salzburger Dom: Fast! Versuch es noch einmal.",
+  "sha256": "6a536444673a759f1cdf2cf02bf4121b3b4e75e4840090044f7fe90ea0d1a37f"
  },
  "is_eiffelturm": {
   "text": "Eiffelturm: Fast! Versuch es noch einmal.",
@@ -79,41 +451,221 @@
   "text": "Elefant: Fast! Versuch es noch einmal.",
   "sha256": "2aa64b94207a8ee8c28232d09b38ebf4abe2d9f146f38a05c5636b9e45c49814"
  },
+ "is_festung": {
+  "text": "Festung Hohensalzburg: Fast! Versuch es noch einmal.",
+  "sha256": "102f13be8f7b2f69e5acf4403a85dfc2a359eae4329399f5cf534b83b9b0a7b0"
+ },
+ "is_festungsbahn": {
+  "text": "Festungsbahn: Fast! Versuch es noch einmal.",
+  "sha256": "0e5064f2225b912ee412594dc6e342bc212634a1ef6d9ecbbb5d2e39de47311e"
+ },
  "is_fiaker": {
   "text": "Fiaker: Fast! Versuch es noch einmal.",
   "sha256": "679041f91f48e65c2138c146840c47bca4165c4b4836022f34634654516ff226"
+ },
+ "is_freiheitsstatue": {
+  "text": "Freiheitsstatue: Fast! Versuch es noch einmal.",
+  "sha256": "83685114a5ec03f7872132b14a37ef5dcb0b5fbeac091ea1f0695065dd42afb5"
+ },
+ "is_gaertner": {
+  "text": "Gärtner: Fast! Versuch es noch einmal.",
+  "sha256": "3968fb41821f058932a30decaf9439538f037fa12454f62a9e0b9622251ec343"
+ },
+ "is_geburtshaus": {
+  "text": "Mozarts Geburtshaus: Fast! Versuch es noch einmal.",
+  "sha256": "1d39bbbf6410a48859d816f6c3e3f89c2f911f0608da2b14ed2a2feecd0932a4"
+ },
+ "is_geiger": {
+  "text": "Geiger: Fast! Versuch es noch einmal.",
+  "sha256": "3942d83fad84835450199809745c90a11429639dad920572c4a02019d68c1f8a"
  },
  "is_iglu": {
   "text": "Iglu: Fast! Versuch es noch einmal.",
   "sha256": "216a8c328a32d76842245d2d9651554f0713f752c40fd6432d711d8af4e59434"
  },
+ "is_klein_geige": {
+  "text": "Geige: Fast! Versuch es noch einmal.",
+  "sha256": "c3e0ba6826076f9bb3dd38262cd5584c561704097f6f66398163cb5e808695d4"
+ },
+ "is_klein_lipizzaner": {
+  "text": "Lipizzaner: Fast! Versuch es noch einmal.",
+  "sha256": "5f083049b18ef9ee310ff7a4ee2046f57dc7ce228f0592e44306bd0a3943caa4"
+ },
+ "is_klein_mozartgeige": {
+  "text": "kleine Geige: Fast! Versuch es noch einmal.",
+  "sha256": "ab9cf6f83cd4d2d8b09c11812e99dd12684c9b64bd47469b8e23ac05f3d81522"
+ },
+ "is_klein_mozartkugel": {
+  "text": "Mozartkugel: Fast! Versuch es noch einmal.",
+  "sha256": "5cfa75cb553ecb9a27e17e22d3b37cb900a842808311fd24c38b65fad82fd794"
+ },
+ "is_klein_nockerl": {
+  "text": "Salzburger Nockerl: Fast! Versuch es noch einmal.",
+  "sha256": "764edcae2ad9914cb52b5cb08c8346d083dc0dca32eb3d944cc39184fd62716e"
+ },
+ "is_klein_oma": {
+  "text": "Oma: Fast! Versuch es noch einmal.",
+  "sha256": "852d25c549f2ab1924408d1460300853b4b461789030304f7944548a613e5404"
+ },
+ "is_klein_panda": {
+  "text": "Panda: Fast! Versuch es noch einmal.",
+  "sha256": "345631f79ff97685a25d5cee1da14356ef12be6e42ff0852b8df5d13e0bc4724"
+ },
+ "is_klein_resi": {
+  "text": "Resi: Fast! Versuch es noch einmal.",
+  "sha256": "656e475bb26061ea57e89db5c5206b9eef693acb0fc71ff301863377512a0a63"
+ },
+ "is_klein_resi_sbg": {
+  "text": "Resi: Fast! Versuch es noch einmal.",
+  "sha256": "656e475bb26061ea57e89db5c5206b9eef693acb0fc71ff301863377512a0a63"
+ },
+ "is_klein_sachertorte": {
+  "text": "Sachertorte: Fast! Versuch es noch einmal.",
+  "sha256": "5148a72f5ff1d6ee8162f9bb5f717b535514ea7a48b5cf2d230409dc7616ec52"
+ },
+ "is_klein_salz": {
+  "text": "Salzkristall: Fast! Versuch es noch einmal.",
+  "sha256": "9a62883e4ca0c0c8fad44dc14f1ea1a6a485240e8da31541d8164c5c3c19d558"
+ },
  "is_klein_schneekugel": {
   "text": "Schneekugel: Fast! Versuch es noch einmal.",
   "sha256": "8b1f6ed9981c2a6e9211a3c1b20eaf51e8b70b62a87adb6e7a4bffd4bbf94657"
+ },
+ "is_klein_schnitzel": {
+  "text": "Wiener Schnitzel: Fast! Versuch es noch einmal.",
+  "sha256": "f969fa82c1533a602a1f231c1ac331176e22e1402e7e33a90ab596d676497b92"
+ },
+ "is_kuh": {
+  "text": "Kuh: Fast! Versuch es noch einmal.",
+  "sha256": "e8aacdaed968b6e00cae1c67873e1d3b376ff62f14e694a127a1e55ec7dd01e4"
+ },
+ "is_luftballons": {
+  "text": "Luftballons: Fast! Versuch es noch einmal.",
+  "sha256": "04903444edd5f33911f772b621acb2125920991c1b4d07a24111a64acd63427f"
+ },
+ "is_obststand": {
+  "text": "Obststand: Fast! Versuch es noch einmal.",
+  "sha256": "2d7c313e70a197471a2dca6c691a941b8f5472648fc2e623bae1326c677fbc64"
+ },
+ "is_pavillon": {
+  "text": "Kaiserpavillon: Fast! Versuch es noch einmal.",
+  "sha256": "93b26f086e47e6eb5dbb9d90c0a4704d8d7a38d4ab11b9a934f0a3359be74a7c"
+ },
+ "is_pegasus": {
+  "text": "Pegasus: Fast! Versuch es noch einmal.",
+  "sha256": "26ba39a60e4705a53e9fe2e905d2b0ec7da27f7f6ac1921a7f6272ab3e42c7de"
  },
  "is_pyramide": {
   "text": "Pyramide: Fast! Versuch es noch einmal.",
   "sha256": "96add280fbc5dfcb5c8cf7f40219da9897c1f31d23e9fc8614820e8fc9531290"
  },
+ "is_regenschirm": {
+  "text": "Regenschirm: Fast! Versuch es noch einmal.",
+  "sha256": "df74342266a4f0c987be82b9ce6211706cfec1ee41b514add825a3fe7003db84"
+ },
  "is_riesenrad": {
   "text": "Riesenrad: Fast! Versuch es noch einmal.",
   "sha256": "6af24125189dd2dc2ad0309c85e00773128a561ceb4af11199be930e8c882c1e"
+ },
+ "is_ringelspiel": {
+  "text": "Ringelspiel: Fast! Versuch es noch einmal.",
+  "sha256": "69f1c85ef9c0acd4227734937038b1c53724896d682ce6fb81790dc2efe1d514"
+ },
+ "is_rosengang": {
+  "text": "Rosengang: Fast! Versuch es noch einmal.",
+  "sha256": "d6b744a05246cae296e3a7ac61fbc6f57c3d13771ef29bd8ab48f768d0e52e42"
+ },
+ "is_schieferturm": {
+  "text": "Schiefer Turm: Fast! Versuch es noch einmal.",
+  "sha256": "f1df1e006fad5930be9608e8ed6ea2b50a5172c5d656238c47ea53edcff57e9a"
+ },
+ "is_schloss_hellbrunn": {
+  "text": "Schloss Hellbrunn: Fast! Versuch es noch einmal.",
+  "sha256": "d51472d279100d1b65d5b5ee5c474352fa51af54f673f53cf3b436d38de04c5f"
+ },
+ "is_schloss_mirabell": {
+  "text": "Schloss Mirabell: Fast! Versuch es noch einmal.",
+  "sha256": "804b927cbbafcc33670dfb3a58876b9164855d9168ebf2c7710c008175f5b70b"
+ },
+ "is_schlossbrunnen": {
+  "text": "Brunnen: Fast! Versuch es noch einmal.",
+  "sha256": "9af0d04b5755e912107e6d10e9bb7f5a91ee5506af1e89cfbca07a8173a7dc8e"
  },
  "is_schoenbrunn": {
   "text": "Schloss Schönbrunn: Fast! Versuch es noch einmal.",
   "sha256": "1e5ad6937e16efef9468bcb0eae7bc3b050c802096f52285d04778c82c06bc62"
  },
+ "is_schwan": {
+  "text": "Schwan: Fast! Versuch es noch einmal.",
+  "sha256": "7496e462dd7423040edd33c84270ef1a2d11d9d2103c5ccdf0673683dc6165a2"
+ },
+ "is_seifenblasen": {
+  "text": "Seifenblasen: Fast! Versuch es noch einmal.",
+  "sha256": "85b91fa844daacd4161285ae99f4f9f62067bb90f0299ff9051f0a05957b4a88"
+ },
+ "is_steingesicht": {
+  "text": "Gesicht aus Stein: Fast! Versuch es noch einmal.",
+  "sha256": "9ea2a3dda7cb0e6d9a488e529319a906a261583faa3d33d21553755505f77aea"
+ },
+ "is_steintisch": {
+  "text": "Steintisch: Fast! Versuch es noch einmal.",
+  "sha256": "7de8e90c85c2507f274ffc1e955a225b2188a4b88a459cebffa0dad9271c777b"
+ },
  "is_stephansdom": {
   "text": "Stephansdom: Fast! Versuch es noch einmal.",
   "sha256": "1f0747e4da2f980dd494466c45a4627ec92ea24910fb9306c781930a9b728de2"
+ },
+ "is_stiefel": {
+  "text": "Schild mit dem Stiefel: Fast! Versuch es noch einmal.",
+  "sha256": "5b7bc48153d529f90476212bf90d9fe00b68e94c3c40fb322541fefe8978dba7"
+ },
+ "is_teich": {
+  "text": "Wasser für den Elefanten: Fast! Versuch es noch einmal.",
+  "sha256": "1c872b01ae9a6d5d317c51952ba535d50f7f853f49483f084005cd6ea1beb68e"
+ },
+ "is_tierpfleger": {
+  "text": "Tierpfleger: Fast! Versuch es noch einmal.",
+  "sha256": "d61199c94eb7bf0b6944fb74ea7a5a4dac94b5dd2485502ad070cf333c74836a"
+ },
+ "is_wanderer": {
+  "text": "Wanderer: Fast! Versuch es noch einmal.",
+  "sha256": "1491e4a612769cdbdc661f66aeadb6c8d0f02ff142c104df54055c002140b393"
+ },
+ "is_wasserfall": {
+  "text": "Wasserfall: Fast! Versuch es noch einmal.",
+  "sha256": "8999790d743d5015319745f79dd967956817de10e480cf184289bf212927dde6"
+ },
+ "is_zwerg": {
+  "text": "Zwerg: Fast! Versuch es noch einmal.",
+  "sha256": "62c68758c682667b47b1ba719d42d9779347efe443a379cb3b6062fcdc186591"
  },
  "level_up": {
   "text": "Du bist richtig gut! Beim nächsten Mal wird es ein bisschen schwerer.",
   "sha256": "5a06111e686cebfd067510b9984c269219104bf7ca69424cc2da6753b6e84e47"
  },
+ "new_kindergeige": {
+  "text": "Und hier ist ein Sticker für dich! Als Kind spielte Mozart auf einer kleinen Geige. Man kann sie heute noch in Salzburg sehen.",
+  "sha256": "20b2aabc5697e9b6abbe3fdab84c95ae6de61080d6e4143ce4cb991babca52bd"
+ },
  "new_lipizzaner": {
   "text": "Und hier ist ein Sticker für dich! Kleine Lipizzaner sind meistens dunkel. Erst nach Jahren werden sie weiß.",
   "sha256": "58e51d273d46b570f3f90b1068b326ab80ee1a115d0174d0f23332c0cd8909a1"
+ },
+ "new_mozartkugel": {
+  "text": "Und hier ist ein Sticker für dich! Die Mozartkugel kommt aus Salzburg. Innen ist Marzipan, außen Schokolade.",
+  "sha256": "d3f52eea6795b0498e2c35877cc68a83847d2c58449fc0b4fdaa5effc9089bb2"
+ },
+ "new_nockerl": {
+  "text": "Und hier ist ein Sticker für dich! Salzburger Nockerl sind eine Süßspeise aus Eischnee. Sie sehen aus wie Berge mit Schnee.",
+  "sha256": "88876dab74de15909554f236492048af1f15d2cd279c581c3da409ae60af3702"
+ },
+ "new_sachertorte": {
+  "text": "Und hier ist ein Sticker für dich! Die Sachertorte ist eine Schokoladentorte mit Marillenmarmelade.",
+  "sha256": "d48d431362e56439b83ce68afaa4712e7306e3fa8337117cbff985bb0688c684"
+ },
+ "new_salz": {
+  "text": "Und hier ist ein Sticker für dich! Salz war früher sehr wertvoll. Man nannte es das weiße Gold.",
+  "sha256": "aeaf0ac8d90878d26e0624a47cdff7c393dadc8ff7b8cba3beb84ab3d5e9a5df"
  },
  "new_schneekugel": {
   "text": "Und hier ist ein Sticker für dich! Die Wiener Schneekugel gibt es seit über 100 Jahren. Erfunden hat sie Erwin Perzy.",
@@ -123,6 +675,14 @@
   "text": "Und hier ist ein Sticker für dich! Ein echtes Wiener Schnitzel ist aus Kalbfleisch.",
   "sha256": "584024b75ecb752b4b814db9bf1cf0bc406bb84a47efacb805a62d3016a1654b"
  },
+ "next_salzburg": {
+  "text": "Ein Stempel ist schon im Reisepass! Jetzt fahren wir nach Salzburg.",
+  "sha256": "6eea4060f38c4b2f5cab0b89b993160a75000b765fa0b774b89539b0b33e7be2"
+ },
+ "next_wien": {
+  "text": "Ein Stempel ist schon im Reisepass! Jetzt holen wir den Stempel von Wien.",
+  "sha256": "a749430f6470dad63b4e6d3b3a928b8feba85a10f92a88d3c6ca47c27d844826"
+ },
  "not_this_place": {
   "text": "Hier ist es nicht. Mit dem Pfeil gehen wir weiter!",
   "sha256": "fe9fb4449010d75901cefa591a0c459c68f966ce980172c9072146cc71ac195d"
@@ -130,6 +690,506 @@
  "nothing_here": {
   "text": "Hier ist es nicht. Schau noch einmal!",
   "sha256": "c86ab9e8ecdc950bf6357ab3edc9a06cfe24105d266ef7af90f5554459f90f10"
+ },
+ "passport": {
+  "text": "Das ist Omas Reisepass. Wir sammeln neun Stempel, einen aus jedem Bundesland.",
+  "sha256": "c7e22695c8a82d355d9bf3b1ee3ef90aecdcc067bf456a594ed85128c2485325"
+ },
+ "place_getreidegasse_almhuette": {
+  "text": "Das ist die Getreidegasse. Wo steht eine Hütte aus Holz?",
+  "sha256": "b150e58df43ea586cbec4470394a3206fae7368d25380090317d44d2b35ce12f"
+ },
+ "place_getreidegasse_bergblumen": {
+  "text": "Das ist die Getreidegasse. Wo blühen rosa Blumen am Bach?",
+  "sha256": "9003e358632f7fa1e836cdce706ec789c5df1c67571daf3aa391dd16a6c9131a"
+ },
+ "place_getreidegasse_boot": {
+  "text": "Das ist die Getreidegasse. Wo fährt ein Boot auf dem Fluss?",
+  "sha256": "801b27c83e54b8501d4909dfa5a4818b99905e7b5fe9beebd10ed7109ca97729"
+ },
+ "place_getreidegasse_brezel": {
+  "text": "Das ist die Getreidegasse. Wo hängt eine goldene Brezel?",
+  "sha256": "3df80eb2ad45944e042331c1d29569977a7ce43e1280507a1da53083a13b0044"
+ },
+ "place_getreidegasse_dom": {
+  "text": "Das ist die Getreidegasse. Such den Dom! Er hat eine grüne Kuppel.",
+  "sha256": "aaa0423caf7a4c495d679298d4158ecf027b1241881e3e6c2a25a46eadee51fe"
+ },
+ "place_getreidegasse_festung": {
+  "text": "Das ist die Getreidegasse. Wo ist die große Festung?",
+  "sha256": "8422550c37afc356faeeb6c24250d97a50d0ad407c755b62eafb712b4c998921"
+ },
+ "place_getreidegasse_festungsbahn": {
+  "text": "Das ist die Getreidegasse. Eine kleine rote Bahn fährt zur Festung. Findest du sie?",
+  "sha256": "816e95e1f7e49fec7c70475478a4ec9b0bbfbf0731c239ffc5bcd02ceda3e581"
+ },
+ "place_getreidegasse_gaertner": {
+  "text": "Das ist die Getreidegasse. Wer gießt hier die Blumen? Schau genau!",
+  "sha256": "5318ad6d385aa4270632106d85095cdf856074e5ad9ec09b3e53db272bbb2be4"
+ },
+ "place_getreidegasse_geburtshaus": {
+  "text": "Das ist die Getreidegasse. Mozart wohnte in einem großen gelben Haus. Findest du es?",
+  "sha256": "1b976ecce43d629c00ba81c84945b69bcca5a6c95e508e20e00d7db1830ea5ac"
+ },
+ "place_getreidegasse_geiger": {
+  "text": "Das ist die Getreidegasse. Wer spielt hier Geige?",
+  "sha256": "eb26534c3f13b05d45307ca15f9cb4127731d695f001f96ec0f10c861584cf5b"
+ },
+ "place_getreidegasse_klein_mozartgeige": {
+  "text": "Das ist die Getreidegasse. Jemand hat eine kleine Geige liegen gelassen. Findest du sie?",
+  "sha256": "f13962ebb3041870b62242beba62323c819d2b6374ce8334fda4cc359db3173b"
+ },
+ "place_getreidegasse_klein_mozartkugel": {
+  "text": "Das ist die Getreidegasse. Mmh, Schokolade! Wo ist die Mozartkugel?",
+  "sha256": "b143ff6a313cd84ee8b198209761bd961054f691c09535ca579c742b4f2ab687"
+ },
+ "place_getreidegasse_klein_nockerl": {
+  "text": "Das ist die Getreidegasse. Hier riecht es süß! Findest du die Salzburger Nockerl?",
+  "sha256": "a4d3418c8b738b887e4b9241ee55a98751082cf00639ca3a741abcd435b255ad"
+ },
+ "place_getreidegasse_klein_oma": {
+  "text": "Das ist die Getreidegasse. Oma ist mitgekommen! Findest du sie?",
+  "sha256": "d804e8122d2e352844a3489d4c4116964761d5ed480ea14fe4c234773124ded7"
+ },
+ "place_getreidegasse_klein_resi_sbg": {
+  "text": "Das ist die Getreidegasse. Resi ist uns nachgeflogen! Findest du die Taube?",
+  "sha256": "35426046eee380511fc9a3a87fa19c730188b4590c917e876b0a5dfa34f53f75"
+ },
+ "place_getreidegasse_klein_salz": {
+  "text": "Das ist die Getreidegasse. Irgendwo glitzert ein Salzkristall. Findest du ihn?",
+  "sha256": "f7f9497f72b387b05571eb7dacc6810640aac2cf16e7b6749ec8acac348c9c65"
+ },
+ "place_getreidegasse_kuh": {
+  "text": "Das ist die Getreidegasse. Wo ist die braune Kuh?",
+  "sha256": "a53d475190f0dbf411cd38c4c60f8bd83f46b94b673500fbc5a600ea80bf861a"
+ },
+ "place_getreidegasse_pegasus": {
+  "text": "Das ist die Getreidegasse. Wo ist das Pferd mit den Flügeln?",
+  "sha256": "fcb5a13b44066ee026d90692c3e794228e1a14c81d49c265f6fcf421d36404fb"
+ },
+ "place_getreidegasse_regenschirm": {
+  "text": "Das ist die Getreidegasse. Wo hängt ein roter Regenschirm?",
+  "sha256": "a0f8f567fdf1d30e6173c52f4699e881ebe05604d67cf08e84b49e502a77e43e"
+ },
+ "place_getreidegasse_rosengang": {
+  "text": "Das ist die Getreidegasse. Such den grünen Gang mit den Rosen!",
+  "sha256": "44a959b7849bc8353085b5367e43727803ed52f689f1e0c3fb4c94e10d92e691"
+ },
+ "place_getreidegasse_schloss_hellbrunn": {
+  "text": "Das ist die Getreidegasse. Such das gelbe Schloss Hellbrunn!",
+  "sha256": "beaeac2ca3f13e7e4e551fae75b8677d8478002cefc1f06779c20a340e503782"
+ },
+ "place_getreidegasse_schloss_mirabell": {
+  "text": "Das ist die Getreidegasse. Such das Schloss Mirabell!",
+  "sha256": "f48f9a7ae9447ca6a0c08c9d7185245fd3776e4f6aae6c9066e556268495eaac"
+ },
+ "place_getreidegasse_schwan": {
+  "text": "Das ist die Getreidegasse. Wer schwimmt hier im Teich?",
+  "sha256": "8d9b96162261804b3af9ba0286872ddc1fa62788cafe7fd9370a70e2f3e01f0f"
+ },
+ "place_getreidegasse_seifenblasen": {
+  "text": "Das ist die Getreidegasse. Wer macht hier Seifenblasen?",
+  "sha256": "082d395d1ab4c14498f6e7827bb0b83adc8904dc88e1c2ebbe5af8efa6ff5e02"
+ },
+ "place_getreidegasse_steingesicht": {
+  "text": "Das ist die Getreidegasse. Wer schaut hier so grimmig? Such das Gesicht aus Stein!",
+  "sha256": "46b115ba539dbae54ca556552f58d07f8a5bddfab2f280f2fa61c8a2123958da"
+ },
+ "place_getreidegasse_steintisch": {
+  "text": "Das ist die Getreidegasse. Wo spritzt Wasser aus den Hockern?",
+  "sha256": "a625ca21bd8d86cb2109580270cbecbf1fd185a681613fdec9272b16e76c28ec"
+ },
+ "place_getreidegasse_stiefel": {
+  "text": "Das ist die Getreidegasse. Welches Schild zeigt einen Stiefel? Schau genau!",
+  "sha256": "e72edc12a09efa61d86ff84bc6ffc08a1f501a3036a3a538bde67b5af193998c"
+ },
+ "place_getreidegasse_wanderer": {
+  "text": "Das ist die Getreidegasse. Wer geht mit einem roten Rucksack über die Brücke?",
+  "sha256": "ef4008a67443e63c76f696b9182b1c7aa364b52f93d88c808db2d56e1c1282c3"
+ },
+ "place_getreidegasse_wasserfall": {
+  "text": "Das ist die Getreidegasse. Wo ist der große Wasserfall?",
+  "sha256": "073d358a1fee6f3be28379eb65f29ee5347bec50655fccbc091510bfefc8cdfd"
+ },
+ "place_getreidegasse_zwerg": {
+  "text": "Das ist die Getreidegasse. Wo steht ein Zwerg aus Stein?",
+  "sha256": "f3d1c1e7bb084981698e311959ca8d7417b64dd1a49af25b0f6ab3373fa33c1e"
+ },
+ "place_hellbrunn_almhuette": {
+  "text": "Das ist der Schlosspark Hellbrunn. Wo steht eine Hütte aus Holz?",
+  "sha256": "2bea32543f1911df6445637c014c1685d6e9bef3996350222d3bda7c6a103ddb"
+ },
+ "place_hellbrunn_bergblumen": {
+  "text": "Das ist der Schlosspark Hellbrunn. Wo blühen rosa Blumen am Bach?",
+  "sha256": "7d09e115d239ee75e5cee4b246e37c98e26df200e21bd84f84f8d396d47cf800"
+ },
+ "place_hellbrunn_boot": {
+  "text": "Das ist der Schlosspark Hellbrunn. Wo fährt ein Boot auf dem Fluss?",
+  "sha256": "22fc3b536beb467e24bd1563d90b643fed79ef74ebeccc857f875a1c15a5d6bf"
+ },
+ "place_hellbrunn_brezel": {
+  "text": "Das ist der Schlosspark Hellbrunn. Wo hängt eine goldene Brezel?",
+  "sha256": "de8f63c6527cff85608e3498eed4de9c49068c945279da762aae46f0d85aa020"
+ },
+ "place_hellbrunn_dom": {
+  "text": "Das ist der Schlosspark Hellbrunn. Such den Dom! Er hat eine grüne Kuppel.",
+  "sha256": "17d7d32138f2d69046118005b71828309fe094853d52f1f9ca9a9a928593f83c"
+ },
+ "place_hellbrunn_festung": {
+  "text": "Das ist der Schlosspark Hellbrunn. Wo ist die große Festung?",
+  "sha256": "801ff201cc6d46478540ba3e404b13a4c54fccb5c280ec0b43734fecb737bd46"
+ },
+ "place_hellbrunn_festungsbahn": {
+  "text": "Das ist der Schlosspark Hellbrunn. Eine kleine rote Bahn fährt zur Festung. Findest du sie?",
+  "sha256": "95d9fa780bc6fb9cf10726331d09e34218bfb3d91a36a238316fdf9fa2655cee"
+ },
+ "place_hellbrunn_gaertner": {
+  "text": "Das ist der Schlosspark Hellbrunn. Wer gießt hier die Blumen? Schau genau!",
+  "sha256": "60a98e6cdcfcb1f7a87c2790d6c5163bf3e89303b47d69e6baedbb8dbdd3d366"
+ },
+ "place_hellbrunn_geburtshaus": {
+  "text": "Das ist der Schlosspark Hellbrunn. Mozart wohnte in einem großen gelben Haus. Findest du es?",
+  "sha256": "bc02f2733113941ae95731ca1184b1d42b089f3993008175a3f832aac0c05adb"
+ },
+ "place_hellbrunn_geiger": {
+  "text": "Das ist der Schlosspark Hellbrunn. Wer spielt hier Geige?",
+  "sha256": "909c5e9d8ef7c4d2aa47938c47b7371a66920ecf59b6c67b2fca9cec3d61b4da"
+ },
+ "place_hellbrunn_klein_mozartgeige": {
+  "text": "Das ist der Schlosspark Hellbrunn. Jemand hat eine kleine Geige liegen gelassen. Findest du sie?",
+  "sha256": "ccd183f926497e4f5b2e9f0c0ed3f885bc375df18b2f3a5d95ba93c4e249a639"
+ },
+ "place_hellbrunn_klein_mozartkugel": {
+  "text": "Das ist der Schlosspark Hellbrunn. Mmh, Schokolade! Wo ist die Mozartkugel?",
+  "sha256": "e8c488ffc7b94fb99b28039cdedb2ae1b170d4d6d06956e1a11b986a58fa38a7"
+ },
+ "place_hellbrunn_klein_nockerl": {
+  "text": "Das ist der Schlosspark Hellbrunn. Hier riecht es süß! Findest du die Salzburger Nockerl?",
+  "sha256": "e04d207ba8be3bf15c6c3bd058677e46c0db79d1ebba1d71e4bf1c04450fe107"
+ },
+ "place_hellbrunn_klein_oma": {
+  "text": "Das ist der Schlosspark Hellbrunn. Oma ist mitgekommen! Findest du sie?",
+  "sha256": "6b63b7715977e2f35bc2e22ab3089fcacc219cb8c2c9c2dd4e528fa1b01dd725"
+ },
+ "place_hellbrunn_klein_resi_sbg": {
+  "text": "Das ist der Schlosspark Hellbrunn. Resi ist uns nachgeflogen! Findest du die Taube?",
+  "sha256": "543c4289a4fc196a75c037abd7130f63819393b7ef3afe8aff224af7bfa7c860"
+ },
+ "place_hellbrunn_klein_salz": {
+  "text": "Das ist der Schlosspark Hellbrunn. Irgendwo glitzert ein Salzkristall. Findest du ihn?",
+  "sha256": "98fce16862384a5575e5723bc9a388c0741f8f575c1810dddb3dc95b90d1f98e"
+ },
+ "place_hellbrunn_kuh": {
+  "text": "Das ist der Schlosspark Hellbrunn. Wo ist die braune Kuh?",
+  "sha256": "bab1a07256761b66328c2e67e2928c69b7e1b8d686d2a9073d960e3b72fff83f"
+ },
+ "place_hellbrunn_pegasus": {
+  "text": "Das ist der Schlosspark Hellbrunn. Wo ist das Pferd mit den Flügeln?",
+  "sha256": "27ce8b839f4ad38a6f9fe6e3c3d0974336db1b99427804fe8131f8ab7fc528e1"
+ },
+ "place_hellbrunn_regenschirm": {
+  "text": "Das ist der Schlosspark Hellbrunn. Wo hängt ein roter Regenschirm?",
+  "sha256": "5451f12bec6ebaeb4203ec55a9e0f085f198a0ca8d2b4f65b3c4eabb9aefde7c"
+ },
+ "place_hellbrunn_rosengang": {
+  "text": "Das ist der Schlosspark Hellbrunn. Such den grünen Gang mit den Rosen!",
+  "sha256": "bf972649c1368dff32fc5ce6ffc56c97e7be06d4a0941bd680d051dae140de90"
+ },
+ "place_hellbrunn_schloss_hellbrunn": {
+  "text": "Das ist der Schlosspark Hellbrunn. Such das gelbe Schloss Hellbrunn!",
+  "sha256": "22b0c0ec06c23533c2c7e161d69a8e4d0286025b57ccde55136732e06bfed8aa"
+ },
+ "place_hellbrunn_schloss_mirabell": {
+  "text": "Das ist der Schlosspark Hellbrunn. Such das Schloss Mirabell!",
+  "sha256": "b4b79b2ebc8514f5f53cbb74664ec208459c1307290ae3245182f1dd4ee6bc5d"
+ },
+ "place_hellbrunn_schwan": {
+  "text": "Das ist der Schlosspark Hellbrunn. Wer schwimmt hier im Teich?",
+  "sha256": "1ce7f479580b0cb9532672a72f06fa8108dad401a7d5c90c16202dfa6ea3e0ac"
+ },
+ "place_hellbrunn_seifenblasen": {
+  "text": "Das ist der Schlosspark Hellbrunn. Wer macht hier Seifenblasen?",
+  "sha256": "298b8b812792f51a486798a2c05df5ae87895143c21f7df4118b174b1f098b17"
+ },
+ "place_hellbrunn_steingesicht": {
+  "text": "Das ist der Schlosspark Hellbrunn. Wer schaut hier so grimmig? Such das Gesicht aus Stein!",
+  "sha256": "5d77f84eedd5ec80143e6d3b715fbfb47bcb419d9d3cfccd0137784bc8983f17"
+ },
+ "place_hellbrunn_steintisch": {
+  "text": "Das ist der Schlosspark Hellbrunn. Wo spritzt Wasser aus den Hockern?",
+  "sha256": "599e81688c9a785e5b14473a048739a053cd3e6588346eab98710032c1f6b424"
+ },
+ "place_hellbrunn_stiefel": {
+  "text": "Das ist der Schlosspark Hellbrunn. Welches Schild zeigt einen Stiefel? Schau genau!",
+  "sha256": "851e42332f67e19b4f2f2c09f26668d29144766d8380f2aea5b96798997b3003"
+ },
+ "place_hellbrunn_wanderer": {
+  "text": "Das ist der Schlosspark Hellbrunn. Wer geht mit einem roten Rucksack über die Brücke?",
+  "sha256": "5c34744250f29a85716185d6c509b252944e012a2ac21ef4876574c2b899abb0"
+ },
+ "place_hellbrunn_wasserfall": {
+  "text": "Das ist der Schlosspark Hellbrunn. Wo ist der große Wasserfall?",
+  "sha256": "053fb27228b23d75a33908e2243a505666f23d80ca6239b9e6013f3509c27bc9"
+ },
+ "place_hellbrunn_zwerg": {
+  "text": "Das ist der Schlosspark Hellbrunn. Wo steht ein Zwerg aus Stein?",
+  "sha256": "16357784e58c40e0318334e87980cb679e54732223337236fd38d9df36dcceeb"
+ },
+ "place_krimml_almhuette": {
+  "text": "Das sind die Berge bei Krimml. Wo steht eine Hütte aus Holz?",
+  "sha256": "41632d7eb9aaa5570ff701c02413ca962428671a4d9824b77e4d140d8dfddcb0"
+ },
+ "place_krimml_bergblumen": {
+  "text": "Das sind die Berge bei Krimml. Wo blühen rosa Blumen am Bach?",
+  "sha256": "72f9a4041dc494f28693875fb68372668d0c3134bf0e73155b0f6de57bcd1330"
+ },
+ "place_krimml_boot": {
+  "text": "Das sind die Berge bei Krimml. Wo fährt ein Boot auf dem Fluss?",
+  "sha256": "b0c084be2fb01f7e211ce861481edd8dce26aa0c2a8a5acc13acce2e50b3137c"
+ },
+ "place_krimml_brezel": {
+  "text": "Das sind die Berge bei Krimml. Wo hängt eine goldene Brezel?",
+  "sha256": "f37f4c4248f30ab8cae520d578a8cbd188a2343853e96b5f3cbdf92972a028e5"
+ },
+ "place_krimml_dom": {
+  "text": "Das sind die Berge bei Krimml. Such den Dom! Er hat eine grüne Kuppel.",
+  "sha256": "afc2c119ab00ce94fea9375d67f1adf8384716e1ad943264916b2019ab7f9e3e"
+ },
+ "place_krimml_festung": {
+  "text": "Das sind die Berge bei Krimml. Wo ist die große Festung?",
+  "sha256": "c5a0846ceeb5bbb82b4cf4ff0a483d98968b4a6eaef638c3480439df1dc07d59"
+ },
+ "place_krimml_festungsbahn": {
+  "text": "Das sind die Berge bei Krimml. Eine kleine rote Bahn fährt zur Festung. Findest du sie?",
+  "sha256": "a548ee9cd74cb946271607be9378eda63ef19b365896d0d698f8d659c2f2b917"
+ },
+ "place_krimml_gaertner": {
+  "text": "Das sind die Berge bei Krimml. Wer gießt hier die Blumen? Schau genau!",
+  "sha256": "7ba0ffffb0eca0cf960e80cf97795a3272ca983b9b267638303f9eb4f90e525d"
+ },
+ "place_krimml_geburtshaus": {
+  "text": "Das sind die Berge bei Krimml. Mozart wohnte in einem großen gelben Haus. Findest du es?",
+  "sha256": "1ceb932d619c7ee16ed7c342461a2e9adbf71e19ea37d9d8826f00e7aa30b321"
+ },
+ "place_krimml_geiger": {
+  "text": "Das sind die Berge bei Krimml. Wer spielt hier Geige?",
+  "sha256": "433017c135dc6851f2e8a6795f5500a29369cefb2886782e0ff7315b984e8199"
+ },
+ "place_krimml_klein_mozartgeige": {
+  "text": "Das sind die Berge bei Krimml. Jemand hat eine kleine Geige liegen gelassen. Findest du sie?",
+  "sha256": "85605d247f471b40cfa609daee6bb746e99b62c6ef731a2921aace9070cac6cb"
+ },
+ "place_krimml_klein_mozartkugel": {
+  "text": "Das sind die Berge bei Krimml. Mmh, Schokolade! Wo ist die Mozartkugel?",
+  "sha256": "ff83964f8bfd79f5abfe76e7e5485d9a32a92e0fe55664313e42f36a49a1ba6c"
+ },
+ "place_krimml_klein_nockerl": {
+  "text": "Das sind die Berge bei Krimml. Hier riecht es süß! Findest du die Salzburger Nockerl?",
+  "sha256": "2c6f9b274919691f5b3eb03c50375729825ff77acdf19913ba98d68a225faff3"
+ },
+ "place_krimml_klein_oma": {
+  "text": "Das sind die Berge bei Krimml. Oma ist mitgekommen! Findest du sie?",
+  "sha256": "f68742669c3773717494684f1dac342744a93e72cefcb12ecb313e9eb8978da5"
+ },
+ "place_krimml_klein_resi_sbg": {
+  "text": "Das sind die Berge bei Krimml. Resi ist uns nachgeflogen! Findest du die Taube?",
+  "sha256": "6fdad1d2aa91c5db084d3a211c10858b90a73d3f139abd72df0bd7940a64501b"
+ },
+ "place_krimml_klein_salz": {
+  "text": "Das sind die Berge bei Krimml. Irgendwo glitzert ein Salzkristall. Findest du ihn?",
+  "sha256": "6a95ca916f93ed85c74d49cf647d4ba8b073a7582b8cee88b6d06fb942eba75b"
+ },
+ "place_krimml_kuh": {
+  "text": "Das sind die Berge bei Krimml. Wo ist die braune Kuh?",
+  "sha256": "bd60428e7c211edf0f0b80986c47ec003bad6916f12c4236e63e8801389586ea"
+ },
+ "place_krimml_pegasus": {
+  "text": "Das sind die Berge bei Krimml. Wo ist das Pferd mit den Flügeln?",
+  "sha256": "0070985a784cb36594f49228963efb8427089d043379aab091b68e33675d94fb"
+ },
+ "place_krimml_regenschirm": {
+  "text": "Das sind die Berge bei Krimml. Wo hängt ein roter Regenschirm?",
+  "sha256": "1b09007e2403cc08e81361ad514953cae09e8823aa290b7cd3fde7d3569393b2"
+ },
+ "place_krimml_rosengang": {
+  "text": "Das sind die Berge bei Krimml. Such den grünen Gang mit den Rosen!",
+  "sha256": "bd47eaf3eacb6d0f664ddec9fc6ecab864df5ebf1d176da26a0e874bd6eb6601"
+ },
+ "place_krimml_schloss_hellbrunn": {
+  "text": "Das sind die Berge bei Krimml. Such das gelbe Schloss Hellbrunn!",
+  "sha256": "1dd7461757e78b50f510f5e28eca47fb0e9537b4c2f4dc5499f6205767ab1fdc"
+ },
+ "place_krimml_schloss_mirabell": {
+  "text": "Das sind die Berge bei Krimml. Such das Schloss Mirabell!",
+  "sha256": "2c38b2a43af948930b7151b3be3923f2e9db4d1c52f5b0d6cf8b0ed2105869c4"
+ },
+ "place_krimml_schwan": {
+  "text": "Das sind die Berge bei Krimml. Wer schwimmt hier im Teich?",
+  "sha256": "cf2d16ddbd52e9e3190d5b28898238e44b4b6f463dfdc75f6eca6008d578a8ac"
+ },
+ "place_krimml_seifenblasen": {
+  "text": "Das sind die Berge bei Krimml. Wer macht hier Seifenblasen?",
+  "sha256": "efad8c4ed37b7bc1d5040c6a40215c39ed3f45df704d7fc7d56387686a17d78f"
+ },
+ "place_krimml_steingesicht": {
+  "text": "Das sind die Berge bei Krimml. Wer schaut hier so grimmig? Such das Gesicht aus Stein!",
+  "sha256": "66479b247ffbb27f2c23c5ef4d3e054f96e57e476aab74d3f7deeb1f6537faf8"
+ },
+ "place_krimml_steintisch": {
+  "text": "Das sind die Berge bei Krimml. Wo spritzt Wasser aus den Hockern?",
+  "sha256": "1aeb44b64f3eefc087697f0ff41938040225f83e0ef6cb5fb350590e8e023298"
+ },
+ "place_krimml_stiefel": {
+  "text": "Das sind die Berge bei Krimml. Welches Schild zeigt einen Stiefel? Schau genau!",
+  "sha256": "dca7cb9b0d313a0680953e5105ec00bda1b3a8415748200ee881276c07137ea8"
+ },
+ "place_krimml_wanderer": {
+  "text": "Das sind die Berge bei Krimml. Wer geht mit einem roten Rucksack über die Brücke?",
+  "sha256": "389bd613213c0edaf1ed47ec5a6a1570295b0eefc120f1c06ddd99ce28bb3019"
+ },
+ "place_krimml_wasserfall": {
+  "text": "Das sind die Berge bei Krimml. Wo ist der große Wasserfall?",
+  "sha256": "cd87445c52edd1a1bd301dd619033c220d5f0c72a137363cbc84502f43925b7e"
+ },
+ "place_krimml_zwerg": {
+  "text": "Das sind die Berge bei Krimml. Wo steht ein Zwerg aus Stein?",
+  "sha256": "1cc300fb8c6a55ae40bc943cda6538491c84e7c5d7d72b58efa6ff8caebea26a"
+ },
+ "place_mirabell_almhuette": {
+  "text": "Das ist der Mirabellgarten. Wo steht eine Hütte aus Holz?",
+  "sha256": "323c4bd471e2ab0b924a159512bb5f32cf8e68dad885a08cf6eb66165b390f85"
+ },
+ "place_mirabell_bergblumen": {
+  "text": "Das ist der Mirabellgarten. Wo blühen rosa Blumen am Bach?",
+  "sha256": "43449dbb5f0a321f31ddcc8fb1571d07943574b65b1ca102c2f5dcdba759f20b"
+ },
+ "place_mirabell_boot": {
+  "text": "Das ist der Mirabellgarten. Wo fährt ein Boot auf dem Fluss?",
+  "sha256": "b14eb1b4c9e05f62e2f1caf142312642bbc80647457884330d29eaa35299bd40"
+ },
+ "place_mirabell_brezel": {
+  "text": "Das ist der Mirabellgarten. Wo hängt eine goldene Brezel?",
+  "sha256": "35a910810576c313f8ffc9671df914f86133f49e4ee37b4cbfc8c7981afc0a7c"
+ },
+ "place_mirabell_dom": {
+  "text": "Das ist der Mirabellgarten. Such den Dom! Er hat eine grüne Kuppel.",
+  "sha256": "81533ef46539049823d971f3ce54edda883fdd3855dde52a8b30009b07942792"
+ },
+ "place_mirabell_festung": {
+  "text": "Das ist der Mirabellgarten. Wo ist die große Festung?",
+  "sha256": "e1a0e93ef2c4d5f3fcd5f0a4146832cd918db1f51ba4fa0aa3895eeb2d670a24"
+ },
+ "place_mirabell_festungsbahn": {
+  "text": "Das ist der Mirabellgarten. Eine kleine rote Bahn fährt zur Festung. Findest du sie?",
+  "sha256": "33d055dab1048a9c9e2a84ef193d1ddb78a20ab40ddb4609496f673f1963af61"
+ },
+ "place_mirabell_gaertner": {
+  "text": "Das ist der Mirabellgarten. Wer gießt hier die Blumen? Schau genau!",
+  "sha256": "5f6fdb7e09606e085fb2501e20e552bcc6a2e58fceeabc40471c82ba1bcd4e3a"
+ },
+ "place_mirabell_geburtshaus": {
+  "text": "Das ist der Mirabellgarten. Mozart wohnte in einem großen gelben Haus. Findest du es?",
+  "sha256": "bc6071418498b091586d7744358ae68ba67b4cf56cc43ca41f211e4affe29cfc"
+ },
+ "place_mirabell_geiger": {
+  "text": "Das ist der Mirabellgarten. Wer spielt hier Geige?",
+  "sha256": "3806b4233a6e0ef8aaaa0c2dba67c23224c6b209b84c73273e578a03f2c10d57"
+ },
+ "place_mirabell_klein_mozartgeige": {
+  "text": "Das ist der Mirabellgarten. Jemand hat eine kleine Geige liegen gelassen. Findest du sie?",
+  "sha256": "3f84a195c0d94a37e1a991b334e86411d4d00f5eeabecb236d04e313c44ca3b9"
+ },
+ "place_mirabell_klein_mozartkugel": {
+  "text": "Das ist der Mirabellgarten. Mmh, Schokolade! Wo ist die Mozartkugel?",
+  "sha256": "c4724da493cfbe7b6b5132b8517b6955cc84cc3c598634c3ad5f8323912a9950"
+ },
+ "place_mirabell_klein_nockerl": {
+  "text": "Das ist der Mirabellgarten. Hier riecht es süß! Findest du die Salzburger Nockerl?",
+  "sha256": "d618ceca4238a5ea5bdf9a78a5d19f8d87d63231181d75ce89f59657d5138ac8"
+ },
+ "place_mirabell_klein_oma": {
+  "text": "Das ist der Mirabellgarten. Oma ist mitgekommen! Findest du sie?",
+  "sha256": "932111b2c06590e3ebbdf29cc7cbf408446be94130ad602375f5273575a72d2f"
+ },
+ "place_mirabell_klein_resi_sbg": {
+  "text": "Das ist der Mirabellgarten. Resi ist uns nachgeflogen! Findest du die Taube?",
+  "sha256": "59cfe089f062e4e3cc7e9a10e35e02c982a3cb430d26af5b333dc377b665e4dd"
+ },
+ "place_mirabell_klein_salz": {
+  "text": "Das ist der Mirabellgarten. Irgendwo glitzert ein Salzkristall. Findest du ihn?",
+  "sha256": "44d1d78c11c587cf26ff532ab878ca5c8c5634f57ffae9cc0d6960d0a4836bc7"
+ },
+ "place_mirabell_kuh": {
+  "text": "Das ist der Mirabellgarten. Wo ist die braune Kuh?",
+  "sha256": "5000ccd0ba8dbfecf20ade67e10800ed7a2451ffd664762c3dc08aad50be5274"
+ },
+ "place_mirabell_pegasus": {
+  "text": "Das ist der Mirabellgarten. Wo ist das Pferd mit den Flügeln?",
+  "sha256": "9569a63008431a0318bf65264fd44826ee57410e61b16cf32d57502d13b71370"
+ },
+ "place_mirabell_regenschirm": {
+  "text": "Das ist der Mirabellgarten. Wo hängt ein roter Regenschirm?",
+  "sha256": "7905f20c0b906e3d04547b6ed708eed6ccaaa9b69de7bfd5e53997ad528bbfea"
+ },
+ "place_mirabell_rosengang": {
+  "text": "Das ist der Mirabellgarten. Such den grünen Gang mit den Rosen!",
+  "sha256": "3202129657646058fcf13c37a4bd79a2102601e53a3e9886f5bf73999285880d"
+ },
+ "place_mirabell_schloss_hellbrunn": {
+  "text": "Das ist der Mirabellgarten. Such das gelbe Schloss Hellbrunn!",
+  "sha256": "ca8e606640c003e8e4f29299c4c9a85adb7d3f0fb82f05fd12b3276475cb222b"
+ },
+ "place_mirabell_schloss_mirabell": {
+  "text": "Das ist der Mirabellgarten. Such das Schloss Mirabell!",
+  "sha256": "afe5ac06cf1f0a5897ea575814af86a1f89d621f19e41b4efd463dcb38132814"
+ },
+ "place_mirabell_schwan": {
+  "text": "Das ist der Mirabellgarten. Wer schwimmt hier im Teich?",
+  "sha256": "8d5b58c0a834deecf8c5ea04c2c3741cd8e15321d1ce0bda51e8ac892658ce86"
+ },
+ "place_mirabell_seifenblasen": {
+  "text": "Das ist der Mirabellgarten. Wer macht hier Seifenblasen?",
+  "sha256": "d176deac6fc165e1ee8452d079f943e7c0e72c8037c5b6b2c5bc61aff97c3002"
+ },
+ "place_mirabell_steingesicht": {
+  "text": "Das ist der Mirabellgarten. Wer schaut hier so grimmig? Such das Gesicht aus Stein!",
+  "sha256": "4f645805384564103792b2ead42c9c60684b1e5f7c372ad7939d44f472979af6"
+ },
+ "place_mirabell_steintisch": {
+  "text": "Das ist der Mirabellgarten. Wo spritzt Wasser aus den Hockern?",
+  "sha256": "f8801ee45da60d869621af5a6ac5c724d07fdb4f4798b7772269e5feb27e7ddc"
+ },
+ "place_mirabell_stiefel": {
+  "text": "Das ist der Mirabellgarten. Welches Schild zeigt einen Stiefel? Schau genau!",
+  "sha256": "f7f7b413fba6c16f7434d67be0263f3211a977d69778ced1a7e4aef76bd20bb8"
+ },
+ "place_mirabell_wanderer": {
+  "text": "Das ist der Mirabellgarten. Wer geht mit einem roten Rucksack über die Brücke?",
+  "sha256": "93a4e22e68de9d2aacc87a6fc99683046d2c6c9359cdc477680f925eedae3817"
+ },
+ "place_mirabell_wasserfall": {
+  "text": "Das ist der Mirabellgarten. Wo ist der große Wasserfall?",
+  "sha256": "8d6d6102afea546a69584046b19f09dc4e91994444c380b3f2e02ab21b44b80a"
+ },
+ "place_mirabell_zwerg": {
+  "text": "Das ist der Mirabellgarten. Wo steht ein Zwerg aus Stein?",
+  "sha256": "259d0f735b9328ea1503eb82c7655ef6f984480ac84c7a6e49c85fb07e47908c"
+ },
+ "place_platz_adler": {
+  "text": "Das ist ein Platz in Wien. Hoch oben auf dem Schloss sitzt ein Adler. Findest du ihn?",
+  "sha256": "15236a1ccfd7e42ab465e3b977ff1385f5a7b14c33a4c40321b06b126de4b196"
+ },
+ "place_platz_baeckerstand": {
+  "text": "Das ist ein Platz in Wien. Bella hat Hunger! Wo gibt es Brot und Gebäck?",
+  "sha256": "6f2f8e45c988f817845bfcdfd8fbb3e8f78c4b4e4b48bc83d4a3538d10564587"
+ },
+ "place_platz_bigben": {
+  "text": "Das ist ein Platz in Wien. Was gehört nicht nach Wien?",
+  "sha256": "12278c9f89bb3225c5fc237483809b32227c7a14687e353e3d2b9d2c73bb4a00"
+ },
+ "place_platz_dach": {
+  "text": "Das ist ein Platz in Wien. Mach ein Foto vom bunten Dach!",
+  "sha256": "e6a927aa62ed6e64bd16b30f90c9a74130ce69e271858771964a062473e99008"
  },
  "place_platz_eiffelturm": {
   "text": "Das ist ein Platz in Wien. Was gehört nicht nach Wien?",
@@ -143,13 +1203,53 @@
   "text": "Das ist ein Platz in Wien. Mach ein Foto vom Fiaker!",
   "sha256": "212ce4af17a25e3a55001847bd3a7390f54de7ecb7dcd6440457efad346f8955"
  },
+ "place_platz_freiheitsstatue": {
+  "text": "Das ist ein Platz in Wien. Was gehört nicht nach Wien?",
+  "sha256": "12278c9f89bb3225c5fc237483809b32227c7a14687e353e3d2b9d2c73bb4a00"
+ },
  "place_platz_iglu": {
   "text": "Das ist ein Platz in Wien. Was gehört nicht nach Wien?",
   "sha256": "14027db1985f2c195e72d6dfc7010045695997748a011146c7b91c71f73949ee"
  },
+ "place_platz_klein_geige": {
+  "text": "Das ist ein Platz in Wien. Jemand hat eine Geige vergessen. Findest du sie?",
+  "sha256": "c88bbf3ddb95d650ee0db1310a5ac07a5136d564546cfa2413b0fdf3ca264be0"
+ },
+ "place_platz_klein_lipizzaner": {
+  "text": "Das ist ein Platz in Wien. Zwei Lipizzaner machen einen Ausflug. Findest du sie?",
+  "sha256": "4b3b94ee08e0e53db6bcccc9a02eeaa72c993351b18bf63db0f272269417c7af"
+ },
+ "place_platz_klein_panda": {
+  "text": "Das ist ein Platz in Wien. Ein kleiner Panda macht einen Ausflug. Findest du ihn?",
+  "sha256": "b63e4697bc75f05e7c3aba994f5e781a25b0c73f3f57649f420c4cc79a12118b"
+ },
+ "place_platz_klein_resi": {
+  "text": "Das ist ein Platz in Wien. Resi hat sich versteckt. Findest du die Taube?",
+  "sha256": "2f318f361cbbb079ba1a6792b2bad556bf8b1fa0880b01f9da6d9a8bf9effe5d"
+ },
+ "place_platz_klein_sachertorte": {
+  "text": "Das ist ein Platz in Wien. Bella hat Lust auf Süßes! Findest du die Sachertorte?",
+  "sha256": "109ce991d26b08b3e8a12061aed1f4946e4e83b41e155f4a0543e61db4cad74e"
+ },
  "place_platz_klein_schneekugel": {
   "text": "Das ist ein Platz in Wien. Jemand hat eine Schneekugel verloren. Findest du sie?",
   "sha256": "9859cdd8ab5bdee257da86d42cc39e3ca67671afbd124f691e0b2d87a8e5f588"
+ },
+ "place_platz_klein_schnitzel": {
+  "text": "Das ist ein Platz in Wien. Mmh, hier riecht es nach Schnitzel! Findest du es?",
+  "sha256": "820dcd0f42103d127d856ff6d761e0d8816a60677f36440b0163b6f15446e232"
+ },
+ "place_platz_luftballons": {
+  "text": "Das ist ein Platz in Wien. Wo gibt es bunte Luftballons? Mach ein Foto!",
+  "sha256": "3d29bc99c997f70f9e3cf4b39516ab790827ec45e91029240332682e812ed433"
+ },
+ "place_platz_obststand": {
+  "text": "Das ist ein Platz in Wien. Mach ein Foto vom Stand mit dem Obst!",
+  "sha256": "ee1d8ce392b0e548b328b27c4593cd3499138476dd96fa01311fae866c4fb157"
+ },
+ "place_platz_pavillon": {
+  "text": "Das ist ein Platz in Wien. Im Tiergarten steht ein gelbes Haus mit rundem Dach. Findest du es?",
+  "sha256": "de8395acd91c928cb5793a2b4a5464067e4a9321708d4134f30e60412ae1a266"
  },
  "place_platz_pyramide": {
   "text": "Das ist ein Platz in Wien. Was gehört nicht nach Wien?",
@@ -159,6 +1259,18 @@
   "text": "Das ist ein Platz in Wien. Mach ein Foto vom Riesenrad!",
   "sha256": "08c268038c11cd3481e590cc68424e1eedfcd57836edba7a399bd75ca8082967"
  },
+ "place_platz_ringelspiel": {
+  "text": "Das ist ein Platz in Wien. Mach ein Foto vom Ringelspiel!",
+  "sha256": "4da83d6b23f6a8cd97043b4f31db0fd9feba16d24ca1b268c0b9ea533327b4d8"
+ },
+ "place_platz_schieferturm": {
+  "text": "Das ist ein Platz in Wien. Was gehört nicht nach Wien?",
+  "sha256": "12278c9f89bb3225c5fc237483809b32227c7a14687e353e3d2b9d2c73bb4a00"
+ },
+ "place_platz_schlossbrunnen": {
+  "text": "Das ist ein Platz in Wien. Mach ein Foto vom Brunnen vor dem Schloss Schönbrunn!",
+  "sha256": "85917413a5dbbd9a404c77e3ae1f3058bfaa1be4955f0dedc315a57b7992e28d"
+ },
  "place_platz_schoenbrunn": {
   "text": "Das ist ein Platz in Wien. Mach ein Foto vom Schloss Schönbrunn!",
   "sha256": "a68f36db9b21064d4e5fb65b583639175aedf20102151f795b0a4fba9d899a41"
@@ -166,6 +1278,30 @@
  "place_platz_stephansdom": {
   "text": "Das ist ein Platz in Wien. Mach ein Foto vom Stephansdom!",
   "sha256": "b4cbc53fb68d3aaa1a82c254eeca481dc4ef83deaf286bfb83d84ac4f5ce0fed"
+ },
+ "place_platz_teich": {
+  "text": "Das ist ein Platz in Wien. Wo kann der Elefant trinken und baden?",
+  "sha256": "1245362eff68b4d082acbae9ddb11f1b43c585cb6fef07392ee81168c0d3b46f"
+ },
+ "place_platz_tierpfleger": {
+  "text": "Das ist ein Platz in Wien. Wer passt im Tiergarten auf die Tiere auf? Schau genau!",
+  "sha256": "13a2cf97ccdd9cf3fadf15523a3475de1203997338c5d02e57f9bd8b0a476281"
+ },
+ "place_prater_adler": {
+  "text": "Das ist der Prater. Hoch oben auf dem Schloss sitzt ein Adler. Findest du ihn?",
+  "sha256": "691c96589da5743f2383e4e772976ba00e6f07ab1ce63258b8b65f53d1f6a8bb"
+ },
+ "place_prater_baeckerstand": {
+  "text": "Das ist der Prater. Bella hat Hunger! Wo gibt es Brot und Gebäck?",
+  "sha256": "0d68fa5be0869a3d1e05a72ced95e0ed681bbd574ea1be35242a17049d2d07b6"
+ },
+ "place_prater_bigben": {
+  "text": "Das ist der Prater. Was gehört nicht nach Wien?",
+  "sha256": "6355b490bc909610434502044da463d4c8574967fbdf49a9d651448f7bf1de36"
+ },
+ "place_prater_dach": {
+  "text": "Das ist der Prater. Mach ein Foto vom bunten Dach!",
+  "sha256": "bc0f2eb4dcaa747e3f6519e1b76aae9d34bf1ac11c6cc5a40bf97cd830c4568f"
  },
  "place_prater_eiffelturm": {
   "text": "Das ist der Prater. Was gehört nicht nach Wien?",
@@ -179,13 +1315,53 @@
   "text": "Das ist der Prater. Mach ein Foto vom Fiaker!",
   "sha256": "47a843fd4e8a4d2672c2de2324f2abdcc629f0b459e287a543066891449f7a86"
  },
+ "place_prater_freiheitsstatue": {
+  "text": "Das ist der Prater. Was gehört nicht nach Wien?",
+  "sha256": "6355b490bc909610434502044da463d4c8574967fbdf49a9d651448f7bf1de36"
+ },
  "place_prater_iglu": {
   "text": "Das ist der Prater. Was gehört nicht nach Wien?",
   "sha256": "ab09be27ff60eac1702daef68e6f5365305e463883b64c6b2a745ab42ce57f39"
  },
+ "place_prater_klein_geige": {
+  "text": "Das ist der Prater. Jemand hat eine Geige vergessen. Findest du sie?",
+  "sha256": "11df771f113507640c3b5cceadd49e294ea63dfc9c49c2e886fe699cab5c8531"
+ },
+ "place_prater_klein_lipizzaner": {
+  "text": "Das ist der Prater. Zwei Lipizzaner machen einen Ausflug. Findest du sie?",
+  "sha256": "66839b678ba640895a5787f398ee3515b29349f7f4a23c1e17fc4c6512d35847"
+ },
+ "place_prater_klein_panda": {
+  "text": "Das ist der Prater. Ein kleiner Panda macht einen Ausflug. Findest du ihn?",
+  "sha256": "9d9cf4151663bedee71ea169c33f52408063efaa7101e96412c270f106a37141"
+ },
+ "place_prater_klein_resi": {
+  "text": "Das ist der Prater. Resi hat sich versteckt. Findest du die Taube?",
+  "sha256": "b4cf3a35edcb8c50f58cd1fd4fd093cf7899e5040431e94b347f5466fb35169e"
+ },
+ "place_prater_klein_sachertorte": {
+  "text": "Das ist der Prater. Bella hat Lust auf Süßes! Findest du die Sachertorte?",
+  "sha256": "d9c10f1920e137ff0b6e0682777fd7023c79c9ebaac3fe52d0a74345cf37010a"
+ },
  "place_prater_klein_schneekugel": {
   "text": "Das ist der Prater. Jemand hat eine Schneekugel verloren. Findest du sie?",
   "sha256": "8ee747ee8fd531fb5ab0bd3322972fa181123c1a76c726cc0ff7ef7e1d2d8c36"
+ },
+ "place_prater_klein_schnitzel": {
+  "text": "Das ist der Prater. Mmh, hier riecht es nach Schnitzel! Findest du es?",
+  "sha256": "1f4b24ea070d7054d353043429e8d668846ac9de95486e5eb2906f0eecc4d907"
+ },
+ "place_prater_luftballons": {
+  "text": "Das ist der Prater. Wo gibt es bunte Luftballons? Mach ein Foto!",
+  "sha256": "62988f735a17e4e52dc6023499e7c690a3c4d643bcea8c566673b4a2db9a4275"
+ },
+ "place_prater_obststand": {
+  "text": "Das ist der Prater. Mach ein Foto vom Stand mit dem Obst!",
+  "sha256": "46cbd66e0d4af99297e03bf25b697549f6ae509ff34d43b536b8943354ad0d01"
+ },
+ "place_prater_pavillon": {
+  "text": "Das ist der Prater. Im Tiergarten steht ein gelbes Haus mit rundem Dach. Findest du es?",
+  "sha256": "ac09ba5dc3b96fa894793feddc3d16c19ed182bd0c481aec91cd6f632cb0d16f"
  },
  "place_prater_pyramide": {
   "text": "Das ist der Prater. Was gehört nicht nach Wien?",
@@ -195,6 +1371,18 @@
   "text": "Das ist der Prater. Mach ein Foto vom Riesenrad!",
   "sha256": "264afa8df5241d2bdb6077dad7d907dfab9f8d88dc6f52652d9d452240dc008b"
  },
+ "place_prater_ringelspiel": {
+  "text": "Das ist der Prater. Mach ein Foto vom Ringelspiel!",
+  "sha256": "797fc662aac25562258b8134031fb61c5df8f009014d5b8cd2e120b7bfd5959a"
+ },
+ "place_prater_schieferturm": {
+  "text": "Das ist der Prater. Was gehört nicht nach Wien?",
+  "sha256": "6355b490bc909610434502044da463d4c8574967fbdf49a9d651448f7bf1de36"
+ },
+ "place_prater_schlossbrunnen": {
+  "text": "Das ist der Prater. Mach ein Foto vom Brunnen vor dem Schloss Schönbrunn!",
+  "sha256": "3ba226971457fb1d4a3ca6023cc82a938ea9c23506d59538388228c128e01427"
+ },
  "place_prater_schoenbrunn": {
   "text": "Das ist der Prater. Mach ein Foto vom Schloss Schönbrunn!",
   "sha256": "8777a582c49549f5ff4f324216d69d6c91776637e20bdf067505c8513ff9bf8a"
@@ -202,6 +1390,150 @@
  "place_prater_stephansdom": {
   "text": "Das ist der Prater. Mach ein Foto vom Stephansdom!",
   "sha256": "86b6de09957309f9e0fa45ef265a8fcd7ae90112397c9149ae862368116f3951"
+ },
+ "place_prater_teich": {
+  "text": "Das ist der Prater. Wo kann der Elefant trinken und baden?",
+  "sha256": "0441a5aae1a22a2c8f20996ef2539cf6c2390aee52039aa10f740cc4f48a4f24"
+ },
+ "place_prater_tierpfleger": {
+  "text": "Das ist der Prater. Wer passt im Tiergarten auf die Tiere auf? Schau genau!",
+  "sha256": "6f011750285919704838c825dba4dcb4423cdc7ee557317caf1cdd9fcb0fb6ef"
+ },
+ "place_salzach_almhuette": {
+  "text": "Das ist der Fluss Salzach. Wo steht eine Hütte aus Holz?",
+  "sha256": "a1c1af7a1e17a9f34442dced63ea6cc69f94626d9bf8ecb19093e4a598a58b99"
+ },
+ "place_salzach_bergblumen": {
+  "text": "Das ist der Fluss Salzach. Wo blühen rosa Blumen am Bach?",
+  "sha256": "74663ac214c21c6e45d22c9b8f90c495febbaa08b29d0d5c71cde87e3dc9a7a2"
+ },
+ "place_salzach_boot": {
+  "text": "Das ist der Fluss Salzach. Wo fährt ein Boot auf dem Fluss?",
+  "sha256": "4ece9a719e9b328f5dddf7bd3f5faa03054f412a27c59b9ec5367dfb0aea3679"
+ },
+ "place_salzach_brezel": {
+  "text": "Das ist der Fluss Salzach. Wo hängt eine goldene Brezel?",
+  "sha256": "04a6aee8b450671fda2ccafe7365537a815d7c696acc32bae80cf369a649fd60"
+ },
+ "place_salzach_dom": {
+  "text": "Das ist der Fluss Salzach. Such den Dom! Er hat eine grüne Kuppel.",
+  "sha256": "5414df818098eccfd8955b3eaabb785153babc62b00550fa160cf0282af4d666"
+ },
+ "place_salzach_festung": {
+  "text": "Das ist der Fluss Salzach. Wo ist die große Festung?",
+  "sha256": "2d0e64700ad909b88f5f977599a9bc55a60fda378174e36dc3780395fb4c1f84"
+ },
+ "place_salzach_festungsbahn": {
+  "text": "Das ist der Fluss Salzach. Eine kleine rote Bahn fährt zur Festung. Findest du sie?",
+  "sha256": "a44eb6242ce5d94ab0cb1013e4159568de15dad50016b8f220bb84b89684e2e3"
+ },
+ "place_salzach_gaertner": {
+  "text": "Das ist der Fluss Salzach. Wer gießt hier die Blumen? Schau genau!",
+  "sha256": "5601b5dd365f4dd8a1d88fee8af0982ff8809a72beb3905d49f558e7120c0e2d"
+ },
+ "place_salzach_geburtshaus": {
+  "text": "Das ist der Fluss Salzach. Mozart wohnte in einem großen gelben Haus. Findest du es?",
+  "sha256": "957fd7138366c3b884291f608b6fa84fa232bb8ac8367856b08994a9c278c93e"
+ },
+ "place_salzach_geiger": {
+  "text": "Das ist der Fluss Salzach. Wer spielt hier Geige?",
+  "sha256": "eaef3372a7e1ba0680cd7d9b52161ca1fab2fde52dfbd996903fd5f24025c442"
+ },
+ "place_salzach_klein_mozartgeige": {
+  "text": "Das ist der Fluss Salzach. Jemand hat eine kleine Geige liegen gelassen. Findest du sie?",
+  "sha256": "841d2ca5cc7643a5df304ccdb6f37d5dcbf5b2a9fa1a79719fa7611c14fcdab4"
+ },
+ "place_salzach_klein_mozartkugel": {
+  "text": "Das ist der Fluss Salzach. Mmh, Schokolade! Wo ist die Mozartkugel?",
+  "sha256": "2478621dabd25d73241838cdc59660a8bb419274870bc1476137643c17f55e6a"
+ },
+ "place_salzach_klein_nockerl": {
+  "text": "Das ist der Fluss Salzach. Hier riecht es süß! Findest du die Salzburger Nockerl?",
+  "sha256": "e5c8e025e50844608828f330b578482a335fbdab6412c33fae220de650c3ca97"
+ },
+ "place_salzach_klein_oma": {
+  "text": "Das ist der Fluss Salzach. Oma ist mitgekommen! Findest du sie?",
+  "sha256": "d3a01199795fa96ca3b7027f6f7be05fd8d980d58dc2f6dee780cf0d09a41133"
+ },
+ "place_salzach_klein_resi_sbg": {
+  "text": "Das ist der Fluss Salzach. Resi ist uns nachgeflogen! Findest du die Taube?",
+  "sha256": "a48aec835241f4fa405e29959d7bc070ba16231f0305a6921ef1629640c420cb"
+ },
+ "place_salzach_klein_salz": {
+  "text": "Das ist der Fluss Salzach. Irgendwo glitzert ein Salzkristall. Findest du ihn?",
+  "sha256": "dddf603d54071000437af3b18b136a8b5117c333ba996fcb1f51c008c62bf2cb"
+ },
+ "place_salzach_kuh": {
+  "text": "Das ist der Fluss Salzach. Wo ist die braune Kuh?",
+  "sha256": "5950c5c6a0550530061373cf245b1e744f87d9d70843c0b9285cdb1bf0520253"
+ },
+ "place_salzach_pegasus": {
+  "text": "Das ist der Fluss Salzach. Wo ist das Pferd mit den Flügeln?",
+  "sha256": "f76b9229503dcc3d34eab022399eac950f79ff42cdc17f690df2d615e8602140"
+ },
+ "place_salzach_regenschirm": {
+  "text": "Das ist der Fluss Salzach. Wo hängt ein roter Regenschirm?",
+  "sha256": "b71b55d40fd760af867d39f8f029a7071415c8fbe6cd54dd0f1269a8a0fe8ed6"
+ },
+ "place_salzach_rosengang": {
+  "text": "Das ist der Fluss Salzach. Such den grünen Gang mit den Rosen!",
+  "sha256": "fc2ca2226961c9321bc2311d3c2510a02eb291ebc9d71b33d378ea32ca238e83"
+ },
+ "place_salzach_schloss_hellbrunn": {
+  "text": "Das ist der Fluss Salzach. Such das gelbe Schloss Hellbrunn!",
+  "sha256": "be635a3676ed5e1a7238847c9846c93828df908e73e36e55c4a2a06b2f8decfd"
+ },
+ "place_salzach_schloss_mirabell": {
+  "text": "Das ist der Fluss Salzach. Such das Schloss Mirabell!",
+  "sha256": "e8ea947f0227e29eb27a3d91202078f36602411ba28f53d120e485c03fd257cc"
+ },
+ "place_salzach_schwan": {
+  "text": "Das ist der Fluss Salzach. Wer schwimmt hier im Teich?",
+  "sha256": "f214307dcab65ac46529ea88787da7b82cf7dfeb532946aaff583a7d2be955e8"
+ },
+ "place_salzach_seifenblasen": {
+  "text": "Das ist der Fluss Salzach. Wer macht hier Seifenblasen?",
+  "sha256": "907437eb6db72baa1d95ac22812ff1dfac3f3d7308a81a4a025b745fb646f552"
+ },
+ "place_salzach_steingesicht": {
+  "text": "Das ist der Fluss Salzach. Wer schaut hier so grimmig? Such das Gesicht aus Stein!",
+  "sha256": "67f43d4afa7442f17a1d408a47fb23d2def3f65f395aab4a2a600e8b6dcc607c"
+ },
+ "place_salzach_steintisch": {
+  "text": "Das ist der Fluss Salzach. Wo spritzt Wasser aus den Hockern?",
+  "sha256": "aacd5fc25b56808adfa7bb87ce72ee754efba90e9e23155339c3a3cc5e290bd4"
+ },
+ "place_salzach_stiefel": {
+  "text": "Das ist der Fluss Salzach. Welches Schild zeigt einen Stiefel? Schau genau!",
+  "sha256": "a3b538ec262f5ba6b849f97fec1e05f90c58b464cfde5a4f4ea9475aa5f75570"
+ },
+ "place_salzach_wanderer": {
+  "text": "Das ist der Fluss Salzach. Wer geht mit einem roten Rucksack über die Brücke?",
+  "sha256": "0e7490e3a9f4d1e4a84e9dec4eb28d5bfcbc001f5106aa20732badace6623876"
+ },
+ "place_salzach_wasserfall": {
+  "text": "Das ist der Fluss Salzach. Wo ist der große Wasserfall?",
+  "sha256": "8108f71164f7fb3fb78ae7e56c82fa4b52a870659b6b57bbc571efc2a6c69b48"
+ },
+ "place_salzach_zwerg": {
+  "text": "Das ist der Fluss Salzach. Wo steht ein Zwerg aus Stein?",
+  "sha256": "9f1c73511a1b4edefb5d5dba6087e07e01313d7b46880b1213e7b2346a2f660e"
+ },
+ "place_schoenbrunn_adler": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Hoch oben auf dem Schloss sitzt ein Adler. Findest du ihn?",
+  "sha256": "e045774d67fe78911d16472254d5a858f851c6e174b2392823f0b699d0f26a22"
+ },
+ "place_schoenbrunn_baeckerstand": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Bella hat Hunger! Wo gibt es Brot und Gebäck?",
+  "sha256": "ea333523c6b10d9a3f9102ca27d67f5414ecb5e0e817548c25e6fc0239148bce"
+ },
+ "place_schoenbrunn_bigben": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Was gehört nicht nach Wien?",
+  "sha256": "1071fe097de439918cbb9167b8e3c17527350732ad41d1ec4ad2007783a3debd"
+ },
+ "place_schoenbrunn_dach": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Mach ein Foto vom bunten Dach!",
+  "sha256": "274d8fed9d3d2386e357f3fa40ffb59d33fe010a4d880994aec36257e143a1c4"
  },
  "place_schoenbrunn_eiffelturm": {
   "text": "Das ist der Garten vom Schloss Schönbrunn. Was gehört nicht nach Wien?",
@@ -215,13 +1547,53 @@
   "text": "Das ist der Garten vom Schloss Schönbrunn. Mach ein Foto vom Fiaker!",
   "sha256": "617653ce86b4fc7786cf7d8a6078671cc2d2c160faa1a6e643eec7f7a1c62b36"
  },
+ "place_schoenbrunn_freiheitsstatue": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Was gehört nicht nach Wien?",
+  "sha256": "1071fe097de439918cbb9167b8e3c17527350732ad41d1ec4ad2007783a3debd"
+ },
  "place_schoenbrunn_iglu": {
   "text": "Das ist der Garten vom Schloss Schönbrunn. Was gehört nicht nach Wien?",
   "sha256": "ef12520457dfc7b905b08bd3999c5a6a63c8faf40cf788c2843b1ac4e15ea64e"
  },
+ "place_schoenbrunn_klein_geige": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Jemand hat eine Geige vergessen. Findest du sie?",
+  "sha256": "782d0675684309694d78a869da6e29be051e48fd1af074dbae5faaeaf671c3ce"
+ },
+ "place_schoenbrunn_klein_lipizzaner": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Zwei Lipizzaner machen einen Ausflug. Findest du sie?",
+  "sha256": "5580ea197992f86062007f7a12545889d17a816d617f987356ba0ef289fa6b8f"
+ },
+ "place_schoenbrunn_klein_panda": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Ein kleiner Panda macht einen Ausflug. Findest du ihn?",
+  "sha256": "2c5cae10972d6ee559f4786d2d1ca21d76e9ec731827bc7c733929a682a4ff32"
+ },
+ "place_schoenbrunn_klein_resi": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Resi hat sich versteckt. Findest du die Taube?",
+  "sha256": "dd3094384189ba9be84e0af06bd9ca4e85cbdceda0b99630bec1cd788434efbe"
+ },
+ "place_schoenbrunn_klein_sachertorte": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Bella hat Lust auf Süßes! Findest du die Sachertorte?",
+  "sha256": "e4a81a69285bacde0021af6c9f1630e59c429218b62b2b5b61cc27e2ee44fc65"
+ },
  "place_schoenbrunn_klein_schneekugel": {
   "text": "Das ist der Garten vom Schloss Schönbrunn. Jemand hat eine Schneekugel verloren. Findest du sie?",
   "sha256": "fc09a628e9b914376effc89b7dbc5a7d883707f917ecb13620e137ac4faa0981"
+ },
+ "place_schoenbrunn_klein_schnitzel": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Mmh, hier riecht es nach Schnitzel! Findest du es?",
+  "sha256": "29d56545f4aab0cc9f06cb20b8ae53f5acddb25f5b623bb72aeb0581196a35de"
+ },
+ "place_schoenbrunn_luftballons": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Wo gibt es bunte Luftballons? Mach ein Foto!",
+  "sha256": "0f9bc8dab480bd82ed34b9d50dec93c0463e453a6083c9c7b2e5e3a90f0e2e86"
+ },
+ "place_schoenbrunn_obststand": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Mach ein Foto vom Stand mit dem Obst!",
+  "sha256": "1411015d027563d5fd393852ac11277aa0439a225ddd5342c996babea768eac9"
+ },
+ "place_schoenbrunn_pavillon": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Im Tiergarten steht ein gelbes Haus mit rundem Dach. Findest du es?",
+  "sha256": "03fd43207f64c2bb3b8b17b059739cceb4f8061da6297e2b7c1053c3e4148729"
  },
  "place_schoenbrunn_pyramide": {
   "text": "Das ist der Garten vom Schloss Schönbrunn. Was gehört nicht nach Wien?",
@@ -231,6 +1603,18 @@
   "text": "Das ist der Garten vom Schloss Schönbrunn. Mach ein Foto vom Riesenrad!",
   "sha256": "17e7ed34f5be0db7d1b6e939543cc7664dcc9431d0b48eafb0bd8d1e996c2faa"
  },
+ "place_schoenbrunn_ringelspiel": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Mach ein Foto vom Ringelspiel!",
+  "sha256": "6243a3bd51208df43d9a41bac50a75e6c481c855968d3237486e6ca607509687"
+ },
+ "place_schoenbrunn_schieferturm": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Was gehört nicht nach Wien?",
+  "sha256": "1071fe097de439918cbb9167b8e3c17527350732ad41d1ec4ad2007783a3debd"
+ },
+ "place_schoenbrunn_schlossbrunnen": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Mach ein Foto vom Brunnen vor dem Schloss Schönbrunn!",
+  "sha256": "a514f48bbfd64101ca916150f1bae81f78e4c7dd79735d0bfe2ea05f3d42af0b"
+ },
  "place_schoenbrunn_schoenbrunn": {
   "text": "Das ist der Garten vom Schloss Schönbrunn. Mach ein Foto vom Schloss Schönbrunn!",
   "sha256": "8f940ab4884f4d655f21a174786e983505f022e041d14cc2989dd3a3b5712778"
@@ -238,6 +1622,30 @@
  "place_schoenbrunn_stephansdom": {
   "text": "Das ist der Garten vom Schloss Schönbrunn. Mach ein Foto vom Stephansdom!",
   "sha256": "43dff8299ab497ee3c7937f2267e492cb6a7ad84ec1058961acf76492b6f6403"
+ },
+ "place_schoenbrunn_teich": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Wo kann der Elefant trinken und baden?",
+  "sha256": "929e55d940843a7232ed2a729a9ca88cd55ba244c608712ae84f351ab5a1fb0d"
+ },
+ "place_schoenbrunn_tierpfleger": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Wer passt im Tiergarten auf die Tiere auf? Schau genau!",
+  "sha256": "867ac4b3ebc2573d751c21f9c08512d67898803e763e275e09d6567ffbc08503"
+ },
+ "place_stephansplatz_adler": {
+  "text": "Das ist der Stephansplatz. Hoch oben auf dem Schloss sitzt ein Adler. Findest du ihn?",
+  "sha256": "0d2f5fa3fedb3862b02e2cd2a47a113e4c99adda791d7fdac621237cb1d60eb9"
+ },
+ "place_stephansplatz_baeckerstand": {
+  "text": "Das ist der Stephansplatz. Bella hat Hunger! Wo gibt es Brot und Gebäck?",
+  "sha256": "9895496249a01011baad5003e3e03c7abe5315ad96d2032e6b7b77476bee0484"
+ },
+ "place_stephansplatz_bigben": {
+  "text": "Das ist der Stephansplatz. Was gehört nicht nach Wien?",
+  "sha256": "7885482f8472799cefbbd106c1404e188cfe25413a04589096f134836fe69c97"
+ },
+ "place_stephansplatz_dach": {
+  "text": "Das ist der Stephansplatz. Mach ein Foto vom bunten Dach!",
+  "sha256": "fd8313f498040a0ca36fcec69f708792690d2057e456327569788116e448cd47"
  },
  "place_stephansplatz_eiffelturm": {
   "text": "Das ist der Stephansplatz. Was gehört nicht nach Wien?",
@@ -251,13 +1659,53 @@
   "text": "Das ist der Stephansplatz. Mach ein Foto vom Fiaker!",
   "sha256": "cc56c98bb640b9509c720aec1ee29bd4cd88580824f2c5a78cc3f6795024bd90"
  },
+ "place_stephansplatz_freiheitsstatue": {
+  "text": "Das ist der Stephansplatz. Was gehört nicht nach Wien?",
+  "sha256": "7885482f8472799cefbbd106c1404e188cfe25413a04589096f134836fe69c97"
+ },
  "place_stephansplatz_iglu": {
   "text": "Das ist der Stephansplatz. Was gehört nicht nach Wien?",
   "sha256": "ddb8468857c3451a47be429e9a203dcb7ee02ab7b85e09b19201173f5ab5d6af"
  },
+ "place_stephansplatz_klein_geige": {
+  "text": "Das ist der Stephansplatz. Jemand hat eine Geige vergessen. Findest du sie?",
+  "sha256": "ba8d23d3094dd02f65c307867461780f8d7af221b02ebdfeaf406c06643ea972"
+ },
+ "place_stephansplatz_klein_lipizzaner": {
+  "text": "Das ist der Stephansplatz. Zwei Lipizzaner machen einen Ausflug. Findest du sie?",
+  "sha256": "aa42d4c01a51243e63ec773662a97871f42522cda427d4b1b8c40d4585f19c97"
+ },
+ "place_stephansplatz_klein_panda": {
+  "text": "Das ist der Stephansplatz. Ein kleiner Panda macht einen Ausflug. Findest du ihn?",
+  "sha256": "af4cd33afb2bf753b3c9754839d852416d49fe4fc354444a77fc71ce1bacf4ee"
+ },
+ "place_stephansplatz_klein_resi": {
+  "text": "Das ist der Stephansplatz. Resi hat sich versteckt. Findest du die Taube?",
+  "sha256": "3645f87a4891a4ac15d4d96c82740a209f381003e139a9d0e1650d6a4f8fd408"
+ },
+ "place_stephansplatz_klein_sachertorte": {
+  "text": "Das ist der Stephansplatz. Bella hat Lust auf Süßes! Findest du die Sachertorte?",
+  "sha256": "82133691cac5cea2e193f4a969a8b1ffccc72b39d403048562d233ec71eb27bb"
+ },
  "place_stephansplatz_klein_schneekugel": {
   "text": "Das ist der Stephansplatz. Jemand hat eine Schneekugel verloren. Findest du sie?",
   "sha256": "e65b580a2a23fddcf1ce1efa6edfbcabb704c3bb76ff31bbf3920d2b0fb89710"
+ },
+ "place_stephansplatz_klein_schnitzel": {
+  "text": "Das ist der Stephansplatz. Mmh, hier riecht es nach Schnitzel! Findest du es?",
+  "sha256": "fb43e6b817e9618252f5a5c68e2d7fba2f198cd1e2ef6dc22de1afa4fd2d03fc"
+ },
+ "place_stephansplatz_luftballons": {
+  "text": "Das ist der Stephansplatz. Wo gibt es bunte Luftballons? Mach ein Foto!",
+  "sha256": "9044dc7bb52caa80fab5a2d2303f42c319c4ab7fed8128da71d964ffa95a0338"
+ },
+ "place_stephansplatz_obststand": {
+  "text": "Das ist der Stephansplatz. Mach ein Foto vom Stand mit dem Obst!",
+  "sha256": "6432841b68dbea623df44bf2910d8c2c4c9c23fcc3be46b41a55c84efe11639f"
+ },
+ "place_stephansplatz_pavillon": {
+  "text": "Das ist der Stephansplatz. Im Tiergarten steht ein gelbes Haus mit rundem Dach. Findest du es?",
+  "sha256": "847293aa5a13c04e2489dbadb8aac2887180d761a5d4528f8eb71787ddeb2146"
  },
  "place_stephansplatz_pyramide": {
   "text": "Das ist der Stephansplatz. Was gehört nicht nach Wien?",
@@ -267,6 +1715,18 @@
   "text": "Das ist der Stephansplatz. Mach ein Foto vom Riesenrad!",
   "sha256": "85ab5edfcff54936151f28c10330c6c3d76031c4d5ba17ea2b40ac280ee0908f"
  },
+ "place_stephansplatz_ringelspiel": {
+  "text": "Das ist der Stephansplatz. Mach ein Foto vom Ringelspiel!",
+  "sha256": "0ec5c3f6ec369f1469f015196b41ea0e83862c6835feeae1445ef92997657de7"
+ },
+ "place_stephansplatz_schieferturm": {
+  "text": "Das ist der Stephansplatz. Was gehört nicht nach Wien?",
+  "sha256": "7885482f8472799cefbbd106c1404e188cfe25413a04589096f134836fe69c97"
+ },
+ "place_stephansplatz_schlossbrunnen": {
+  "text": "Das ist der Stephansplatz. Mach ein Foto vom Brunnen vor dem Schloss Schönbrunn!",
+  "sha256": "911b01bad2264cf00ab66638396deb0de0364348de0347a8c872d93f483e2c3b"
+ },
  "place_stephansplatz_schoenbrunn": {
   "text": "Das ist der Stephansplatz. Mach ein Foto vom Schloss Schönbrunn!",
   "sha256": "0ae775784f753fa66853d8ad622b5dafcf0a8bd0f52f4bd4dcfc7f91b2b77a5a"
@@ -274,6 +1734,30 @@
  "place_stephansplatz_stephansdom": {
   "text": "Das ist der Stephansplatz. Mach ein Foto vom Stephansdom!",
   "sha256": "c908da02fa80367a1ecf12fdc3cd810e5a3ba19c575912f9c4b50ab670c88f34"
+ },
+ "place_stephansplatz_teich": {
+  "text": "Das ist der Stephansplatz. Wo kann der Elefant trinken und baden?",
+  "sha256": "9fa1669ebdeedfe3ced9c7eb4db0398fc7167a6ceea01c777bc50143d0737b8d"
+ },
+ "place_stephansplatz_tierpfleger": {
+  "text": "Das ist der Stephansplatz. Wer passt im Tiergarten auf die Tiere auf? Schau genau!",
+  "sha256": "e95b5a1c982c81228c81e464e49437e680b66dafded49fcf633c9d8bc1c5d965"
+ },
+ "place_tiergarten_adler": {
+  "text": "Das ist der Tiergarten Schönbrunn. Hoch oben auf dem Schloss sitzt ein Adler. Findest du ihn?",
+  "sha256": "0a580a89dc5583ec3ea78b7de266f87d9823dc2da665505be4222c31babbc494"
+ },
+ "place_tiergarten_baeckerstand": {
+  "text": "Das ist der Tiergarten Schönbrunn. Bella hat Hunger! Wo gibt es Brot und Gebäck?",
+  "sha256": "f8c8f0c3b3bd3d788fcce90163ce7760114a45ab53c5fc782c61f13d6ec99e4a"
+ },
+ "place_tiergarten_bigben": {
+  "text": "Das ist der Tiergarten Schönbrunn. Was gehört nicht nach Wien?",
+  "sha256": "90263f9db9fe126d574913ae8fbd427babfb5886b95a96baf7d6535d13868494"
+ },
+ "place_tiergarten_dach": {
+  "text": "Das ist der Tiergarten Schönbrunn. Mach ein Foto vom bunten Dach!",
+  "sha256": "3fca4f02eae01a9ce07653ac8aa64b308c93682fb7618bba9e50e9cb97f27aba"
  },
  "place_tiergarten_eiffelturm": {
   "text": "Das ist der Tiergarten Schönbrunn. Was gehört nicht nach Wien?",
@@ -287,13 +1771,53 @@
   "text": "Das ist der Tiergarten Schönbrunn. Mach ein Foto vom Fiaker!",
   "sha256": "5692781cadc94f592f9fdb86bf6edd2512517313a40dc0643051605efbef5e3d"
  },
+ "place_tiergarten_freiheitsstatue": {
+  "text": "Das ist der Tiergarten Schönbrunn. Was gehört nicht nach Wien?",
+  "sha256": "90263f9db9fe126d574913ae8fbd427babfb5886b95a96baf7d6535d13868494"
+ },
  "place_tiergarten_iglu": {
   "text": "Das ist der Tiergarten Schönbrunn. Was gehört nicht nach Wien?",
   "sha256": "e3207e4612c9ecdbf47426019c69b1035fbb2a204fe3d4327d17e939b9658db1"
  },
+ "place_tiergarten_klein_geige": {
+  "text": "Das ist der Tiergarten Schönbrunn. Jemand hat eine Geige vergessen. Findest du sie?",
+  "sha256": "7c503827234bfc4231a08bbfb63ef00c59078291a3f8eee1ab03f0eb3ef0a014"
+ },
+ "place_tiergarten_klein_lipizzaner": {
+  "text": "Das ist der Tiergarten Schönbrunn. Zwei Lipizzaner machen einen Ausflug. Findest du sie?",
+  "sha256": "c42945b1aba3a9c5d67f097ea1b356cfa642e29acf1a50f37e9dce7046e970cd"
+ },
+ "place_tiergarten_klein_panda": {
+  "text": "Das ist der Tiergarten Schönbrunn. Ein kleiner Panda macht einen Ausflug. Findest du ihn?",
+  "sha256": "d61e88fbaaf851a7480b4d777d03fb651601ff9d7c2a1ec69e8a966b3cae48bd"
+ },
+ "place_tiergarten_klein_resi": {
+  "text": "Das ist der Tiergarten Schönbrunn. Resi hat sich versteckt. Findest du die Taube?",
+  "sha256": "4c6b1b1a1aa23b638280bf79334b0b198211aea05b087fb4f255e33bee0e4bda"
+ },
+ "place_tiergarten_klein_sachertorte": {
+  "text": "Das ist der Tiergarten Schönbrunn. Bella hat Lust auf Süßes! Findest du die Sachertorte?",
+  "sha256": "77769721f11a3f313efb1a120e2feb58ad4cb85e9959716190d868b42577ae90"
+ },
  "place_tiergarten_klein_schneekugel": {
   "text": "Das ist der Tiergarten Schönbrunn. Jemand hat eine Schneekugel verloren. Findest du sie?",
   "sha256": "45b6c3223a425b644dcf56af2b27a1d1ab06ef5f13c4fc0c270785435b0a1ca8"
+ },
+ "place_tiergarten_klein_schnitzel": {
+  "text": "Das ist der Tiergarten Schönbrunn. Mmh, hier riecht es nach Schnitzel! Findest du es?",
+  "sha256": "25c59b449223408611fce2022ec991b7c76b6b82feea3195465dbdecc8972df9"
+ },
+ "place_tiergarten_luftballons": {
+  "text": "Das ist der Tiergarten Schönbrunn. Wo gibt es bunte Luftballons? Mach ein Foto!",
+  "sha256": "f7431e49834fdf5a5488b120e9c0803b51305f5b4f696795885611eeabe48788"
+ },
+ "place_tiergarten_obststand": {
+  "text": "Das ist der Tiergarten Schönbrunn. Mach ein Foto vom Stand mit dem Obst!",
+  "sha256": "af586467da2b2d7379b24734ad22f41133b44b24b5a8cdca48494a2bc1d60b93"
+ },
+ "place_tiergarten_pavillon": {
+  "text": "Das ist der Tiergarten Schönbrunn. Im Tiergarten steht ein gelbes Haus mit rundem Dach. Findest du es?",
+  "sha256": "386f697110f14b1a27001744311c646d39e77794c765fb633b284e47797bc566"
  },
  "place_tiergarten_pyramide": {
   "text": "Das ist der Tiergarten Schönbrunn. Was gehört nicht nach Wien?",
@@ -303,6 +1827,18 @@
   "text": "Das ist der Tiergarten Schönbrunn. Mach ein Foto vom Riesenrad!",
   "sha256": "f607a14a8e88319c939821f89d996759e5371fc77a24582a497355de4ede084a"
  },
+ "place_tiergarten_ringelspiel": {
+  "text": "Das ist der Tiergarten Schönbrunn. Mach ein Foto vom Ringelspiel!",
+  "sha256": "9c0784ad9619f7c798f1385866a2fcdfb4388adc157d76f15e4dea68bd62ba74"
+ },
+ "place_tiergarten_schieferturm": {
+  "text": "Das ist der Tiergarten Schönbrunn. Was gehört nicht nach Wien?",
+  "sha256": "90263f9db9fe126d574913ae8fbd427babfb5886b95a96baf7d6535d13868494"
+ },
+ "place_tiergarten_schlossbrunnen": {
+  "text": "Das ist der Tiergarten Schönbrunn. Mach ein Foto vom Brunnen vor dem Schloss Schönbrunn!",
+  "sha256": "8dd5c620e308294b0920fa8882afcc9c1efab496deaacf1a45811ea3bf262f16"
+ },
  "place_tiergarten_schoenbrunn": {
   "text": "Das ist der Tiergarten Schönbrunn. Mach ein Foto vom Schloss Schönbrunn!",
   "sha256": "a6dade6d9e3ef699a8e174d1db9d96b25351eb2c8ce0fd4d99066c25ac681e96"
@@ -310,6 +1846,14 @@
  "place_tiergarten_stephansdom": {
   "text": "Das ist der Tiergarten Schönbrunn. Mach ein Foto vom Stephansdom!",
   "sha256": "537572ad1379b32cc81115005ff72ae2c89d79d1b142240486597fca0beabccb"
+ },
+ "place_tiergarten_teich": {
+  "text": "Das ist der Tiergarten Schönbrunn. Wo kann der Elefant trinken und baden?",
+  "sha256": "bd7308bbb614f5e52987c45ff7956663ac2d1de9d2aa9483e2312d1787c3a6b1"
+ },
+ "place_tiergarten_tierpfleger": {
+  "text": "Das ist der Tiergarten Schönbrunn. Wer passt im Tiergarten auf die Tiere auf? Schau genau!",
+  "sha256": "b788cfa818ea5cd86fb17d70a78fb2c65a862ccb3c89e491630834c54d046b11"
  },
  "sleep": {
   "text": "Uff, Bella ist müde. Machen wir eine Pause?",
@@ -343,6 +1887,82 @@
   "text": "Vorarlberg! Da fahren wir bald hin!",
   "sha256": "fed4256f24b23b50200fb5356554ee914f16102df66eb1565da0cfa8b6d3f9df"
  },
+ "stamp_again_salzburg": {
+  "text": "Geschafft! Murmel sagt Danke für das schöne Konzert.",
+  "sha256": "433d7aa81515b02d00a79d7c822cdbcd2782cfcb3860c76149e5f713822fce79"
+ },
+ "stamp_again_wien": {
+  "text": "Geschafft! Resi sagt Danke für die schönen neuen Fotos.",
+  "sha256": "9e4ae450ae8b09e46ee106d8286d230f908a0f0fbbdf16e51721e9036e72574d"
+ },
+ "stamp_salzburg": {
+  "text": "Geschafft! Murmel drückt den Stempel von Salzburg in Omas Reisepass. Oma freut sich!",
+  "sha256": "d72ae803f196470d7c5c8f34dd2a32c445a7f4b93f9e3f875c7212c995c23258"
+ },
+ "stamp_wien": {
+  "text": "Geschafft! Resi drückt den Stempel von Wien in Omas Reisepass. Oma freut sich!",
+  "sha256": "eac546974f29d38ab1b7410ac56e1623078bdc61d12a9256b4ba877cd65a20f9"
+ },
+ "story_felder": {
+  "text": "Jedes Bundesland hat ein Feld für einen Stempel. Aber alle neun Felder sind noch leer.",
+  "sha256": "c6b8cf46aebdf391e620d66a98a1cf0157ef42631a90063662db288dd16d72cc"
+ },
+ "story_fotos": {
+  "text": "Das machen wir jetzt für Oma! In jedem Bundesland machen wir Fotos. Dann bekommen wir einen Stempel.",
+  "sha256": "12c55eb537e993135ac72acbafb5343c4780ba9b55ad706d438445c86c92e3a2"
+ },
+ "story_hallo": {
+  "text": "Hallo! Ich bin Bella. Ich bin eine kleine Katze und sehr neugierig.",
+  "sha256": "de4f155ec5809fbc51d9bfb45c689033916f9f4497542e35d102a1c873a7df78"
+ },
+ "story_los": {
+  "text": "Hilfst du mir, alle Stempel zu sammeln? Zuerst fahren wir nach Wien!",
+  "sha256": "ca912a298d5e45050e32d48acc084e926ef86a592926b1028f6339fadb8d1ef8"
+ },
+ "story_oma": {
+  "text": "Das ist meine Oma. Sie wollte immer alle neun Bundesländer von Österreich besuchen.",
+  "sha256": "8e6fa6f1dff19734285ec6508386375b490c23ba43b1c763950b35a1566fc39d"
+ },
+ "story_reisepass": {
+  "text": "Schau, was ich gefunden habe: Das ist ihr alter Reisepass!",
+  "sha256": "fc0b2d2c561e3c4b9fb89015865d2bcaadae606be1359e36d82d78bf154fd98d"
+ },
+ "task_adler": {
+  "text": "Hoch oben auf dem Schloss sitzt ein Adler. Findest du ihn?",
+  "sha256": "20805a901afec11671288f8434d8d69129889be27d3663fd22f0850f9d7f54a9"
+ },
+ "task_almhuette": {
+  "text": "Wo steht eine Hütte aus Holz?",
+  "sha256": "aca3dd36b43cfa01b54ef07fc5219970266e36752f4c7a7f50f044f019703447"
+ },
+ "task_baeckerstand": {
+  "text": "Bella hat Hunger! Wo gibt es Brot und Gebäck?",
+  "sha256": "3fe7c9b0a8348366600e27fcdf4d02e788298d2ce8c981ebdbcbce3f585f447c"
+ },
+ "task_bergblumen": {
+  "text": "Wo blühen rosa Blumen am Bach?",
+  "sha256": "c85e2e47d2fed36a766f7de73a850fdcfcda8c5c9687c896b2534e3098ea3763"
+ },
+ "task_bigben": {
+  "text": "Was gehört nicht nach Wien?",
+  "sha256": "cbf8d714ac82b2e347dd68751188b05849e24f80a1b2fca0f577593570c4f9ca"
+ },
+ "task_boot": {
+  "text": "Wo fährt ein Boot auf dem Fluss?",
+  "sha256": "ec0e9c04b7c5f1dff8556de7bf961223ada52662be781bc6d6b53877558c4dcb"
+ },
+ "task_brezel": {
+  "text": "Wo hängt eine goldene Brezel?",
+  "sha256": "b20b5b12b935b06682d56b0d27d086b9db58752e0e9b8c604d4fcde31f3682ed"
+ },
+ "task_dach": {
+  "text": "Mach ein Foto vom bunten Dach!",
+  "sha256": "fdcf0b7be6e8375e2be83b5c54dbace81fe6310524b67e865691caf3847f4d9d"
+ },
+ "task_dom": {
+  "text": "Such den Dom! Er hat eine grüne Kuppel.",
+  "sha256": "5f4ac41c87a05534bcf6a6b8b32010b00c3d352de91524edfb0b6422b67391f1"
+ },
  "task_eiffelturm": {
   "text": "Was gehört nicht nach Wien?",
   "sha256": "4bc300b6185192554166b93ace8f7eb063691283aae57be6a9fb13d2cc6bfa57"
@@ -351,21 +1971,121 @@
   "text": "Mach ein Foto vom Elefanten aus dem Tiergarten!",
   "sha256": "c526bacab126b809bae752edb6abd04254a75084cb0247ca546519f164bde37d"
  },
+ "task_festung": {
+  "text": "Wo ist die große Festung?",
+  "sha256": "b95d7368bfd04bcaf12656b4086ec092f79d77ad5b2cab03fc8faf1f9a57450a"
+ },
+ "task_festungsbahn": {
+  "text": "Eine kleine rote Bahn fährt zur Festung. Findest du sie?",
+  "sha256": "4a3caa79d8092bfeeab0ec499999d921bca21f3ce2453c05647c5b9501733b44"
+ },
  "task_fiaker": {
   "text": "Mach ein Foto vom Fiaker!",
   "sha256": "0645c030b63e5319dd0a2b7eb7334b728de2a072dc30de8f5a469efad8dba0e0"
+ },
+ "task_freiheitsstatue": {
+  "text": "Was gehört nicht nach Wien?",
+  "sha256": "cbf8d714ac82b2e347dd68751188b05849e24f80a1b2fca0f577593570c4f9ca"
+ },
+ "task_gaertner": {
+  "text": "Wer gießt hier die Blumen? Schau genau!",
+  "sha256": "1573751ae4eb9bdf33be670e19ffa15960c6bcef0eea94f99c20ec318bab8556"
+ },
+ "task_geburtshaus": {
+  "text": "Mozart wohnte in einem großen gelben Haus. Findest du es?",
+  "sha256": "c3dcefd9a99da20efde5c9e07f425fd3a2c2f9be7c48f111e1559d5ee204f29d"
+ },
+ "task_geiger": {
+  "text": "Wer spielt hier Geige?",
+  "sha256": "49c3906c69a8734c28a8da1c5d1c56c41abbebd77f00134162b2b50d9f4ff43d"
  },
  "task_iglu": {
   "text": "Was gehört nicht nach Wien?",
   "sha256": "4bc300b6185192554166b93ace8f7eb063691283aae57be6a9fb13d2cc6bfa57"
  },
+ "task_klein_geige": {
+  "text": "Jemand hat eine Geige vergessen. Findest du sie?",
+  "sha256": "e5a861bafe095d54909979dcf24a8d7f3a09b18339d703911a6ae5ebb9471fd9"
+ },
+ "task_klein_lipizzaner": {
+  "text": "Zwei Lipizzaner machen einen Ausflug. Findest du sie?",
+  "sha256": "dff48966f54e52723cc55b5feb090bb3188f636ffe54e2caee5fcd77449d2b73"
+ },
+ "task_klein_mozartgeige": {
+  "text": "Jemand hat eine kleine Geige liegen gelassen. Findest du sie?",
+  "sha256": "e40a3468f1adfc4a625f18b0203718b74a0a0b8c3a8fee4d229d813e6ce9ff5c"
+ },
+ "task_klein_mozartkugel": {
+  "text": "Mmh, Schokolade! Wo ist die Mozartkugel?",
+  "sha256": "9393a6c1b65facb46bba7d7f646e06d14300176910143755c8dd66eacb435edd"
+ },
+ "task_klein_nockerl": {
+  "text": "Hier riecht es süß! Findest du die Salzburger Nockerl?",
+  "sha256": "821ca88d35e06e13b4610608252b1e5e6496b9116d71bb0b718d3675718242f6"
+ },
+ "task_klein_oma": {
+  "text": "Oma ist mitgekommen! Findest du sie?",
+  "sha256": "679eb7b58842a653a206687a9c8c347415f94109c95662c80ce05e048aab914f"
+ },
+ "task_klein_panda": {
+  "text": "Ein kleiner Panda macht einen Ausflug. Findest du ihn?",
+  "sha256": "9291732c731b783f832ee5db0a448ce508b19bcaf7cbc0ac07cd47c27ef04db9"
+ },
+ "task_klein_resi": {
+  "text": "Resi hat sich versteckt. Findest du die Taube?",
+  "sha256": "bf18d8e652e3e75cf96d826c03526dee0465a5597e6091bc813d6e93f5b09b9e"
+ },
+ "task_klein_resi_sbg": {
+  "text": "Resi ist uns nachgeflogen! Findest du die Taube?",
+  "sha256": "1c3fa597849fa1f2f4b3ae0475f816813d282435de37d0e46396399bb15e805e"
+ },
+ "task_klein_sachertorte": {
+  "text": "Bella hat Lust auf Süßes! Findest du die Sachertorte?",
+  "sha256": "863f0c58fecd6e28c9cf801bdcd5cd640bc169fe43365bf20610d60af13faa7f"
+ },
+ "task_klein_salz": {
+  "text": "Irgendwo glitzert ein Salzkristall. Findest du ihn?",
+  "sha256": "5f2c76113451f6a244d386d377f230d570f572296b0b9bc477377c06e6ea6785"
+ },
  "task_klein_schneekugel": {
   "text": "Jemand hat eine Schneekugel verloren. Findest du sie?",
   "sha256": "25e4fd511fe4a8fe2e17efe3b8a7b46836764eaf79ae18a5676ce627ca001ac5"
  },
+ "task_klein_schnitzel": {
+  "text": "Mmh, hier riecht es nach Schnitzel! Findest du es?",
+  "sha256": "ad5d11815f18414aad0428a881d4604fee1aace9584d9f68b99cd50726aeefc9"
+ },
+ "task_kuh": {
+  "text": "Wo ist die braune Kuh?",
+  "sha256": "99c44c0aabf7c43773e05e185bff0253bc9daea92104231897f9dfcb9ffc5055"
+ },
+ "task_luftballons": {
+  "text": "Wo gibt es bunte Luftballons? Mach ein Foto!",
+  "sha256": "b14eed884d78766b8139c76454269b0af78c6425eafb094888001f235de3f663"
+ },
+ "task_obststand": {
+  "text": "Mach ein Foto vom Stand mit dem Obst!",
+  "sha256": "c8ae518bb6950fe8a1f4f614454f971aeebc1d50a3fe202b338d490d0495edc2"
+ },
+ "task_pavillon": {
+  "text": "Im Tiergarten steht ein gelbes Haus mit rundem Dach. Findest du es?",
+  "sha256": "df0634a93448fe2f7591d023b30632ea6a7bdeb37279d694c95e0e8b11fc9e1b"
+ },
+ "task_pegasus": {
+  "text": "Wo ist das Pferd mit den Flügeln?",
+  "sha256": "dd783fbc7c82aa99ec4e53119d8ba425a0af775116ce61ec6e387ec6a370d937"
+ },
  "task_pyramide": {
   "text": "Was gehört nicht nach Wien?",
   "sha256": "4bc300b6185192554166b93ace8f7eb063691283aae57be6a9fb13d2cc6bfa57"
+ },
+ "task_q_adler": {
+  "text": "Welches Tier ist auf dem Wappen von Österreich?",
+  "sha256": "5ad739633930e7cd04eec07c622f055f146ed52a5b006ab0eb71a3f94317f241"
+ },
+ "task_q_bezirke": {
+  "text": "Wie viele Bezirke hat Wien?",
+  "sha256": "2e6106362d0cc613c2cf47cd77e3d31b1188a7ddc1a6a134ba0aad74c44d4fca"
  },
  "task_q_both": {
   "text": "Ist Wien eine Stadt oder ein Bundesland?",
@@ -375,21 +2095,225 @@
   "text": "Wie heißt die Hauptstadt von Österreich?",
   "sha256": "23452d4038800c9a43be184a0f3ad4398165c59fcff13beaf09098b25909b8ef"
  },
+ "task_q_donau": {
+  "text": "Welcher Fluss fließt durch Wien?",
+  "sha256": "f869a2b7c1e9b9eb74a12a74eaf10410e0665196467636ae17e33237dda6fa0e"
+ },
+ "task_q_festung": {
+  "text": "Wie alt ist die Festung Hohensalzburg?",
+  "sha256": "6fc2f6447ae67e04a9e651f2709439a558d0436ffcd5417c0d15205d8b2b40ef"
+ },
+ "task_q_fohlen": {
+  "text": "Welche Farbe haben kleine Lipizzaner meistens?",
+  "sha256": "e2e17f425674a66eec924151dfa4be8ab91131672467fd9756d27e0400ee3a0e"
+ },
+ "task_q_fuenf": {
+  "text": "Wie alt war Mozart bei seinen ersten Stücken?",
+  "sha256": "e9f51013b47f3164a94183886db94605c7207587bc3174e37a7898cb239fe865"
+ },
+ "task_q_hellbrunn": {
+  "text": "Was passiert in Hellbrunn?",
+  "sha256": "906ee8e0ce73773e033ff65c2026fb5652b50d652973546920054c046b6f9725"
+ },
+ "task_q_hofreitschule": {
+  "text": "Wo zeigen die Lipizzaner ihre Kunststücke?",
+  "sha256": "e1f0e916eb0dfb1341efc8e8bafd60542983eb0a674e88236851c327d10b6884"
+ },
+ "task_q_jagd": {
+  "text": "Was machte der Kaiser früher im Prater?",
+  "sha256": "95a71f9062bd80abf61d5f5252e2e42f55acdc8caccd6b0021c472cc18787481"
+ },
+ "task_q_krimml": {
+  "text": "Was ist in Krimml besonders hoch?",
+  "sha256": "8a96124939fceb25ed2a071d53678f804a5d84d976daf7fd2c468a06c064f1bb"
+ },
+ "task_q_mozart": {
+  "text": "Welcher Musiker wurde in Salzburg geboren?",
+  "sha256": "e347217f3b0f785f39866107551272b70f225e0203e94e645d7ff3905d31b6d5"
+ },
+ "task_q_mozartkugel": {
+  "text": "Was ist innen in einer Mozartkugel?",
+  "sha256": "f0080c731c47e7406420ae2c0abc59d2d297fc57600b0058de54a10211724886"
+ },
+ "task_q_murmeltier": {
+  "text": "Was machen Murmeltiere im Winter?",
+  "sha256": "6c65523bcb27f0c7552ee7000b1ba278318ab1fb9bcb5207bf7f35f141e3e40d"
+ },
+ "task_q_nockerl": {
+  "text": "Was sind Salzburger Nockerl?",
+  "sha256": "67fab0c7a564df95091cb2c72cbee466b8d03dcab129ae7519b4a946944f1303"
+ },
+ "task_q_panda": {
+  "text": "Woher kommen die Großen Pandas im Tiergarten?",
+  "sha256": "8e615ac1d13781082013fe62f450dba41c29d3faac35e867dbde194b1a801bb7"
+ },
  "task_q_people": {
   "text": "Wie viele Menschen leben in Wien?",
   "sha256": "9c52701a357e56cdfdd6eeba52a1f046931ed50b3de7fbde9db504aeddbf3909"
+ },
+ "task_q_pferde": {
+  "text": "Wie viele Pferde ziehen einen Fiaker?",
+  "sha256": "3c399b0c01f46d354206e5546880abfd2ee143b1a9f7d71215bdb6ba2506b559"
+ },
+ "task_q_pfiff": {
+  "text": "Wie warnen Murmeltiere ihre Familie?",
+  "sha256": "cb89b075fd36f3f1a7b00d46fbe6d96a0f1b8674323460fe4d0003bea1b7ae8f"
+ },
+ "task_q_prater": {
+  "text": "Wo steht das Riesenrad?",
+  "sha256": "f5ac65b01217e9c47d00835a8305a9d9940e9518803f97c49af21df673de6986"
+ },
+ "task_q_pummerin": {
+  "text": "Was ist die Pummerin?",
+  "sha256": "36dc1e3685fd1d2dc2fc47d58494069d54426b6dbdbbacdc7ef4c268073dec71"
+ },
+ "task_q_ringelspiel": {
+  "text": "Was ist ein Ringelspiel?",
+  "sha256": "caf5fe2afbbfac05069e5d21c2fb5791595cc86e9901966601bffbf82a6acc4a"
+ },
+ "task_q_sachertorte": {
+  "text": "Welche Marmelade ist in der Sachertorte?",
+  "sha256": "551c1b5340ec89d5b75abf44d6ce74198353252ad30f3eef4a291482e8639708"
+ },
+ "task_q_salz": {
+  "text": "Was nannte man früher das weiße Gold?",
+  "sha256": "99aa84f96f5e2826c29a138b8e1534cd31010c146aab016df62b9b7a782a0d65"
+ },
+ "task_q_salzach": {
+  "text": "Welcher Fluss fließt durch die Stadt Salzburg?",
+  "sha256": "3bd29a5f1d5e5f7d5195ec73f18f75b142fbca5a3278fe2cf342eaf9556b116a"
+ },
+ "task_q_sbg_hauptstadt": {
+  "text": "Wie heißt die Hauptstadt vom Land Salzburg?",
+  "sha256": "3a3bb616d9e2af2f4a106b191ae072fa4feefd360e0cc2016c5ee270306b0c2b"
+ },
+ "task_q_schilder": {
+  "text": "Warum hängen in der Getreidegasse Bilder aus Eisen?",
+  "sha256": "e46e37d942b5044911b53fbcbb6330c6702f112b4f1d187c6a8c3879bf038002"
+ },
+ "task_q_schneekugel": {
+  "text": "Was hat Erwin Perzy erfunden?",
+  "sha256": "1a5dd2bfedac9dc4ebb4cb4e6bbb5ab1ead2d92ae4bedbeaaf44ab9de81fe8d1"
+ },
+ "task_q_schnitzel": {
+  "text": "Woraus ist ein echtes Wiener Schnitzel?",
+  "sha256": "d5db0083da58d1ccfb5469a9712b75eaf2f859f3a55fb2eb0c7cf8b4e245384e"
+ },
+ "task_q_stille_nacht": {
+  "text": "Welches Lied kommt aus Oberndorf bei Salzburg?",
+  "sha256": "c7752015b088c93129e1581dbce7176b0451a16d425491cebaa04df96f6d1fcb"
+ },
+ "task_q_strauss": {
+  "text": "Wer hat den Donauwalzer geschrieben?",
+  "sha256": "3b0de74d520802a1122e863ca902dda62af548ae41d8822536d68015575e6130"
+ },
+ "task_q_waggons": {
+  "text": "Wie viele Waggons hat das Riesenrad heute?",
+  "sha256": "5a906932279b83d0e395ed2a5d37d38e6c4a2e32c454cae498b163df81232151"
+ },
+ "task_q_zimmer": {
+  "text": "Wie viele Zimmer hat das Schloss Schönbrunn?",
+  "sha256": "6823f379f2aa3764566199b82d29a9c9fa6b9739aff6cf837d8edd4f1d0d537b"
+ },
+ "task_q_zoo": {
+  "text": "Was ist am Tiergarten Schönbrunn besonders?",
+  "sha256": "4b28713580f84905ce1b469fbd63b2df0d2b266c9084786de1a4e6c4f87ecbcd"
+ },
+ "task_regenschirm": {
+  "text": "Wo hängt ein roter Regenschirm?",
+  "sha256": "3bddf98f4872bb44a691bdd8cf7b3d9d4aa3657865b2011281d5b3de4103472f"
  },
  "task_riesenrad": {
   "text": "Mach ein Foto vom Riesenrad!",
   "sha256": "537635cd001f96e6918a5461cfc6718e1568bcd5dde07a82dccc7ef5e191959f"
  },
+ "task_ringelspiel": {
+  "text": "Mach ein Foto vom Ringelspiel!",
+  "sha256": "206ae12062ed5b677be9fa38b69eba239a51dfa9e7b80338f91001f1681f1e73"
+ },
+ "task_rosengang": {
+  "text": "Such den grünen Gang mit den Rosen!",
+  "sha256": "ca09ce069a512f97d6b49b0ab1b5c1800d3ba146efad9be4ec3a42ee4fcf59a5"
+ },
+ "task_schieferturm": {
+  "text": "Was gehört nicht nach Wien?",
+  "sha256": "cbf8d714ac82b2e347dd68751188b05849e24f80a1b2fca0f577593570c4f9ca"
+ },
+ "task_schloss_hellbrunn": {
+  "text": "Such das gelbe Schloss Hellbrunn!",
+  "sha256": "1e95d7f1b64cba5b7ba671d004344fac26662a9719b6cbbcf7eb1b6f690f963a"
+ },
+ "task_schloss_mirabell": {
+  "text": "Such das Schloss Mirabell!",
+  "sha256": "b8e5557061c49b74a2ab0a49170fc78554cdfad4b104ab685136821a78d25014"
+ },
+ "task_schlossbrunnen": {
+  "text": "Mach ein Foto vom Brunnen vor dem Schloss Schönbrunn!",
+  "sha256": "1593b3534bda0671bfe227c59dbdf5c7e096f59ef7cb090c09dd80bad7ca579c"
+ },
  "task_schoenbrunn": {
   "text": "Mach ein Foto vom Schloss Schönbrunn!",
   "sha256": "29f8a6e5402829f0068b26729ff22280bce3b25dd1741f01dbee38a2032d4e9c"
  },
+ "task_schwan": {
+  "text": "Wer schwimmt hier im Teich?",
+  "sha256": "12e56412e3fb1cac34bcef6857da633483bb3d22c88e2eded635a514c02142e7"
+ },
+ "task_seifenblasen": {
+  "text": "Wer macht hier Seifenblasen?",
+  "sha256": "10f85f5a5b12876fb4c1f4919367a66838f3f3930ab7b59deaec4d00ca29e1ca"
+ },
+ "task_steingesicht": {
+  "text": "Wer schaut hier so grimmig? Such das Gesicht aus Stein!",
+  "sha256": "c072b5c2c60867010fbb85aed135b11e045f444c56e56d1148a4034bd94ef658"
+ },
+ "task_steintisch": {
+  "text": "Wo spritzt Wasser aus den Hockern?",
+  "sha256": "bfca717817fc771c4522b30a2571943b57601686d6f538baeb3a7ec74a634352"
+ },
  "task_stephansdom": {
   "text": "Mach ein Foto vom Stephansdom!",
   "sha256": "a3888e1c3d31973e932ba2ed1cc0f08fdebb3b82fe2e93b3cff455091e8857a6"
+ },
+ "task_stiefel": {
+  "text": "Welches Schild zeigt einen Stiefel? Schau genau!",
+  "sha256": "7c3a576d1070fe33f93c9d0b69ed2697bfc94655c1f8497a07fc040544ae8579"
+ },
+ "task_teich": {
+  "text": "Wo kann der Elefant trinken und baden?",
+  "sha256": "c4b58947e16c7d9807f56fa6395d0591b4dd4edda46f5c05d230a1cebb591bb3"
+ },
+ "task_tierpfleger": {
+  "text": "Wer passt im Tiergarten auf die Tiere auf? Schau genau!",
+  "sha256": "37d6d5630565369ca8b8a4beaa139bd343cfc663fc1fbba57a0b805209c4f7e1"
+ },
+ "task_tune_1": {
+  "text": "Da ist eine Note! Hör gut zu und spiel die Glocken nach.",
+  "sha256": "0455457bf2c4596ac2245a8a44da380833777ed1412e5053aaee26a03ce89c63"
+ },
+ "task_tune_2": {
+  "text": "Noch eine Note! Hör gut zu und spiel die Glocken nach.",
+  "sha256": "f17c12da88d1b263d5d39293f606a77849e7c73faa6a56c2396958159ad04ed9"
+ },
+ "task_tune_3": {
+  "text": "Das ist die letzte Note! Hör gut zu und spiel die Glocken nach.",
+  "sha256": "3181db7dc5cbf8bc609c1f0c1c4f7eba95d2e95ea156a6b189f5d4aa2d4f63e3"
+ },
+ "task_wanderer": {
+  "text": "Wer geht mit einem roten Rucksack über die Brücke?",
+  "sha256": "ff45145bc02aae9c2d8e86fa8ab84c0ef74ca95833cd0b47f059602956712f72"
+ },
+ "task_wasserfall": {
+  "text": "Wo ist der große Wasserfall?",
+  "sha256": "d05d3175f613175d587789ace0d964bd7c0aac705d38f54dfb5c600a5986a610"
+ },
+ "task_zwerg": {
+  "text": "Wo steht ein Zwerg aus Stein?",
+  "sha256": "17906f580becbb3ede9c8f3886fb85615816c48ee1aca4de87082788886b4556"
+ },
+ "travel_salzburg": {
+  "text": "Alle einsteigen! Wir fahren nach Salzburg!",
+  "sha256": "51df52ff34cacc40b297066c9d00d7dc82ebb528e08299586895465aab88188a"
  },
  "travel_wien": {
   "text": "Alle einsteigen! Wir fahren nach Wien!",
@@ -398,5 +2322,9 @@
  "try_again": {
   "text": "Fast! Versuch es noch einmal.",
   "sha256": "72d1dfecc8b49495395c7295ed62af4bea20128170629687f7fd6cca4677a079"
+ },
+ "welcome_back": {
+  "text": "Schon zwei Stempel! In Wien und in Salzburg gibt es noch viel mehr zu entdecken.",
+  "sha256": "00a7402d13d62f89c5779a6a7cd90a8696c08673e1d10a82816f0f465921cf8c"
  }
 }
