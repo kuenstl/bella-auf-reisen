@@ -19,40 +19,52 @@ var _help := false  ## Pairs: the partner of an open card glows.
 var _again := false
 
 
-## The gates along the path, drawn in code because they open one after the other.
+## The gate towers along the path, small ones in the distance. They open one after the other.
 class Way extends Control:
+	const HEIGHT := 178.0
 	var points: Array = []
 	var open := 0
 	var swing := 1.0:  ## 0 to 1 while the newest gate opens.
 		set(value):
 			swing = value
 			queue_redraw()
+	var _closed_tex: Texture2D = load(ArtView.path_for("tor_zu"))
+	var _open_tex: Texture2D = load(ArtView.path_for("tor_offen"))
+
+	func _init() -> void:
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
 	static func scale_at(y: float) -> float:
 		return remap(y, 500, 1160, 0.72, 1.15)
 
+	## The picture of a tower that stands on this point.
+	static func tower(point: Array) -> Rect2:
+		var h := HEIGHT * scale_at(point[1])
+		var w := h * 0.61
+		return Rect2(point[0] - w / 2, point[1] - h, w, h)
+
 	func _draw() -> void:
 		var font := get_theme_default_font()
 		for i in range(points.size() - 1, -1, -1):  # The far ones first.
-			var p := Vector2(points[i][0], points[i][1])
-			var k := scale_at(p.y)
-			draw_set_transform(p, 0, Vector2(k, k))
-			var is_open := i < open
-			var door := (1.0 - swing if i == open - 1 else 0.0) if is_open else 1.0
-			draw_circle(Vector2(0, -48), 40, UI.INK, true, -1, true)
-			draw_rect(Rect2(-40, -48, 80, 50), UI.INK)
-			draw_circle(Vector2(0, -48), 36, Color("d9c7a3"), true, -1, true)
-			draw_rect(Rect2(-36, -48, 72, 48), Color("d9c7a3"))
-			draw_circle(Vector2(0, -44), 25, Color("fff3c4") if is_open else UI.INK, true, -1, true)
-			draw_rect(Rect2(-25, -44, 50, 44), Color("fff3c4") if is_open else UI.INK)
-			if door > 0:
-				for side in [-1, 1]:
-					var w := 24 * door
-					draw_rect(Rect2(-25 if side < 0 else 25 - w, -60, w, 60), Color("9a5a3c"))
+			var r := tower(points[i])
+			var newest := i == open - 1 and swing < 1
+			if newest:  # A little hop and a glow while the doors swing open.
+				var hop := sin(PI * swing)
+				r = Rect2(r.position - r.size * Vector2(0.05, 0.1) * hop, r.size * (1 + 0.1 * hop))
+				draw_circle(r.get_center(), r.size.y * 0.62, Color(1, 0.88, 0.4, 0.7 * hop), true, -1, true)
+			if i >= open or newest:
+				draw_texture_rect(_closed_tex, r, false)
+			if i < open:
+				draw_texture_rect(_open_tex, r, false, Color(1, 1, 1, swing if newest else 1.0))
+			# The number hangs above the arch like a house number.
+			var c := r.position + r.size * Vector2(0.5, 0.42)
+			var radius := maxf(r.size.y * 0.115, 15)
 			var text := str(i + 1)
-			var size_ := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 30)
-			draw_circle(Vector2(0, -88), 20, UI.GREEN if is_open else UI.RED, true, -1, true)
-			draw_string(font, Vector2(-size_.x / 2, -77), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color.WHITE)
+			var font_size := int(radius * 1.45)
+			var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+			draw_circle(c, radius + 2.5, UI.CARD, true, -1, true)
+			draw_circle(c, radius, UI.GREEN if i < open else UI.RED, true, -1, true)
+			draw_string(font, c + Vector2(-width / 2, font_size * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color.WHITE)
 
 
 ## A picture card. Face down it shows a paw, like the cover of Oma's Reisepass.
@@ -72,7 +84,9 @@ class Card extends Button:
 		focus_mode = Control.FOCUS_NONE
 		_face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		UI.place(self, _face, Rect2(Vector2.ZERO, size))
-		UI.place(_face, ArtView.new(thing.get("art", thing.id)), Rect2(size.x * 0.1, 16, size.x * 0.8, size.y - 88))
+		var art := ArtView.new(thing.get("art", thing.id))
+		art.centered = true
+		UI.place(_face, art, Rect2(size.x * 0.1, 16, size.x * 0.8, size.y - 88))
 		UI.place(_face, _name, Rect2(8, size.y - 70, size.x - 16, 62))
 		_show(face_up_)
 
@@ -144,11 +158,11 @@ func _greeting() -> Array:
 	return ["friend_restart"] if _again else super()
 
 
-## Bella stands in the last open gate, at first in front of all of them.
+## Bella stands beside the last open gate, at first in front of all of them.
 func _walker_rect(open: int) -> Rect2:
 	var p: Array = land.gates[open - 1] if open > 0 else land.start
 	var side := 130 * Way.scale_at(p[1])
-	return Rect2(p[0] - side / 2 + (30 if open else 0), p[1] - side + 14, side, side)
+	return Rect2(p[0] - side / 2 + (side * 0.5 if open else 0.0), p[1] - side + 16, side, side)
 
 
 func _start_task(task: Dictionary) -> void:
@@ -203,6 +217,8 @@ func _turn_card(card: Card) -> void:
 		c.glow = false
 	if first.thing.id == card.thing.id:
 		Sound.play("success")
+		for c in [first, card]:  # When the card has finished turning.
+			c.create_tween().tween_callback(Feedback.right.bind(c)).set_delay(0.3)
 		if _cards.all(func(c): return c.face_up):
 			_busy = true
 			await get_tree().create_timer(0.9).timeout
@@ -230,6 +246,7 @@ func _partner(card: Card) -> Card:
 
 func _show_shadow(task: Dictionary) -> void:
 	_hidden_art = ArtView.new(task.thing.get("art", task.thing.id))
+	_hidden_art.centered = true
 	_hidden_art.modulate = Color(0.13, 0.11, 0.16)
 	UI.place(_panel, UI.panel(Color("f3e8cc"), 40), Rect2(210, 190, 620, 640))
 	UI.place(_panel, _hidden_art, Rect2(260, 230, 520, 560))
@@ -244,6 +261,7 @@ func _show_row(task: Dictionary) -> void:
 		var frame := UI.place(_panel, UI.panel(UI.CARD if i < count - 1 else Color("ffe9a8"), 26), Rect2(980 + (i - count / 2.0) * side + 5, 200, side - 10, side))
 		var thing: Dictionary = task.row[i] if i < count - 1 else task.thing
 		var art := ArtView.new(thing.get("art", thing.id))
+		art.centered = true
 		UI.place(frame, art, Rect2(14, 14, side - 38, side - 28))
 		if i == count - 1:
 			_hidden_art = art
@@ -269,7 +287,10 @@ func _pick(card: Card) -> void:
 		return
 	if card.thing.id == current().thing.id:
 		Sound.play("success")
-		card.glow = true
+		for other in _options:
+			if other != card:
+				_close_option(other)
+		Feedback.right(card)
 		var question := _panel.find_child("Question", true, false)
 		if question:
 			question.hide()
@@ -278,12 +299,13 @@ func _pick(card: Card) -> void:
 		_solved()
 	else:
 		_close_option(card)
+		Feedback.wrong(card)
 		wrong("try_again", Content.line("try_again"))
 
 
 func _close_option(card: Card) -> void:
 	card.disabled = true
-	card.modulate = Color(1, 1, 1, 0.35)
+	card.create_tween().tween_property(card, "modulate", Color(1, 1, 1, 0.45), 0.25)
 
 
 func _solved() -> void:

@@ -156,6 +156,7 @@ func _play_places(game: FotoSafari) -> void:
 			for b in game.choice_buttons():
 				if b.get_meta("option") == int(task.question.answer):
 					await tap_control(b)
+					expect(_ticked(b), "the right answer gets a tick")
 					break
 		else:
 			await tap(game._world.get_global_transform() * FotoSafari.rect_of(task.object).get_center())
@@ -197,7 +198,7 @@ func _after_round() -> void:
 	await wait(0.5)
 	var s: SettingsScreen = main.screen
 	await shot("31_settings")
-	for page in ["Mein Bundesland", "Über das Spiel", "Von vorne beginnen"]:
+	for page in ["Über das Spiel", "Von vorne beginnen"]:
 		await tap_control(find_button(s, page))
 		await wait(0.3)
 		await shot("32_" + page.left(4))
@@ -275,6 +276,7 @@ func _play_gates(game: GateGame) -> void:
 			for b in game.choice_buttons():
 				if b.get_meta("option") == int(task.question.answer):
 					await tap_control(b)
+					expect(_ticked(b), "the right answer gets a tick")
 					break
 		elif task.id == "pairs":
 			await _find_pairs(game, n == 0)
@@ -289,6 +291,7 @@ func _play_gates(game: GateGame) -> void:
 			for c in game._options:
 				if c.thing.id == task.thing.id:
 					await tap_control(c)
+					expect(_ticked(c), "the right picture gets a tick")
 					break
 		await wait(0.7)
 		expect(not game.accepting, "puzzle %s was solved" % task.id)
@@ -350,6 +353,10 @@ func _play_bells(game: ConcertGame, miss: bool) -> void:
 	await wait(0.8)
 	expect(not game.accepting, "%s was played" % task.id)
 	await shot("6_%s_done" % task.id)
+
+
+func _ticked(card: Control) -> bool:
+	return card.get_children().any(func(c): return c is Feedback.Badge and c.ok)
 
 
 ## Follow the arrows to the thing, exactly as a child would.

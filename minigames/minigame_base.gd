@@ -114,51 +114,56 @@ func _finish() -> void:
 	main.show_passport(land.id, is_new, sticker)
 
 
+## The question in large letters, below it the answers side by side.
 func _show_choices(q: Dictionary) -> void:
 	_choices = Control.new()
-	UI.place(self, _choices, Rect2(Vector2.ZERO, Vector2(1920, 860)))
+	UI.place(self, _choices, Rect2(0, 0, 1920, 1200))
 	move_child(_choices, bubble.get_index())  # Bella and the home button stay on top.
-	var order := range(q.options.size())
-	for i in range(order.size() - 1, 0, -1):
-		var j := rng.randi_range(0, i)
-		var t = order[i]
-		order[i] = order[j]
-		order[j] = t
 	var dim := ColorRect.new()
-	dim.color = Color(1, 1, 1, 0.35)
-	UI.place(_choices, dim, Rect2(0, 0, 1920, 1200))
+	dim.color = Color(UI.PAPER, 0.62)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI.place(_choices, dim, Rect2(0, 0, 1920, 1200))
+	var board := UI.place(_choices, UI.panel(UI.CARD, 56), Rect2(260, 170, 1400, 210))
+	var title := UI.label(q.prompt, 62)
+	UI.place(board, title, Rect2(60, 14, 1280, 182))
+	UI.fit_text(title, 62, 40)
+	UI.pop_in(board)
+	var order := Tasks._shuffled(range(q.options.size()), rng)
 	for i in order.size():
 		var option: int = order[i]
-		var b := UI.button(q.options[option], func(): _answer(option), Color("2f6f9f"), 56)
-		b.set_meta("option", option)
-		UI.place(_choices, b, Rect2(510, 190 + i * 200, 900, 170))
-		UI.pop_in(b)
+		var card := AnswerCard.new(q.options[option], i, Vector2(530, 340))
+		card.pressed.connect(_answer.bind(option))
+		card.set_meta("option", option)
+		UI.place(_choices, card, Rect2(960 + (i - order.size() / 2.0) * 570 + 20, 440, 530, 340))
+		UI.pop_in(card)
 
 
 func choice_buttons() -> Array:
-	return _choices.get_children().filter(func(c): return c is Button) if _choices else []
+	return _choices.get_children().filter(func(c): return c is AnswerCard) if _choices else []
 
 
 func _answer(option: int) -> void:
 	if not accepting:
 		return
 	var q: Dictionary = current().question
+	var tapped: AnswerCard = choice_buttons().filter(func(c): return c.get_meta("option") == option)[0]
 	if option == int(q.answer):
 		Sound.play("success")
+		for card: AnswerCard in choice_buttons():
+			if card != tapped and not card.disabled:
+				card.close()
+		tapped.show_right()
 		right("fact_" + q.fact, Content.fact(land.id, q.fact).text)
 	else:
-		for b in choice_buttons():
-			if b.get_meta("option") == option:
-				b.disabled = true
+		tapped.show_wrong()
 		wrong("try_again", Content.line("try_again"))
 
 
 ## Leave only the right answer and, if one is still open, a single wrong one.
 func _hint_choices(q: Dictionary) -> String:
 	var open_wrong := choice_buttons().filter(func(b): return not b.disabled and b.get_meta("option") != int(q.answer))
-	for b in open_wrong.slice(1):
-		b.disabled = true
+	for card: AnswerCard in open_wrong.slice(1):
+		card.close()
 	return "hint_choice"
 
 

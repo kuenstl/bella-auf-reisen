@@ -29,11 +29,10 @@ func _show_settings() -> void:
 	var names := ["Aus", "Leise", "Mittel", "Laut"]
 	_row("Stimme", 650, names, func(): return volumes.find(Save.data.voice_volume), func(i): Save.data.voice_volume = volumes[i])
 	_row("Töne", 810, names, func(): return volumes.find(Save.data.sound_volume), func(i): Save.data.sound_volume = volumes[i])
-	UI.place(_page, UI.button("Mein Bundesland", _show_home_land, Color("2f6f9f"), 36), Rect2(90, 1010, 420, 150))
-	UI.place(_page, UI.button("Über das Spiel", _show_credits, Color("2f6f9f"), 36), Rect2(540, 1010, 420, 150))
-	UI.place(_page, UI.button("Von vorne beginnen", _confirm_reset, UI.RED, 36), Rect2(990, 1010, 440, 150))
+	UI.place(_page, UI.button("Über das Spiel", _show_credits, Color("2f6f9f"), 36), Rect2(90, 1010, 560, 150))
+	UI.place(_page, UI.button("Von vorne beginnen", _confirm_reset, UI.RED, 36), Rect2(680, 1010, 560, 150))
 	if Sound.tts_voice() == "":
-		UI.place(_page, UI.label("Keine deutsche Stimme gefunden. Bitte in den Android-Einstellungen unter „Text-in-Sprache“ Deutsch installieren.", 26, UI.RED), Rect2(1450, 990, 440, 190))
+		UI.place(_page, UI.label("Keine deutsche Stimme gefunden. Bitte in den Android-Einstellungen unter „Text-in-Sprache“ Deutsch installieren.", 26, UI.RED), Rect2(1270, 990, 600, 190))
 
 
 func _row(title: String, y: float, options: Array, get_index_: Callable, set_index: Callable) -> void:
@@ -53,19 +52,6 @@ func _row(title: String, y: float, options: Array, get_index_: Callable, set_ind
 		buttons.append(b)
 		UI.place(_page, b, Rect2(660 + i * (width + 15), y, width, 144))
 	refresh.call()
-
-
-func _show_home_land() -> void:
-	_new_page("Mein Bundesland")
-	var i := 0
-	for land: String in Content.common.laender:
-		var choose := func():
-			Save.data.home_land = land
-			Save.save_game()
-			_show_settings()
-		var color := UI.GREEN if land == Save.data.home_land else Color("2f6f9f")
-		UI.place(_page, UI.button(Content.common.laender[land], choose, color, 40), Rect2(210 + (i % 3) * 510, 220 + (i / 3) * 210, 480, 180))
-		i += 1
 
 
 func _confirm_reset() -> void:
