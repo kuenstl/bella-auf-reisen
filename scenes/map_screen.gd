@@ -138,6 +138,8 @@ func _draw() -> void:
 			var center := p.x - 50 if land == "niederoesterreich" else p.x  # Leave room for Wien.
 			var x := clampf(center - w / 2, 20, 1900 - w)
 			var y := p.y + (104 if playable else 42)
+			if playable and p.y > 850:
+				y = p.y - 84  # Below is Bella's bubble.
 			draw_string_outline(font, Vector2(x, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, 10, Color(1, 1, 1, 0.85))
 			draw_string(font, Vector2(x, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, UI.INK)
 

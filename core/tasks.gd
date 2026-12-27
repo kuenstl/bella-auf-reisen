@@ -5,12 +5,19 @@ extends RefCounted
 
 const FIND_COUNT := {1: 3, 2: 3, 3: 3}
 const QUESTION_COUNT := {1: 0, 2: 1, 3: 2}
+const PAIRS := {1: 3, 2: 4, 3: 6}
+const OPTIONS := {1: 3, 2: 4, 3: 4}
+## Patterns for "What comes next?", and how many pictures are shown. More than one full pattern is always shown.
+const ROWS := {1: ["AB"], 2: ["ABC", "AAB", "ABB"], 3: ["AABB", "ABAC", "ABCB"]}
+const ROW_LENGTH := {1: [4, 5], 2: [5, 6], 3: [6, 7]}
 
 
 ## `seen` holds the ids of all tasks asked so far, the latest at the end.
 static func build(land: Dictionary, level: int, missed: Array, seen: Array, rng: RandomNumberGenerator) -> Array[Dictionary]:
 	if land.game == "concert":
 		return _concert(land, level, missed, seen, rng)
+	if land.game == "gates":
+		return _gates(land, level, missed, seen, rng)
 	var tasks: Array[Dictionary] = []
 	var facts := {}  # No fact is told twice in one round.
 	for o in _choose(land.objects, level, missed, seen, FIND_COUNT[level], facts, rng):
@@ -41,6 +48,45 @@ static func _concert(land: Dictionary, level: int, missed: Array, seen: Array, r
 		var notes: Array = melody.parts[i].slice(0, ConcertGame.NOTES[level][i])
 		tasks.append({"type": "tune", "id": "tune_%d" % (i + 1), "melody": melody, "notes": notes, "prompt": tune.prompt, "text": tune.text})
 	return tasks
+
+
+## One of each puzzle about three different things, with the questions in between.
+static func _gates(land: Dictionary, level: int, missed: Array, seen: Array, rng: RandomNumberGenerator) -> Array[Dictionary]:
+	var facts := {}
+	var things := _choose(land.things, level, [], seen, 3, facts, rng)
+	var questions := _choose(land.questions, level, missed, seen, QUESTION_COUNT[level], facts, rng)
+	var kinds := _shuffled(["pairs", "shadow", "row"], rng)
+	var tasks: Array[Dictionary] = []
+	for i in 3:
+		tasks.append(_puzzle(land, kinds[i], things[i], level, rng))
+		if i < questions.size():
+			var q: Dictionary = questions[i]
+			tasks.append({"type": "choice", "id": q.id, "question": q, "prompt": q.prompt})
+	return tasks
+
+
+static func _puzzle(land: Dictionary, kind: String, thing: Dictionary, level: int, rng: RandomNumberGenerator) -> Dictionary:
+	var task := {"type": "puzzle", "id": kind, "thing": thing, "prompt": land.puzzles[kind]}
+	var others := _shuffled(land.things.filter(func(t): return t.id != thing.id), rng)
+	if kind == "pairs":
+		task.things = [thing] + others.slice(0, PAIRS[level] - 1)
+		return task
+	if kind == "shadow":
+		if level == 3:  # Similar things first.
+			others = others.filter(func(t): return t.kind == thing.kind) + others.filter(func(t): return t.kind != thing.kind)
+		task.options = _shuffled([thing] + others.slice(0, OPTIONS[level] - 1), rng)
+		return task
+	var pattern: String = ROWS[level][rng.randi_range(0, ROWS[level].size() - 1)]
+	var length := rng.randi_range(ROW_LENGTH[level][0], ROW_LENGTH[level][1])
+	var letters := {pattern[length % pattern.length()]: thing}
+	for letter in pattern:
+		if letter not in letters:
+			letters[letter] = others.pop_front()
+	task.pattern = pattern
+	task.row = range(length).map(func(i): return letters[pattern[i % pattern.length()]])
+	var options: Array = letters.values()
+	task.options = _shuffled(options + others.slice(0, OPTIONS[level] - options.size()), rng)
+	return task
 
 
 static func _choose(items: Array, level: int, missed: Array, seen: Array, count: int, facts: Dictionary, rng: RandomNumberGenerator) -> Array:

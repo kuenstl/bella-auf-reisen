@@ -20,7 +20,6 @@ var _right: IconButton
 var _sign := UI.panel(UI.CARD, 40)
 var _sign_text := UI.label("", 38)
 var _photos: HBoxContainer
-var _choices: Control
 var _flash := ColorRect.new()
 var _walking := false
 var _moves := 0
@@ -190,9 +189,7 @@ func _end_task(_task: Dictionary) -> void:
 		t.tween_property(_hidden_view, "modulate:a", 0.0, 0.4)
 		t.tween_callback(_hidden_view.queue_free)
 		_hidden_view = null
-	if _choices:
-		_choices.queue_free()
-		_choices = null
+	_hide_choices()
 
 
 func _on_world_input(event: InputEvent) -> void:
@@ -267,53 +264,9 @@ func _add_photo(o: Dictionary) -> void:
 	UI.place(photo, view, Rect2(10, 10, 100, 90))
 
 
-func _show_choices(q: Dictionary) -> void:
-	_choices = Control.new()
-	UI.place(self, _choices, Rect2(Vector2.ZERO, Vector2(1920, 860)))
-	move_child(_choices, bubble.get_index())  # Bella and the home button stay on top.
-	var order := range(q.options.size())
-	for i in range(order.size() - 1, 0, -1):
-		var j := rng.randi_range(0, i)
-		var t = order[i]
-		order[i] = order[j]
-		order[j] = t
-	var dim := ColorRect.new()
-	dim.color = Color(1, 1, 1, 0.35)
-	UI.place(_choices, dim, Rect2(0, 0, 1920, 1200))
-	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for i in order.size():
-		var option: int = order[i]
-		var b := UI.button(q.options[option], func(): _answer(option), Color("2f6f9f"), 56)
-		b.set_meta("option", option)
-		UI.place(_choices, b, Rect2(510, 190 + i * 200, 900, 170))
-		UI.pop_in(b)
-
-
-func choice_buttons() -> Array:
-	return _choices.get_children().filter(func(c): return c is Button) if _choices else []
-
-
-func _answer(option: int) -> void:
-	if not accepting:
-		return
-	var q: Dictionary = current().question
-	if option == int(q.answer):
-		Sound.play("success")
-		right("fact_" + q.fact, Content.fact(land.id, q.fact).text)
-	else:
-		for b in choice_buttons():
-			if b.get_meta("option") == option:
-				b.disabled = true
-		wrong("try_again", Content.line("try_again"))
-
-
 func _show_hint(task: Dictionary) -> String:
 	if task.type == "choice":
-		# Leave only the right answer and, if one is still open, a single wrong one.
-		var open_wrong := choice_buttons().filter(func(b): return not b.disabled and b.get_meta("option") != int(task.question.answer))
-		for b in open_wrong.slice(1):
-			b.disabled = true
-		return "hint_choice"
+		return _hint_choices(task.question)
 	_guided = true
 	_refresh_controls()
 	if not is_here(task.object):

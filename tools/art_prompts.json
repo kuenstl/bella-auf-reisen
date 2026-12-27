@@ -353,6 +353,110 @@
         "pick:bella_idle"
       ],
       "prompt": "Use the attached illustration only for painting style; do not show the cat. One simple hand bell seen straight from the front, complete with a short ring handle at the top and the round clapper visible at the bottom, perfectly symmetrical, painted entirely in white and very light grey without any colour, with soft light shading, no ornaments."
+    },
+    "scene_hochosterwitz": {
+      "kind": "scene",
+      "aspect": "16:9",
+      "refs": [
+        "pick:wien_scene"
+      ],
+      "prompt": "Use the attached picture only for painting style and colours. Do not copy its layout, houses, fountain, benches, lamp posts, flower beds or people: the composition must look clearly different. Hochosterwitz Castle in Carinthia, architecturally faithful: a medieval castle with several towers and red-brown roofs on top of a very steep, high, isolated limestone rock rising out of a green valley, in the upper centre of the picture. One single wide, light sandy path is clearly visible along its whole length: it begins in the lower right corner, crosses the meadow and winds up the rock to the castle in five long, clearly separated zigzag bends that fill the middle and right part of the picture, with grass, a few trees and rocks between the bends. No gates, no towers and no buildings on the path itself. Fields, a small wood and distant mountains in the background. The lower left quarter is calm meadow. Children's game board seen from eye level on a bright day, wide panorama, the castle completely visible below the top edge. No people, no animals, no lettering or numbers."
+    },
+    "lindi": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One small friendly baby dragon, a Lindwurm: lilac-purple scales, cream-coloured belly, tiny wings, curled tail, big kind eyes, sitting upright and holding a big old iron key in its paws. No green."
+    },
+    "lindwurm": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. The Lindwurm statue of Klagenfurt: one old dragon sculpture of grey-green weathered stone painted in plain grey, with four legs, wings, a long curled tail and open mouth, standing on a low stone base. No water, no people."
+    },
+    "schiff": {
+      "kind": "sprite",
+      "aspect": "16:9",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One historic white passenger steamship as on Lake Wörthersee, with one tall funnel, two decks with railing and round windows, side view, no lettering, no flag. Only the ship, no water."
+    },
+    "affe": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One friendly Japanese macaque monkey with thick grey-brown fur and a pink-red face, sitting and looking at the viewer."
+    },
+    "kasnudeln": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One white plate with five Carinthian Kasnudeln: half-moon shaped filled pasta pockets with a neatly crimped wavy edge, with melted butter. No herbs."
+    },
+    "reindling": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One round Carinthian Reindling cake: a golden-brown yeast bundt-like cake, one slice cut out so that the spiral of cinnamon and raisins inside is visible, on a wooden board."
+    },
+    "grossglockner": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. The Grossglockner mountain: one single steep pointed snow-covered double summit with grey rock faces, cut off cleanly at the foot, with a small summit cross. No trees, no meadow."
+    },
+    "aussichtsturm": {
+      "kind": "sprite",
+      "aspect": "3:4",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. The Pyramidenkogel observation tower in Carinthia: one very tall modern tower made of wooden beams twisted in a spiral like a basket, with viewing platforms at the top. No trees, no people."
+    },
+    "adler": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One majestic golden-brown eagle with widely spread wings, flying, seen from the front."
+    },
+    "tropfstein": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One group of colourful dripstones from a cave: tall stalagmites in white, orange, red-brown and yellow standing on a rocky base with some stalactites joined to them as columns."
+    },
+    "minimundus": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One child standing beside tiny model buildings that only reach up to its waist: a miniature white castle, a miniature tower and a miniature domed church on a flat round stone base. No lettering, no plants."
+    },
+    "schluessel": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One large ornate shiny golden key with a red ribbon tied to it."
     }
   }
 }

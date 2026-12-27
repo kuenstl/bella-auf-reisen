@@ -1,17 +1,14 @@
 class_name SettingsScreen
 extends Control
-## For adults, behind a sum that young children cannot solve by tapping around.
+## Level, sound and starting again. Nothing here is lost by tapping around: only the new start asks first.
 
 var main: Node
-var _a := randi_range(6, 9)
-var _b := randi_range(6, 9)
-var _typed := ""
 var _page: Control
 
 
 func _ready() -> void:
 	UI.place(self, IconButton.new("home", main.show_map), Rect2(30, 24, 144, 144))
-	_show_gate()
+	_show_settings()
 
 
 func _new_page(title: String) -> void:
@@ -21,32 +18,6 @@ func _new_page(title: String) -> void:
 	_page.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UI.place(self, _page, Rect2(0, 0, 1920, 1200))
 	UI.place(_page, UI.label(title, 60, UI.RED), Rect2(300, 20, 1320, 120))
-
-
-func _show_gate() -> void:
-	_new_page("Für Erwachsene")
-	UI.place(_page, UI.label("Wie viel ist %d × %d?" % [_a, _b], 60), Rect2(300, 140, 1320, 110))
-	var answer := UI.label("_", 70)
-	UI.place(_page, answer, Rect2(300, 245, 1320, 125))
-	for i in 10:
-		var digit := (i + 1) % 10
-		var pos := Vector2(592 + (i % 3) * 250, 380 + (i / 3) * 175)
-		if digit == 0:
-			pos.x += 250
-		UI.place(_page, UI.button(str(digit), func(): _type(str(digit), answer), Color("2f6f9f"), 60), Rect2(pos, Vector2(235, 160)))
-
-
-func _type(digit: String, answer: Label) -> void:
-	_typed += digit
-	answer.text = _typed
-	if _typed.length() < 2:
-		return
-	if int(_typed) == _a * _b:
-		_show_settings()
-	else:
-		_typed = ""
-		answer.text = "_"
-		Sound.play("try_again")
 
 
 func _show_settings() -> void:
@@ -60,7 +31,7 @@ func _show_settings() -> void:
 	_row("Töne", 810, names, func(): return volumes.find(Save.data.sound_volume), func(i): Save.data.sound_volume = volumes[i])
 	UI.place(_page, UI.button("Mein Bundesland", _show_home_land, Color("2f6f9f"), 36), Rect2(90, 1010, 420, 150))
 	UI.place(_page, UI.button("Über das Spiel", _show_credits, Color("2f6f9f"), 36), Rect2(540, 1010, 420, 150))
-	UI.place(_page, UI.button("Fortschritt löschen", _confirm_reset, Color("8a7a6a"), 36), Rect2(990, 1010, 440, 150))
+	UI.place(_page, UI.button("Von vorne beginnen", _confirm_reset, UI.RED, 36), Rect2(990, 1010, 440, 150))
 	if Sound.tts_voice() == "":
 		UI.place(_page, UI.label("Keine deutsche Stimme gefunden. Bitte in den Android-Einstellungen unter „Text-in-Sprache“ Deutsch installieren.", 26, UI.RED), Rect2(1450, 990, 440, 190))
 
@@ -98,12 +69,13 @@ func _show_home_land() -> void:
 
 
 func _confirm_reset() -> void:
-	_new_page("Alle Stempel und Sticker löschen?")
+	_new_page("Von vorne beginnen?")
+	UI.place(_page, UI.label("Alle Stempel und Sticker verschwinden. Bella erzählt ihre Geschichte noch einmal vom Anfang.", 44), Rect2(360, 230, 1200, 180))
 	var reset := func():
 		Save.reset_progress()
-		_show_settings()
-	UI.place(_page, UI.button("Nein, behalten", _show_settings, UI.GREEN), Rect2(420, 480, 500, 180))
-	UI.place(_page, UI.button("Ja, löschen", reset, Color("8a7a6a")), Rect2(1000, 480, 500, 180))
+		main.show_story()
+	UI.place(_page, UI.button("Nein, weiterspielen", _show_settings, UI.GREEN), Rect2(380, 520, 560, 180))
+	UI.place(_page, UI.button("Ja, von vorne", reset, Color("8a7a6a")), Rect2(980, 520, 560, 180))
 
 
 func _show_credits() -> void:
