@@ -400,7 +400,7 @@
       "refs": [
         "pick:bella_idle"
       ],
-      "prompt": "Use the attached illustration only for painting style; do not show the cat. One white plate with five Carinthian Kasnudeln: half-moon shaped filled pasta pockets with a neatly crimped wavy edge, with melted butter. No herbs."
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. Two Carinthian Kasnudeln lying side by side with a clear gap between them, seen from the front: large plump half-moon shaped filled pasta pockets, straight edge at the bottom, the round upper edge with a strongly crimped, wavy, braided rim that is clearly visible in the outline, light yellow dough with a little shine of butter. No plate, no table, no herbs, nothing else."
     },
     "reindling": {
       "kind": "sprite",
@@ -408,7 +408,7 @@
       "refs": [
         "pick:bella_idle"
       ],
-      "prompt": "Use the attached illustration only for painting style; do not show the cat. One round Carinthian Reindling cake: a golden-brown yeast bundt-like cake, one slice cut out so that the spiral of cinnamon and raisins inside is visible, on a wooden board."
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One Carinthian Reindling cake seen from the side at eye level: a tall golden-brown fluted ring cake with rounded ridges and a wavy top edge, and standing beside it with a clear gap one cut slice showing the spiral of cinnamon and raisins. No plate, no board, no table, nothing else."
     },
     "grossglockner": {
       "kind": "sprite",
@@ -457,6 +457,22 @@
         "pick:bella_idle"
       ],
       "prompt": "Use the attached illustration only for painting style; do not show the cat. One large ornate shiny golden key with a red ribbon tied to it."
+    },
+    "tor_zu": {
+      "kind": "sprite",
+      "aspect": "3:4",
+      "refs": [
+        "pick:scene_hochosterwitz"
+      ],
+      "prompt": "Use the attached picture only for painting style and colours. One small medieval castle gate tower seen exactly from the front, standing alone: light limestone walls, a steep red-brown shingle roof, two narrow windows, and a large round-arched gateway that takes up most of the width, closed by a heavy double door of warm brown wooden planks with black iron hinges and two iron rings. Simple, bold, clearly readable shapes, because it is shown very small. No path, no ground, no plants, no lettering, no coat of arms."
+    },
+    "tor_offen": {
+      "kind": "sprite",
+      "aspect": "3:4",
+      "refs": [
+        "pick:tor_zu"
+      ],
+      "prompt": "Exactly the same castle gate tower as in the attached picture: same size, same position, same walls, windows and roof. Only one thing is different: both wooden doors are now wide open and folded back to the inside left and right, and through the open round arch one looks into warm bright golden sunlight. No path, no ground, no plants, no people, no animals, no lettering."
     }
   }
 }

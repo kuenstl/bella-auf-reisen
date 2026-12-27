@@ -18,6 +18,7 @@ func _ready() -> void:
 	_tasks()
 	_concert()
 	_gates()
+	_shadows()
 	_save()
 	_map()
 	_rails()
@@ -165,9 +166,15 @@ func _gates() -> void:
 				check(not about.any(func(id): return id in last), "level %d visit %d repeats nothing from the visit before" % [level, visit])
 				last = about
 	var controls := [Rect2(300, 1000, 910, 180), Rect2(20, 860, 290, 330), Rect2(24, 24, 144, 144)]
-	for p: Array in land.gates + [land.start]:
-		var door := Rect2(p[0] - 40, p[1] - 105, 80, 105)
+	for p: Array in land.gates:
+		var door := GateGame.Way.tower(p)
 		check(Rect2(0, 0, 1920, 1200).encloses(door) and not controls.any(func(c): return c.intersects(door)), "gate at %s can be seen" % [p])
+	for a in land.gates.size():  # No tower hides the door of another one.
+		var tower := GateGame.Way.tower(land.gates[a])
+		var door := Rect2(tower.position + tower.size * Vector2(0.3, 0.65), tower.size * Vector2(0.4, 0.35))
+		for b in land.gates.size():
+			if a != b and land.gates[b][1] > land.gates[a][1]:
+				check(not GateGame.Way.tower(land.gates[b]).intersects(door), "gate %d does not hide gate %d" % [b + 1, a + 1])
 	# After the last gate everything starts again, and never more gates are opened than there are.
 	for open in [0, 12, 13, 14]:
 		Save.reset_progress()
@@ -180,6 +187,32 @@ func _gates() -> void:
 		game.bubble.free()
 		game.free()
 	Save.reset_progress()
+
+
+## A plate or a board turns every dish into the same dark oval. Compares the outlines on a small grid.
+func _shadows() -> void:
+	const N := 48
+	var masks := {"a plain oval": []}
+	for i in N * N:
+		masks["a plain oval"].append(Vector2(i % N + 0.5 - N / 2.0, i / N + 0.5 - N / 2.0).length() < N / 2.0)
+	for t: Dictionary in Content.laender.kaernten.things:
+		var img: Image = load(ArtView.path_for(t.art)).get_image()
+		if img.is_compressed():
+			img.decompress()
+		img.resize(N, N, Image.INTERPOLATE_BILINEAR)
+		var mask := []
+		for i in N * N:
+			mask.append(img.get_pixel(i % N, i / N).a > 0.5)
+		masks[t.name] = mask
+	var names: Array = masks.keys()
+	for a in names.size():
+		for b in range(a + 1, names.size()):
+			var both := 0
+			var any := 0
+			for i in N * N:
+				both += int(masks[names[a]][i] and masks[names[b]][i])
+				any += int(masks[names[a]][i] or masks[names[b]][i])
+			check(float(both) / any < 0.8, "the shadows of %s and %s differ (%.2f)" % [names[a], names[b], float(both) / any])
 
 
 func _distinct(things: Array) -> bool:
@@ -328,10 +361,10 @@ func _texts_in(land: Dictionary) -> void:
 	bubble.free()
 	for q: Dictionary in land.questions:
 		for option: String in q.options:
-			var b := UI.button(option, func(): pass, UI.RED, 56)
-			add_child(b)
-			check(b.get_minimum_size().x <= 900, "answer fits its button: " + option)
-			b.free()
+			var card := AnswerCard.new(option, 0, Vector2(530, 340))
+			add_child(card)
+			check(card.fits() and card.text_size() >= 40, "answer fits its card at size %d: %s" % [card.text_size(), option])
+			card.free()
 
 
 func _voices() -> void:

@@ -3,6 +3,7 @@ extends Control
 ## Shows assets/images/<id>.webp, or a simple drawing until that image exists.
 
 var id: String
+var centered := false  ## Otherwise the picture stands on the bottom edge.
 var _tex: Texture2D
 
 
@@ -31,7 +32,7 @@ func _draw() -> void:
 	if _tex:
 		var s := _tex.get_size()
 		s *= minf(size.x / s.x, size.y / s.y)
-		draw_texture_rect(_tex, Rect2(Vector2((size.x - s.x) / 2, size.y - s.y), s), false)
+		draw_texture_rect(_tex, Rect2(Vector2((size.x - s.x) / 2, (size.y - s.y) * (0.5 if centered else 1.0)), s), false)
 		return
 	# Placeholders are drawn on a 100 x 100 canvas.
 	var k := minf(size.x, size.y) / 100.0
