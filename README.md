@@ -36,6 +36,12 @@ For a new version, raise `version/code` and `version/name` in `export_presets.cf
 ## Replacing pictures and voices
 - All pictures for Wien are final. An image is used as soon as `assets/images/<id>.webp` exists. Until then `core/art_view.gd` draws a placeholder.
 - A recorded line is used as soon as `assets/audio/voice/<id>.ogg` exists. Until then the tablet's own German voice reads the text.
+- The Austrian computer voice Ingrid (Azure Speech) reads all lines. After changing a text, run this again; it only makes new or changed lines and never overwrites your own recordings. `--list` shows all ids and texts without sending anything.
+
+```sh
+az login
+AZURE_SPEECH_ID=<resource id> AZURE_SPEECH_REGION=swedencentral python3 tools/make_voices.py
+```
 
 ## Difficulty rules
 - Two errors in a row on a task: a hint appears.

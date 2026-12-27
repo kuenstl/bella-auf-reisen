@@ -1,0 +1,462 @@
+{
+ "arrival_wien": {
+  "text": "Servus! Willkommen in Wien!",
+  "sha256": "dabf1664d9fd78e8e085ccabae6fd27e711db2738cb51b402021aa8abdd7943f"
+ },
+ "card_lipizzaner": {
+  "text": "Kleine Lipizzaner sind meistens dunkel. Erst nach Jahren werden sie weiß.",
+  "sha256": "ecb56b08ea93a90d0dad2cf084aac374cb606fc57d3b18fcf8f6d8310a435121"
+ },
+ "card_schneekugel": {
+  "text": "Die Wiener Schneekugel gibt es seit über 100 Jahren. Erfunden hat sie Erwin Perzy.",
+  "sha256": "da07c78a9766b41f5cd85c749875bdad2d4207a316b8b3d6b9c2af7bee96ad2f"
+ },
+ "card_schnitzel": {
+  "text": "Ein echtes Wiener Schnitzel ist aus Kalbfleisch.",
+  "sha256": "b336cbd4631c4f50659f0e3f5f4408eff7f39f488e597a7efe28250fa77e8926"
+ },
+ "fact_fiaker": {
+  "text": "Super! Ein Fiaker ist eine Kutsche mit zwei Pferden.",
+  "sha256": "61ad119e34f572ca322af3b244b79b0d173c19ed0d603d73a9d7e63c3b2ab779"
+ },
+ "fact_riesenrad": {
+  "text": "Super! Das Riesenrad steht im Prater. Es ist mehr als 100 Jahre alt.",
+  "sha256": "9fcdee4dcf7a0271521e560cce562d5c7d3c1c76368a2c9fe48cedc8449a8359"
+ },
+ "fact_schneekugel": {
+  "text": "Super! Die Wiener Schneekugel gibt es seit über 100 Jahren. Erfunden hat sie Erwin Perzy.",
+  "sha256": "37ba38b5ddb29208c664099e4afe6fcc848fd11e0d4b4c9dd4fcc1a6362cc990"
+ },
+ "fact_schoenbrunn": {
+  "text": "Super! Im Schloss Schönbrunn wohnte früher im Sommer Maria Theresia mit ihrer Familie.",
+  "sha256": "0caff429af7a09a130951974635172a603fe8e28900b2f7ff63591ff4002da84"
+ },
+ "fact_stephansdom": {
+  "text": "Super! Der hohe Turm vom Stephansdom ist mehr als 130 Meter hoch.",
+  "sha256": "aaba4c31367c05d2160510d7b7e6652344565ec6edf003f1507b4994b0f0644e"
+ },
+ "fact_tiergarten": {
+  "text": "Super! Der Tiergarten Schönbrunn ist der älteste Zoo der Welt.",
+  "sha256": "b8ba66540c7f3a412a6a69e47014c6f7370499e1998790d59edcf29b558c6246"
+ },
+ "fact_wien_both": {
+  "text": "Super! Wien ist eine Stadt und auch ein Bundesland. Und Wien ist die Hauptstadt von Österreich.",
+  "sha256": "66228a14b3bbbf99aa40c160c848b19afb0412891a5577da72f0d4a061462c00"
+ },
+ "fact_wien_people": {
+  "text": "Super! In Wien leben mehr als zwei Millionen Menschen.",
+  "sha256": "76c4bdc39d0fadab969aabca0b530254df4b7e880d0e52d9b77002154920284c"
+ },
+ "found_eiffelturm": {
+  "text": "Super! Der Eiffelturm steht in Paris.",
+  "sha256": "ede64f59722d6753bccb68635756e7398510528ef67eebf2fde6e42311e43c89"
+ },
+ "found_iglu": {
+  "text": "Super! Ein Iglu aus Schnee gehört nicht nach Wien.",
+  "sha256": "3d15f4248091ef8a0d1f66f4215f70fb42ae541c37d20804b8a41d584de01001"
+ },
+ "found_klein_poldi": {
+  "text": "Super! Da ist Poldi ja!",
+  "sha256": "441bf3709d7cd8097ac133a83e49bd0aec47b9cb40fe4d9a9de181cf53088507"
+ },
+ "found_pyramide": {
+  "text": "Super! Die Pyramiden stehen in Ägypten.",
+  "sha256": "f630d707098a63e9bd47c7e87419c0ec4fb0663f42475df43a56b9a99a9d824d"
+ },
+ "friend_wien": {
+  "text": "Das ist Poldi, die Taube. Poldi zeigt uns die Stadt!",
+  "sha256": "37ee28e63d5e1ce91bb3f9c4fb0eaac4511ba76e718df72726afeaa83cff11ef"
+ },
+ "hint": {
+  "text": "Ich helfe dir. Schau, wo es leuchtet!",
+  "sha256": "d2284e7d1cf1218564159207a315ca84520165afc96d748eb2e9e74f20bad004"
+ },
+ "hint_arrow": {
+  "text": "Ich helfe dir. Folge dem Pfeil, der leuchtet!",
+  "sha256": "850edce094848f8a5263d3adbacac0f3141ab89db5c034b152e71e2e89840d04"
+ },
+ "hint_choice": {
+  "text": "Ich helfe dir. Jetzt sind es weniger Antworten.",
+  "sha256": "01678fa30a4db312437aae5a218d5854604f32ae9c322f0b303466fb0ef7f3ca"
+ },
+ "intro_wien": {
+  "text": "Wir machen eine Foto-Safari durch Wien. Mit den Pfeilen gehen wir weiter!",
+  "sha256": "f02b9595a9329e27e28f91080667a5f0719268a5c7ec5fc1ce327c3e37151c27"
+ },
+ "is_eiffelturm": {
+  "text": "Eiffelturm: Fast! Versuch es noch einmal.",
+  "sha256": "bd5b08b1e58503831a28d7c1539cdac534b14a698513ae5ae34c5371128fd969"
+ },
+ "is_elefant": {
+  "text": "Elefant: Fast! Versuch es noch einmal.",
+  "sha256": "2aa64b94207a8ee8c28232d09b38ebf4abe2d9f146f38a05c5636b9e45c49814"
+ },
+ "is_fiaker": {
+  "text": "Fiaker: Fast! Versuch es noch einmal.",
+  "sha256": "679041f91f48e65c2138c146840c47bca4165c4b4836022f34634654516ff226"
+ },
+ "is_iglu": {
+  "text": "Iglu: Fast! Versuch es noch einmal.",
+  "sha256": "216a8c328a32d76842245d2d9651554f0713f752c40fd6432d711d8af4e59434"
+ },
+ "is_klein_poldi": {
+  "text": "Poldi: Fast! Versuch es noch einmal.",
+  "sha256": "bb8b50e4fa226b0d7692c83477493897dd8e625e300125c30b2e6551c03fe60b"
+ },
+ "is_klein_schneekugel": {
+  "text": "Schneekugel: Fast! Versuch es noch einmal.",
+  "sha256": "8b1f6ed9981c2a6e9211a3c1b20eaf51e8b70b62a87adb6e7a4bffd4bbf94657"
+ },
+ "is_pyramide": {
+  "text": "Pyramide: Fast! Versuch es noch einmal.",
+  "sha256": "96add280fbc5dfcb5c8cf7f40219da9897c1f31d23e9fc8614820e8fc9531290"
+ },
+ "is_riesenrad": {
+  "text": "Riesenrad: Fast! Versuch es noch einmal.",
+  "sha256": "6af24125189dd2dc2ad0309c85e00773128a561ceb4af11199be930e8c882c1e"
+ },
+ "is_schoenbrunn": {
+  "text": "Schloss Schönbrunn: Fast! Versuch es noch einmal.",
+  "sha256": "1e5ad6937e16efef9468bcb0eae7bc3b050c802096f52285d04778c82c06bc62"
+ },
+ "is_stephansdom": {
+  "text": "Stephansdom: Fast! Versuch es noch einmal.",
+  "sha256": "1f0747e4da2f980dd494466c45a4627ec92ea24910fb9306c781930a9b728de2"
+ },
+ "level_up": {
+  "text": "Du bist richtig gut! Beim nächsten Mal wird es ein bisschen schwerer.",
+  "sha256": "5a06111e686cebfd067510b9984c269219104bf7ca69424cc2da6753b6e84e47"
+ },
+ "new_lipizzaner": {
+  "text": "Und hier ist ein Sticker für dich! Kleine Lipizzaner sind meistens dunkel. Erst nach Jahren werden sie weiß.",
+  "sha256": "58e51d273d46b570f3f90b1068b326ab80ee1a115d0174d0f23332c0cd8909a1"
+ },
+ "new_schneekugel": {
+  "text": "Und hier ist ein Sticker für dich! Die Wiener Schneekugel gibt es seit über 100 Jahren. Erfunden hat sie Erwin Perzy.",
+  "sha256": "db9dba092a93965d0ad0e11d2c6500c178703d32d1b3914e3db06c1b5a3ec8d8"
+ },
+ "new_schnitzel": {
+  "text": "Und hier ist ein Sticker für dich! Ein echtes Wiener Schnitzel ist aus Kalbfleisch.",
+  "sha256": "584024b75ecb752b4b814db9bf1cf0bc406bb84a47efacb805a62d3016a1654b"
+ },
+ "not_this_place": {
+  "text": "Hier ist es nicht. Mit dem Pfeil gehen wir weiter!",
+  "sha256": "fe9fb4449010d75901cefa591a0c459c68f966ce980172c9072146cc71ac195d"
+ },
+ "nothing_here": {
+  "text": "Hier ist es nicht. Schau noch einmal!",
+  "sha256": "c86ab9e8ecdc950bf6357ab3edc9a06cfe24105d266ef7af90f5554459f90f10"
+ },
+ "passport": {
+  "text": "Das ist dein Reisepass.",
+  "sha256": "12f2b08de96fc8464ac8fa9a7cdd429d7ad200d786887458776fd9c67f9417ec"
+ },
+ "place_platz_eiffelturm": {
+  "text": "Das ist ein Platz in Wien. Was gehört nicht nach Wien?",
+  "sha256": "14027db1985f2c195e72d6dfc7010045695997748a011146c7b91c71f73949ee"
+ },
+ "place_platz_elefant": {
+  "text": "Das ist ein Platz in Wien. Mach ein Foto vom Elefanten aus dem Tiergarten!",
+  "sha256": "62f12274f38fe2d174512cd5176e90b250ce74ba922447db6506d23f740b71e2"
+ },
+ "place_platz_fiaker": {
+  "text": "Das ist ein Platz in Wien. Mach ein Foto vom Fiaker!",
+  "sha256": "212ce4af17a25e3a55001847bd3a7390f54de7ecb7dcd6440457efad346f8955"
+ },
+ "place_platz_iglu": {
+  "text": "Das ist ein Platz in Wien. Was gehört nicht nach Wien?",
+  "sha256": "14027db1985f2c195e72d6dfc7010045695997748a011146c7b91c71f73949ee"
+ },
+ "place_platz_klein_poldi": {
+  "text": "Das ist ein Platz in Wien. Poldi hat sich versteckt. Findest du die Taube?",
+  "sha256": "55bb0c7f6a74a76c2b99e5ade7bf4c649336d1446dfd3ddf7dcdacec4461586e"
+ },
+ "place_platz_klein_schneekugel": {
+  "text": "Das ist ein Platz in Wien. Jemand hat eine Schneekugel verloren. Findest du sie?",
+  "sha256": "9859cdd8ab5bdee257da86d42cc39e3ca67671afbd124f691e0b2d87a8e5f588"
+ },
+ "place_platz_pyramide": {
+  "text": "Das ist ein Platz in Wien. Was gehört nicht nach Wien?",
+  "sha256": "14027db1985f2c195e72d6dfc7010045695997748a011146c7b91c71f73949ee"
+ },
+ "place_platz_riesenrad": {
+  "text": "Das ist ein Platz in Wien. Mach ein Foto vom Riesenrad!",
+  "sha256": "08c268038c11cd3481e590cc68424e1eedfcd57836edba7a399bd75ca8082967"
+ },
+ "place_platz_schoenbrunn": {
+  "text": "Das ist ein Platz in Wien. Mach ein Foto vom Schloss Schönbrunn!",
+  "sha256": "a68f36db9b21064d4e5fb65b583639175aedf20102151f795b0a4fba9d899a41"
+ },
+ "place_platz_stephansdom": {
+  "text": "Das ist ein Platz in Wien. Mach ein Foto vom Stephansdom!",
+  "sha256": "b4cbc53fb68d3aaa1a82c254eeca481dc4ef83deaf286bfb83d84ac4f5ce0fed"
+ },
+ "place_prater_eiffelturm": {
+  "text": "Das ist der Prater. Was gehört nicht nach Wien?",
+  "sha256": "ab09be27ff60eac1702daef68e6f5365305e463883b64c6b2a745ab42ce57f39"
+ },
+ "place_prater_elefant": {
+  "text": "Das ist der Prater. Mach ein Foto vom Elefanten aus dem Tiergarten!",
+  "sha256": "f81545fefc8266601e8def3d5356d091b3c2ee517de2f1e95519512b916936f1"
+ },
+ "place_prater_fiaker": {
+  "text": "Das ist der Prater. Mach ein Foto vom Fiaker!",
+  "sha256": "47a843fd4e8a4d2672c2de2324f2abdcc629f0b459e287a543066891449f7a86"
+ },
+ "place_prater_iglu": {
+  "text": "Das ist der Prater. Was gehört nicht nach Wien?",
+  "sha256": "ab09be27ff60eac1702daef68e6f5365305e463883b64c6b2a745ab42ce57f39"
+ },
+ "place_prater_klein_poldi": {
+  "text": "Das ist der Prater. Poldi hat sich versteckt. Findest du die Taube?",
+  "sha256": "26bb1051c5a3047d4814cf1ffa8554e1c35aeb19d2ba62327ee06412537547bc"
+ },
+ "place_prater_klein_schneekugel": {
+  "text": "Das ist der Prater. Jemand hat eine Schneekugel verloren. Findest du sie?",
+  "sha256": "8ee747ee8fd531fb5ab0bd3322972fa181123c1a76c726cc0ff7ef7e1d2d8c36"
+ },
+ "place_prater_pyramide": {
+  "text": "Das ist der Prater. Was gehört nicht nach Wien?",
+  "sha256": "ab09be27ff60eac1702daef68e6f5365305e463883b64c6b2a745ab42ce57f39"
+ },
+ "place_prater_riesenrad": {
+  "text": "Das ist der Prater. Mach ein Foto vom Riesenrad!",
+  "sha256": "264afa8df5241d2bdb6077dad7d907dfab9f8d88dc6f52652d9d452240dc008b"
+ },
+ "place_prater_schoenbrunn": {
+  "text": "Das ist der Prater. Mach ein Foto vom Schloss Schönbrunn!",
+  "sha256": "8777a582c49549f5ff4f324216d69d6c91776637e20bdf067505c8513ff9bf8a"
+ },
+ "place_prater_stephansdom": {
+  "text": "Das ist der Prater. Mach ein Foto vom Stephansdom!",
+  "sha256": "86b6de09957309f9e0fa45ef265a8fcd7ae90112397c9149ae862368116f3951"
+ },
+ "place_schoenbrunn_eiffelturm": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Was gehört nicht nach Wien?",
+  "sha256": "ef12520457dfc7b905b08bd3999c5a6a63c8faf40cf788c2843b1ac4e15ea64e"
+ },
+ "place_schoenbrunn_elefant": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Mach ein Foto vom Elefanten aus dem Tiergarten!",
+  "sha256": "0d7c2c8dbbb3323619cc6d641eafee87f9155f23e14268c48ef9711c239fc094"
+ },
+ "place_schoenbrunn_fiaker": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Mach ein Foto vom Fiaker!",
+  "sha256": "617653ce86b4fc7786cf7d8a6078671cc2d2c160faa1a6e643eec7f7a1c62b36"
+ },
+ "place_schoenbrunn_iglu": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Was gehört nicht nach Wien?",
+  "sha256": "ef12520457dfc7b905b08bd3999c5a6a63c8faf40cf788c2843b1ac4e15ea64e"
+ },
+ "place_schoenbrunn_klein_poldi": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Poldi hat sich versteckt. Findest du die Taube?",
+  "sha256": "cab27b6b630f5ddc056a5c9792531af4b8113dee197fc8c518072fee88cf0841"
+ },
+ "place_schoenbrunn_klein_schneekugel": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Jemand hat eine Schneekugel verloren. Findest du sie?",
+  "sha256": "fc09a628e9b914376effc89b7dbc5a7d883707f917ecb13620e137ac4faa0981"
+ },
+ "place_schoenbrunn_pyramide": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Was gehört nicht nach Wien?",
+  "sha256": "ef12520457dfc7b905b08bd3999c5a6a63c8faf40cf788c2843b1ac4e15ea64e"
+ },
+ "place_schoenbrunn_riesenrad": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Mach ein Foto vom Riesenrad!",
+  "sha256": "17e7ed34f5be0db7d1b6e939543cc7664dcc9431d0b48eafb0bd8d1e996c2faa"
+ },
+ "place_schoenbrunn_schoenbrunn": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Mach ein Foto vom Schloss Schönbrunn!",
+  "sha256": "8f940ab4884f4d655f21a174786e983505f022e041d14cc2989dd3a3b5712778"
+ },
+ "place_schoenbrunn_stephansdom": {
+  "text": "Das ist der Garten vom Schloss Schönbrunn. Mach ein Foto vom Stephansdom!",
+  "sha256": "43dff8299ab497ee3c7937f2267e492cb6a7ad84ec1058961acf76492b6f6403"
+ },
+ "place_stephansplatz_eiffelturm": {
+  "text": "Das ist der Stephansplatz. Was gehört nicht nach Wien?",
+  "sha256": "ddb8468857c3451a47be429e9a203dcb7ee02ab7b85e09b19201173f5ab5d6af"
+ },
+ "place_stephansplatz_elefant": {
+  "text": "Das ist der Stephansplatz. Mach ein Foto vom Elefanten aus dem Tiergarten!",
+  "sha256": "60a567a1257dba0630a2ad0e7a9af7e61cc6160a366c8468798355a2ea6e2e4c"
+ },
+ "place_stephansplatz_fiaker": {
+  "text": "Das ist der Stephansplatz. Mach ein Foto vom Fiaker!",
+  "sha256": "cc56c98bb640b9509c720aec1ee29bd4cd88580824f2c5a78cc3f6795024bd90"
+ },
+ "place_stephansplatz_iglu": {
+  "text": "Das ist der Stephansplatz. Was gehört nicht nach Wien?",
+  "sha256": "ddb8468857c3451a47be429e9a203dcb7ee02ab7b85e09b19201173f5ab5d6af"
+ },
+ "place_stephansplatz_klein_poldi": {
+  "text": "Das ist der Stephansplatz. Poldi hat sich versteckt. Findest du die Taube?",
+  "sha256": "39b5109e325d1e0d29ecbde83205ebdbe6d4a0eb68950464a02a9e455562c527"
+ },
+ "place_stephansplatz_klein_schneekugel": {
+  "text": "Das ist der Stephansplatz. Jemand hat eine Schneekugel verloren. Findest du sie?",
+  "sha256": "e65b580a2a23fddcf1ce1efa6edfbcabb704c3bb76ff31bbf3920d2b0fb89710"
+ },
+ "place_stephansplatz_pyramide": {
+  "text": "Das ist der Stephansplatz. Was gehört nicht nach Wien?",
+  "sha256": "ddb8468857c3451a47be429e9a203dcb7ee02ab7b85e09b19201173f5ab5d6af"
+ },
+ "place_stephansplatz_riesenrad": {
+  "text": "Das ist der Stephansplatz. Mach ein Foto vom Riesenrad!",
+  "sha256": "85ab5edfcff54936151f28c10330c6c3d76031c4d5ba17ea2b40ac280ee0908f"
+ },
+ "place_stephansplatz_schoenbrunn": {
+  "text": "Das ist der Stephansplatz. Mach ein Foto vom Schloss Schönbrunn!",
+  "sha256": "0ae775784f753fa66853d8ad622b5dafcf0a8bd0f52f4bd4dcfc7f91b2b77a5a"
+ },
+ "place_stephansplatz_stephansdom": {
+  "text": "Das ist der Stephansplatz. Mach ein Foto vom Stephansdom!",
+  "sha256": "c908da02fa80367a1ecf12fdc3cd810e5a3ba19c575912f9c4b50ab670c88f34"
+ },
+ "place_tiergarten_eiffelturm": {
+  "text": "Das ist der Tiergarten Schönbrunn. Was gehört nicht nach Wien?",
+  "sha256": "e3207e4612c9ecdbf47426019c69b1035fbb2a204fe3d4327d17e939b9658db1"
+ },
+ "place_tiergarten_elefant": {
+  "text": "Das ist der Tiergarten Schönbrunn. Mach ein Foto vom Elefanten aus dem Tiergarten!",
+  "sha256": "5f4ae18674e3d7b97d5549e2c019bcbed31ea2b74242f48c10bac57b9fe00be5"
+ },
+ "place_tiergarten_fiaker": {
+  "text": "Das ist der Tiergarten Schönbrunn. Mach ein Foto vom Fiaker!",
+  "sha256": "5692781cadc94f592f9fdb86bf6edd2512517313a40dc0643051605efbef5e3d"
+ },
+ "place_tiergarten_iglu": {
+  "text": "Das ist der Tiergarten Schönbrunn. Was gehört nicht nach Wien?",
+  "sha256": "e3207e4612c9ecdbf47426019c69b1035fbb2a204fe3d4327d17e939b9658db1"
+ },
+ "place_tiergarten_klein_poldi": {
+  "text": "Das ist der Tiergarten Schönbrunn. Poldi hat sich versteckt. Findest du die Taube?",
+  "sha256": "595d130196bd4502b57b468b74d78a5eb1bc1eb7ee1798e13c5d95016efff586"
+ },
+ "place_tiergarten_klein_schneekugel": {
+  "text": "Das ist der Tiergarten Schönbrunn. Jemand hat eine Schneekugel verloren. Findest du sie?",
+  "sha256": "45b6c3223a425b644dcf56af2b27a1d1ab06ef5f13c4fc0c270785435b0a1ca8"
+ },
+ "place_tiergarten_pyramide": {
+  "text": "Das ist der Tiergarten Schönbrunn. Was gehört nicht nach Wien?",
+  "sha256": "e3207e4612c9ecdbf47426019c69b1035fbb2a204fe3d4327d17e939b9658db1"
+ },
+ "place_tiergarten_riesenrad": {
+  "text": "Das ist der Tiergarten Schönbrunn. Mach ein Foto vom Riesenrad!",
+  "sha256": "f607a14a8e88319c939821f89d996759e5371fc77a24582a497355de4ede084a"
+ },
+ "place_tiergarten_schoenbrunn": {
+  "text": "Das ist der Tiergarten Schönbrunn. Mach ein Foto vom Schloss Schönbrunn!",
+  "sha256": "a6dade6d9e3ef699a8e174d1db9d96b25351eb2c8ce0fd4d99066c25ac681e96"
+ },
+ "place_tiergarten_stephansdom": {
+  "text": "Das ist der Tiergarten Schönbrunn. Mach ein Foto vom Stephansdom!",
+  "sha256": "537572ad1379b32cc81115005ff72ae2c89d79d1b142240486597fca0beabccb"
+ },
+ "sleep": {
+  "text": "Uff, Bella ist müde. Machen wir eine Pause?",
+  "sha256": "43153b1f0287b89f5037e6ef0b32e7393b9af64a057c02818bf630a9c13c4f58"
+ },
+ "soon_burgenland": {
+  "text": "Burgenland! Da fahren wir bald hin!",
+  "sha256": "91d17f80aa090ec2401190e24588198a4d52599691584507e7a7c5bc11a4cfff"
+ },
+ "soon_kaernten": {
+  "text": "Kärnten! Da fahren wir bald hin!",
+  "sha256": "4e889efe6ae64ad7ebae114b8aa56501339efb898291fdcc0ed4930a16a187e1"
+ },
+ "soon_niederoesterreich": {
+  "text": "Niederösterreich! Da fahren wir bald hin!",
+  "sha256": "4841a2c21769624f8e32b5b788190f5eab27d630a9dcc2ec1e154eac517c7208"
+ },
+ "soon_oberoesterreich": {
+  "text": "Oberösterreich! Da fahren wir bald hin!",
+  "sha256": "6bdcfe8a3ce6c29990b75037a44f00b4fa8d48aed7e8c2f195f5f05f9f52e04b"
+ },
+ "soon_salzburg": {
+  "text": "Salzburg! Da fahren wir bald hin!",
+  "sha256": "6c7589dea6fdf1b18f17983215fc43a2a8fc5d30daae4c345466b7a7bb7e7cb7"
+ },
+ "soon_steiermark": {
+  "text": "Steiermark! Da fahren wir bald hin!",
+  "sha256": "7abe29452e8500ee8fafecb9cdbf52332ee3fe0eb038bef8598e6240d24abf68"
+ },
+ "soon_tirol": {
+  "text": "Tirol! Da fahren wir bald hin!",
+  "sha256": "0f652252c98cd83c9728321293dc86719ddf1607ace5378df09fd9b2573af75d"
+ },
+ "soon_vorarlberg": {
+  "text": "Vorarlberg! Da fahren wir bald hin!",
+  "sha256": "fed4256f24b23b50200fb5356554ee914f16102df66eb1565da0cfa8b6d3f9df"
+ },
+ "stamp": {
+  "text": "Geschafft! Du bekommst einen Stempel in deinen Reisepass.",
+  "sha256": "30a52558717fe86fca07a1f7f551f0a0f80f8d30696ba0a87963355d947f9b87"
+ },
+ "task_eiffelturm": {
+  "text": "Was gehört nicht nach Wien?",
+  "sha256": "4bc300b6185192554166b93ace8f7eb063691283aae57be6a9fb13d2cc6bfa57"
+ },
+ "task_elefant": {
+  "text": "Mach ein Foto vom Elefanten aus dem Tiergarten!",
+  "sha256": "c526bacab126b809bae752edb6abd04254a75084cb0247ca546519f164bde37d"
+ },
+ "task_fiaker": {
+  "text": "Mach ein Foto vom Fiaker!",
+  "sha256": "0645c030b63e5319dd0a2b7eb7334b728de2a072dc30de8f5a469efad8dba0e0"
+ },
+ "task_iglu": {
+  "text": "Was gehört nicht nach Wien?",
+  "sha256": "4bc300b6185192554166b93ace8f7eb063691283aae57be6a9fb13d2cc6bfa57"
+ },
+ "task_klein_poldi": {
+  "text": "Poldi hat sich versteckt. Findest du die Taube?",
+  "sha256": "12fc798c44489b4c277eeec856883449c9cc6ebf6b61db71ff459f6a50c1fc0b"
+ },
+ "task_klein_schneekugel": {
+  "text": "Jemand hat eine Schneekugel verloren. Findest du sie?",
+  "sha256": "25e4fd511fe4a8fe2e17efe3b8a7b46836764eaf79ae18a5676ce627ca001ac5"
+ },
+ "task_pyramide": {
+  "text": "Was gehört nicht nach Wien?",
+  "sha256": "4bc300b6185192554166b93ace8f7eb063691283aae57be6a9fb13d2cc6bfa57"
+ },
+ "task_q_both": {
+  "text": "Ist Wien eine Stadt oder ein Bundesland?",
+  "sha256": "dd0361013ee55ca16b55e616cf6e78757fdd5fcc009bd2f286e654b49ac3f760"
+ },
+ "task_q_capital": {
+  "text": "Wie heißt die Hauptstadt von Österreich?",
+  "sha256": "23452d4038800c9a43be184a0f3ad4398165c59fcff13beaf09098b25909b8ef"
+ },
+ "task_q_people": {
+  "text": "Wie viele Menschen leben in Wien?",
+  "sha256": "9c52701a357e56cdfdd6eeba52a1f046931ed50b3de7fbde9db504aeddbf3909"
+ },
+ "task_riesenrad": {
+  "text": "Mach ein Foto vom Riesenrad!",
+  "sha256": "537635cd001f96e6918a5461cfc6718e1568bcd5dde07a82dccc7ef5e191959f"
+ },
+ "task_schoenbrunn": {
+  "text": "Mach ein Foto vom Schloss Schönbrunn!",
+  "sha256": "29f8a6e5402829f0068b26729ff22280bce3b25dd1741f01dbee38a2032d4e9c"
+ },
+ "task_stephansdom": {
+  "text": "Mach ein Foto vom Stephansdom!",
+  "sha256": "a3888e1c3d31973e932ba2ed1cc0f08fdebb3b82fe2e93b3cff455091e8857a6"
+ },
+ "travel_wien": {
+  "text": "Alle einsteigen! Wir fahren nach Wien!",
+  "sha256": "4a5bfea31dc131393a0dc47935a276c9ef65561b5d329eced81c35478297db82"
+ },
+ "try_again": {
+  "text": "Fast! Versuch es noch einmal.",
+  "sha256": "72d1dfecc8b49495395c7295ed62af4bea20128170629687f7fd6cca4677a079"
+ },
+ "welcome": {
+  "text": "Hallo! Ich bin Bella. Komm, wir reisen durch Österreich! Tippe auf Wien!",
+  "sha256": "d2dfd37c31e0952d121b54c343d8e334503e3916c1bffad0a6800a97b0462aa0"
+ },
+ "welcome_back": {
+  "text": "Schön, dass du wieder da bist! Wohin fahren wir?",
+  "sha256": "87b7d648c3d96d73b05ffb4b901ceaa8c7a570040a9f6a3c36596981f7bbf4dd"
+ }
+}
