@@ -1,0 +1,406 @@
+{
+  "id": "kaernten",
+  "name": "Kärnten",
+  "capital": "Klagenfurt am Wörthersee",
+  "friend": "lindi",
+  "game": "gates",
+  "map_icon": "lindwurm",
+  "facts": [
+    {
+      "id": "lindwurm",
+      "text": "Der Lindwurm ist ein Drache. Sein Denkmal steht mitten in Klagenfurt.",
+      "grade_min": 1,
+      "source": "https://maps.adac.de/poi/lindwurmbrunnen-klagenfurt",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "woerthersee",
+      "text": "Der Wörthersee ist der größte See in Kärnten. Dort fährt ein altes Dampfschiff.",
+      "grade_min": 1,
+      "source": "https://commons.wikimedia.org/wiki/W%C3%B6rthersee",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "affenberg",
+      "text": "Am Affenberg in Landskron leben über 100 Affen. Sie kommen aus Japan.",
+      "grade_min": 1,
+      "source": "https://www.kaernten.at/motorrad/sehenswertes/ausflugsziele-mit-qualitaetszertifikat/affenberg-landskron/",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "kasnudeln",
+      "text": "Kasnudeln sind Teigtaschen aus Kärnten. Innen sind Topfen, Erdäpfel und Kräuter.",
+      "grade_min": 1,
+      "source": "https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/speisen/ktn_kasnudeln.html",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "reindling",
+      "text": "Der Reindling ist ein süßer Kuchen mit Zimt und Rosinen. In Kärnten isst man ihn zu Ostern.",
+      "grade_min": 1,
+      "source": "https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/backerzeugnisse/ktn_reinling.html",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "glockner",
+      "text": "Der Großglockner ist der höchste Berg in Österreich. Er ist 3.798 Meter hoch.",
+      "grade_min": 1,
+      "source": "https://austria-forum.org/af/AustriaWiki/Gro%C3%9Fglockner",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "pyramidenkogel",
+      "text": "Der Turm am Pyramidenkogel ist aus Holz und 100 Meter hoch. Man kann hinunterrutschen!",
+      "grade_min": 1,
+      "source": "https://www.news.at/a/pyramidenkogel-kaernten",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "adlerarena",
+      "text": "Auf der Burg Landskron kann man Adler und Falken fliegen sehen.",
+      "grade_min": 1,
+      "source": "https://www.kaernten.at/motorrad/sehenswertes/freizeit-sport-abenteuer/adler-arena-burg-landskron/",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "tropfsteine",
+      "text": "In der Höhle von Griffen gibt es Tropfsteine in vielen bunten Farben.",
+      "grade_min": 1,
+      "source": "https://www.kaernten.at/motorrad/sehenswertes/naturerlebnisse/tropfsteinhoehle-griffen/",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "minimundus",
+      "text": "In Minimundus stehen berühmte Häuser aus der ganzen Welt, aber ganz klein.",
+      "grade_min": 1,
+      "source": "https://austria-forum.org/af/AustriaWiki/Minimundus",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "hochosterwitz",
+      "text": "Der Weg zur Burg Hochosterwitz führt durch 14 Tore.",
+      "grade_min": 2,
+      "source": "https://austria-forum.org/af/AustriaWiki/Burg_Hochosterwitz",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "schluessel",
+      "text": "Dieser goldene Schlüssel ist für alle, die 14 Tore geöffnet haben. So viele hat die Burg Hochosterwitz!",
+      "grade_min": 1,
+      "source": "https://austria-forum.org/af/AustriaWiki/Burg_Hochosterwitz",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "klagenfurt",
+      "text": "Die Hauptstadt von Kärnten heißt Klagenfurt am Wörthersee.",
+      "grade_min": 2,
+      "source": "https://austria-forum.org/af/AustriaWiki/K%C3%A4rnten",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "drau",
+      "text": "Der größte Fluss in Kärnten heißt Drau.",
+      "grade_min": 3,
+      "source": "https://austria-forum.org/af/AustriaWiki/K%C3%A4rnten",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "ktn_nachbarn",
+      "text": "Kärnten liegt ganz im Süden von Österreich. Daneben sind Italien und Slowenien.",
+      "grade_min": 3,
+      "source": "https://austria-forum.org/af/AustriaWiki/K%C3%A4rnten",
+      "verified": "2026-12-27"
+    }
+  ],
+  "things": [
+    {
+      "id": "ding_lindwurm",
+      "name": "Lindwurm",
+      "kind": "tier",
+      "fact": "lindwurm",
+      "art": "lindwurm"
+    },
+    {
+      "id": "ding_schiff",
+      "name": "Dampfschiff",
+      "kind": "bau",
+      "fact": "woerthersee",
+      "art": "schiff"
+    },
+    {
+      "id": "ding_affe",
+      "name": "Affe",
+      "kind": "tier",
+      "fact": "affenberg",
+      "art": "affe"
+    },
+    {
+      "id": "ding_kasnudeln",
+      "name": "Kasnudeln",
+      "kind": "essen",
+      "fact": "kasnudeln",
+      "art": "kasnudeln"
+    },
+    {
+      "id": "ding_reindling",
+      "name": "Reindling",
+      "kind": "essen",
+      "fact": "reindling",
+      "art": "reindling"
+    },
+    {
+      "id": "ding_glockner",
+      "name": "Großglockner",
+      "kind": "natur",
+      "fact": "glockner",
+      "art": "grossglockner"
+    },
+    {
+      "id": "ding_turm",
+      "name": "Aussichtsturm",
+      "kind": "bau",
+      "fact": "pyramidenkogel",
+      "art": "aussichtsturm"
+    },
+    {
+      "id": "ding_adler",
+      "name": "Adler",
+      "kind": "tier",
+      "fact": "adlerarena",
+      "art": "adler"
+    },
+    {
+      "id": "ding_tropfsteine",
+      "name": "Tropfsteine",
+      "kind": "natur",
+      "fact": "tropfsteine",
+      "art": "tropfstein"
+    },
+    {
+      "id": "ding_minimundus",
+      "name": "Minimundus",
+      "kind": "bau",
+      "fact": "minimundus",
+      "art": "minimundus"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_klagenfurt",
+      "fact": "klagenfurt",
+      "level_min": 2,
+      "prompt": "Wie heißt die Hauptstadt von Kärnten?",
+      "options": [
+        "Klagenfurt",
+        "Villach",
+        "Graz"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_woerthersee",
+      "fact": "woerthersee",
+      "level_min": 2,
+      "prompt": "Wie heißt der größte See in Kärnten?",
+      "options": [
+        "Wörthersee",
+        "Bodensee",
+        "Neusiedler See"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_lindwurm",
+      "fact": "lindwurm",
+      "level_min": 2,
+      "prompt": "Was ist ein Lindwurm?",
+      "options": [
+        "Ein Drache",
+        "Ein Regenwurm",
+        "Eine Schlange"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_kasnudeln",
+      "fact": "kasnudeln",
+      "level_min": 2,
+      "prompt": "Was ist in Kärntner Kasnudeln?",
+      "options": [
+        "Topfen und Erdäpfel",
+        "Schokolade",
+        "Fisch"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_affen",
+      "fact": "affenberg",
+      "level_min": 2,
+      "prompt": "Woher kommen die Affen vom Affenberg?",
+      "options": [
+        "Aus Japan",
+        "Aus Wien",
+        "Vom Nordpol"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_reindling",
+      "fact": "reindling",
+      "level_min": 2,
+      "prompt": "Was ist ein Reindling?",
+      "options": [
+        "Ein süßer Kuchen",
+        "Ein kleiner Fluss",
+        "Ein Hut"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_glockner",
+      "fact": "glockner",
+      "level_min": 2,
+      "prompt": "Wie heißt der höchste Berg in Österreich?",
+      "options": [
+        "Großglockner",
+        "Schneeberg",
+        "Kahlenberg"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_tore",
+      "fact": "hochosterwitz",
+      "level_min": 3,
+      "prompt": "Durch wie viele Tore geht man zur Burg Hochosterwitz?",
+      "options": [
+        "14",
+        "2",
+        "50"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_nachbarn",
+      "fact": "ktn_nachbarn",
+      "level_min": 3,
+      "prompt": "Welches Land liegt neben Kärnten?",
+      "options": [
+        "Slowenien",
+        "Schweiz",
+        "Ungarn"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_drau",
+      "fact": "drau",
+      "level_min": 3,
+      "prompt": "Wie heißt der größte Fluss in Kärnten?",
+      "options": [
+        "Drau",
+        "Donau",
+        "Salzach"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_minimundus",
+      "fact": "minimundus",
+      "level_min": 3,
+      "prompt": "Was sieht man in Minimundus?",
+      "options": [
+        "Ganz kleine Häuser",
+        "Ganz große Tiere",
+        "Viele Fische"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_turm",
+      "fact": "pyramidenkogel",
+      "level_min": 3,
+      "prompt": "Woraus ist der Turm am Pyramidenkogel?",
+      "options": [
+        "Aus Holz",
+        "Aus Glas",
+        "Aus Schokolade"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_griffen",
+      "fact": "tropfsteine",
+      "level_min": 3,
+      "prompt": "Was gibt es in der Höhle von Griffen?",
+      "options": [
+        "Bunte Tropfsteine",
+        "Einen Drachen",
+        "Ein Riesenrad"
+      ],
+      "answer": 0
+    }
+  ],
+  "puzzles": {
+    "pairs": "Finde immer zwei gleiche Bilder!",
+    "shadow": "Welches Bild passt zu diesem Schatten?",
+    "row": "Schau die Reihe genau an. Was kommt als Nächstes?"
+  },
+  "stickers": [
+    {
+      "id": "sticker_lindwurm",
+      "art": "lindwurm",
+      "fact": "lindwurm",
+      "name": "Lindwurm"
+    },
+    {
+      "id": "sticker_schiff",
+      "art": "schiff",
+      "fact": "woerthersee",
+      "name": "Dampfschiff"
+    },
+    {
+      "id": "sticker_reindling",
+      "art": "reindling",
+      "fact": "reindling",
+      "name": "Reindling"
+    },
+    {
+      "id": "sticker_schluessel",
+      "art": "schluessel",
+      "fact": "schluessel",
+      "name": "Goldener Schlüssel",
+      "bonus": true
+    }
+  ],
+  "lines": {
+    "arrival": "Griaß di! Willkommen in Kärnten!",
+    "friend": "Das ist Lindi. Sie ist ein kleiner Lindwurm, das ist ein Drache.",
+    "goal": "Lindi hat den Stempel für Omas Reisepass. Aber sie wohnt oben auf der Burg, hinter 14 Toren!",
+    "intro": "Jedes Tor geht auf, wenn wir ein Rätsel lösen. Heute öffnen wir die ersten Tore.",
+    "friend_again": "Lindi freut sich! Sie hat neue Rätsel für die nächsten Tore.",
+    "friend_restart": "Lindi hat alle Tore wieder zugemacht. Öffnen wir sie noch einmal?",
+    "treasure": "Hurra! Alle 14 Tore sind offen! Lindi schenkt dir den goldenen Schlüssel der Burg.",
+    "stamp": "Geschafft! Lindi drückt den Stempel von Kärnten in Omas Reisepass. Oma freut sich!",
+    "stamp_again": "Geschafft! Lindi sagt Danke. Du bist richtig gut im Rätseln!"
+  },
+  "scene": "scene_hochosterwitz",
+  "start": [1262, 1190],
+  "gates": [
+    [1400, 1150],
+    [1565, 1085],
+    [1400, 1022],
+    [1190, 988],
+    [1020, 928],
+    [870, 868],
+    [1030, 812],
+    [1240, 788],
+    [1428, 742],
+    [1290, 694],
+    [1140, 660],
+    [1022, 618],
+    [1210, 577],
+    [1380, 532]
+  ]
+}

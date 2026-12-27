@@ -17,6 +17,7 @@ func _ready() -> void:
 	_adaptivity()
 	_tasks()
 	_concert()
+	_gates()
 	_save()
 	_map()
 	_objects()
@@ -137,6 +138,56 @@ func _concert() -> void:
 		check(ConcertGame.by_pitch(ConcertGame.melody_notes(melody)).size() <= ConcertGame.COLORS.size(), "enough colours for " + melody.id)
 
 
+func _gates() -> void:
+	var land: Dictionary = Content.laender.kaernten
+	var rng := RandomNumberGenerator.new()
+	for level in [1, 2, 3]:
+		for s in 40:
+			rng.seed = s
+			Save.reset_progress()
+			var last: Array = []
+			for visit in 4:
+				var tasks := Tasks.build(land, level, [], Save.data.seen, rng)
+				check(tasks.size() == 3 + Tasks.QUESTION_COUNT[level], "level %d: number of gates in one visit" % level)
+				var about: Array = []
+				for t in tasks:
+					about.append(t.thing.id if t.has("thing") else t.id)
+					Save.mark_seen(about.back())
+					if t.id == "pairs":
+						check(t.things.size() == Tasks.PAIRS[level] and _distinct(t.things), "level %d: pairs" % level)
+					elif t.has("options"):
+						check(t.options.size() == Tasks.OPTIONS[level] and _distinct(t.options) and t.thing in t.options, "level %d: options of %s" % [level, t.id])
+					if t.id == "row":
+						var n: int = t.pattern.length()
+						check(t.row.size() > n and t.row.size() <= 7, "a full pattern is shown")
+						check((t.row + [t.thing])[t.row.size() - n] == t.thing, "the row goes on as it began")
+				check(not about.any(func(id): return id in last), "level %d visit %d repeats nothing from the visit before" % [level, visit])
+				last = about
+	var controls := [Rect2(300, 1000, 910, 180), Rect2(20, 860, 290, 330), Rect2(24, 24, 144, 144)]
+	for p: Array in land.gates + [land.start]:
+		var door := Rect2(p[0] - 40, p[1] - 105, 80, 105)
+		check(Rect2(0, 0, 1920, 1200).encloses(door) and not controls.any(func(c): return c.intersects(door)), "gate at %s can be seen" % [p])
+	# After the last gate everything starts again, and never more gates are opened than there are.
+	for open in [0, 12, 13, 14]:
+		Save.reset_progress()
+		Save.data.gates = open
+		var game := GateGame.new("kaernten")
+		game.tasks = Tasks.build(land, 3, [], [], rng)
+		game._build_world()
+		check(Save.data.gates + game.tasks.size() <= 14 and game.tasks.size() == mini(5, 14 - open % 14), "%d gates are open, %d to do" % [open, game.tasks.size()])
+		check(game._again == (open == 14), "starts again only after the last gate")
+		game.bubble.free()
+		game.free()
+	Save.reset_progress()
+
+
+func _distinct(things: Array) -> bool:
+	var ids := {}
+	for t in things:
+		ids[t.id] = true
+	return ids.size() == things.size()
+
+
 func _save() -> void:
 	Save.data.level = 2
 	Save.data.stamps = ["wien"]
@@ -152,9 +203,11 @@ func _save() -> void:
 	Save.load_game()
 	check(Save.data.level == 1 and Save.data.stamps.is_empty(), "broken save starts fresh")
 	Save.data.stamps.append("wien")
+	Save.data.story = true
+	Save.data.gates = 5
 	Save.reset_progress()
 	Save.reset_progress()
-	check(Save.data.stamps.is_empty() and Save.DEFAULTS.stamps.is_empty(), "reset clears progress")
+	check(Save.data.stamps.is_empty() and Save.DEFAULTS.stamps.is_empty() and not Save.data.story and Save.data.gates == 0, "a new start clears everything, even the story")
 
 
 func _map() -> void:
@@ -170,6 +223,8 @@ func _map() -> void:
 	check(MapScreen.greeting() == "next_salzburg", "then Salzburg")
 	Save.data.stamps = ["salzburg"]
 	check(MapScreen.greeting() == "next_wien", "or Wien")
+	Save.data.stamps = ["salzburg", "wien"]
+	check(MapScreen.greeting() == "next_kaernten", "then Kärnten")
 	Save.data.stamps = Content.common.playable.duplicate()
 	check(MapScreen.greeting() == "welcome_back", "all stamps are there")
 	Save.reset_progress()
@@ -179,7 +234,8 @@ func _map() -> void:
 
 func _objects() -> void:
 	for id: String in Content.common.playable:
-		_objects_in(Content.laender[id])
+		if Content.laender[id].has("places"):
+			_objects_in(Content.laender[id])
 
 
 func _objects_in(land: Dictionary) -> void:
@@ -220,17 +276,17 @@ func _texts() -> void:
 func _texts_in(land: Dictionary) -> void:
 	var bubble := Bubble.new()
 	add_child(bubble)
-	var texts: Array = [land.odd_prompt] + land.places.map(func(p): return p.line) + land.lines.values() + land.get("tunes", []).map(func(t): return t.prompt) + land.get("melodies", []).map(func(m): return m.text)
-	for x: Dictionary in land.objects + land.small_objects + land.questions:
+	var texts: Array = [land.get("odd_prompt", "")] + land.get("puzzles", {}).values() + land.get("places", []).map(func(p): return p.line) + land.lines.values() + land.get("tunes", []).map(func(t): return t.prompt) + land.get("melodies", []).map(func(m): return m.text)
+	for x: Dictionary in land.get("objects", []) + land.get("small_objects", []) + land.questions:
 		texts.append(x.prompt)
-	for x: Dictionary in land.facts + land.objects + land.small_objects + land.get("tunes", []):
+	for x: Dictionary in land.facts + land.get("objects", []) + land.get("small_objects", []) + land.get("tunes", []):
 		if x.has("text"):
 			texts.append("%s %s" % [Content.line("found"), x.text])
 	for text: String in texts:
 		bubble._show_text(text)
 		var font_size: int = bubble._text.get_theme_font_size("font_size")
 		check(UI.text_height(bubble._text) <= bubble._text.size.y and font_size >= 30, "bubble fits at size %d: %s" % [font_size, text])
-	for line: String in ["first_stamp", "next_wien", "next_salzburg", "welcome_back", "passport", "hint_bell"]:
+	for line: String in ["first_stamp", "next_wien", "next_salzburg", "next_kaernten", "hint_pair", "welcome_back", "passport", "hint_bell"]:
 		bubble._show_text(Content.line(line))
 		check(UI.text_height(bubble._text) <= bubble._text.size.y, "bubble fits: " + line)
 	bubble.free()

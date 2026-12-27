@@ -22,6 +22,8 @@ func _ready() -> void:
 	DirAccess.remove_absolute(Save.path)
 	Save.load_game()
 	Save.data.level = level
+	if land == "kaernten" and level == 3:
+		Save.data.gates = 10  # One visit before the end.
 	# Draw only the captured frames. Needs --fixed-fps 60; remove if the game gets GPU particles.
 	RenderingServer.render_loop_enabled = false
 	main = load("res://scenes/main.tscn").instantiate()
@@ -101,8 +103,16 @@ func _run() -> void:
 	await wait(1.2)
 	await shot("03_train")
 	await wait(3)
-	expect(main.screen is FotoSafari, "tapping the place starts the game")
-	var game: FotoSafari = main.screen
+	expect(main.screen is MinigameBase, "tapping the place starts the game")
+	if main.screen is GateGame:
+		await _play_gates(main.screen)
+	else:
+		await _play_places(main.screen)
+	await _after_round()
+
+
+## Wien and Salzburg: walk through the places.
+func _play_places(game: FotoSafari) -> void:
 	await wait(Sound.duration(game.land.lines.arrival))
 	expect(Sound.last_id == "friend_" + land, "the friend is introduced")
 	await shot("04_friend")
@@ -152,6 +162,10 @@ func _run() -> void:
 			await wait(0.2)
 		await wait(Sound.duration(Sound.last_text) + 1)
 		await shot("7_concert")
+
+
+## Stamp, sticker, map, settings, second visit and break.
+func _after_round() -> void:
 	while not main.screen is PassportScreen:
 		await wait(0.5)
 	await wait(1.5)
@@ -169,23 +183,20 @@ func _run() -> void:
 	await shot("23_map_done")
 	await tap_control(find_button(main.screen, "gear"))
 	await wait(0.5)
-	await shot("30_gate")
 	var s: SettingsScreen = main.screen
-	for digit in str(s._a * s._b):
-		await tap_control(find_button(s, digit))
-	await wait(0.3)
 	await shot("31_settings")
-	for page in ["Mein Bundesland", "Über das Spiel", "Fortschritt löschen"]:
+	for page in ["Mein Bundesland", "Über das Spiel", "Von vorne beginnen"]:
 		await tap_control(find_button(s, page))
 		await wait(0.3)
 		await shot("32_" + page.left(4))
 		s._show_settings()
 		await wait(0.2)
 	# A second visit greets shortly, gives no second stamp, and says so.
+	var hello := "friend_restart_" if Save.data.gates == GateGame.GATES else "friend_again_"
 	main.play(land)
-	game = main.screen
+	var game: MinigameBase = main.screen
 	await wait(Sound.duration(game.land.lines.arrival) + 1)
-	expect(Sound.last_id == "friend_again_" + land, "short hello on the second visit")
+	expect(Sound.last_id == hello + land, "short hello on the second visit")
 	await shot("35_again")
 	main.show_passport(land, false, "")
 	await wait(1)
@@ -204,6 +215,14 @@ func _run() -> void:
 	main._go(SleepScreen.new())
 	await wait(0.5)
 	await shot("40_sleep")
+	# Starting again clears everything and tells the story once more.
+	main.show_settings()
+	await wait(0.3)
+	await tap_control(find_button(main.screen, "Von vorne beginnen"))
+	await wait(0.3)
+	await tap_control(find_button(main.screen, "Ja, von vorne"))
+	await wait(1)
+	expect(main.screen is StoryScreen and Save.data.stamps.is_empty() and Save.data.stickers.is_empty(), "a new start begins with the story")
 	DirAccess.remove_absolute(Save.path)
 	print("playthrough %s level %d done, %d problems" % [land, level, problems])
 	get_tree().quit(1 if problems else 0)
@@ -226,6 +245,75 @@ func _read_story() -> void:
 			await wait(0.3)
 		await tap_control(story._next)
 	expect(main.screen is MapScreen, "the story leads to the map")
+
+
+## Kärnten: solve every puzzle, the first one with mistakes. Starts at gate 12 on level 3 to see the end.
+func _play_gates(game: GateGame) -> void:
+	await wait(Sound.duration(game.land.lines.arrival))
+	expect(Sound.last_id == "friend_" + land, "the friend is introduced")
+	await shot("04_friend")
+	var before: int = Save.data.gates
+	for n in game.tasks.size():
+		if not game.accepting:
+			await game.task_ready
+		await wait(0.8)
+		var task := game.current()
+		await shot("1%d_%s" % [n, task.id])
+		if task.type == "choice":
+			for b in game.choice_buttons():
+				if b.get_meta("option") == int(task.question.answer):
+					await tap_control(b)
+					break
+		elif task.id == "pairs":
+			await _find_pairs(game, n == 0)
+		else:
+			var wrong: Array = game._options.filter(func(c): return c.thing.id != task.thing.id)
+			for i in (2 if n == 0 else 1):
+				await tap_control(wrong.filter(func(c): return not c.disabled)[0])
+				await wait(0.3)
+			expect(wrong.any(func(c): return c.disabled) and game.current() == task and game.accepting, "a wrong picture keeps the puzzle open")
+			if n == 0:
+				expect(Sound.last_id == "hint_choice", "help after two mistakes")
+			for c in game._options:
+				if c.thing.id == task.thing.id:
+					await tap_control(c)
+					break
+		await wait(0.7)
+		expect(not game.accepting, "puzzle %s was solved" % task.id)
+		await shot("1%d_done" % n)
+	while Save.data.gates < before + game.tasks.size():
+		await wait(0.1)
+	await wait(0.4)
+	await shot("60_gates")
+	if Save.data.gates == GateGame.GATES:
+		await wait(3)
+		expect("sticker_schluessel" in Save.data.stickers, "the last gate brings the golden key")
+		await shot("61_treasure")
+
+
+func _find_pairs(game: GateGame, miss: bool) -> void:
+	if miss:
+		var a: GateGame.Card = game._cards[0]
+		var b: GateGame.Card = game._cards.filter(func(c): return c.thing.id != a.thing.id)[0]
+		for i in game.current().things.size() * 2:
+			for c in [a, b]:
+				await tap_control(c)
+				await wait(0.3)
+			await wait(1.9)
+			expect(not a.face_up and not b.face_up, "different cards turn back")
+		expect(Sound.last_id == "hint_pair", "help after a long search")
+	for c in game._cards.duplicate():
+		if c.face_up:
+			continue
+		await tap_control(c)
+		await wait(0.3)
+		if miss:
+			expect(game._partner(c).glow, "the partner glows")
+			await shot("6_pair_help")
+			miss = false
+		await tap_control(game._partner(c))
+		await wait(0.4)
+	await wait(0.6)
 
 
 ## Listen, then ring the bells. With `miss` first two wrong bells, which must bring the glowing help.
