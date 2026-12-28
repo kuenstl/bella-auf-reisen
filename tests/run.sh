@@ -10,7 +10,7 @@ if grep -E "SCRIPT ERROR" -A1 "$OUT/import.log"; then exit 1; fi
 timeout 60 "$GODOT" --headless --path . res://tests/unit.tscn > "$OUT/unit.log" 2>&1 || failed=1
 grep -E "FAIL|checks|SCRIPT ERROR" -A1 "$OUT/unit.log"
 grep -q " 0 failed" "$OUT/unit.log" || { echo "unit checks FAILED"; failed=1; }
-for land in wien salzburg kaernten; do
+for land in ${LANDS:-wien steiermark kaernten salzburg}; do
 	for level in 1 2 3; do
 		timeout 240 xvfb-run -a -s "-screen 0 1920x1200x24" "$GODOT" --path . --audio-driver Dummy --resolution 1920x1200 \
 			--fixed-fps 60 res://tests/playthrough.tscn -- land=$land level=$level out="$OUT" > "$OUT/$land$level.log" 2>&1 &

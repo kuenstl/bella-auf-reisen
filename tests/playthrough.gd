@@ -111,7 +111,9 @@ func _run() -> void:
 		await wait(0.2)
 	expect(Save.data.at == land, "Bella remembers where she is")
 	expect(main.screen is MinigameBase, "tapping the place starts the game")
-	if main.screen is GateGame:
+	if main.screen is ClockGame:
+		await _play_clock(main.screen)
+	elif main.screen is GateGame:
 		await _play_gates(main.screen)
 	else:
 		await _play_places(main.screen)
@@ -191,7 +193,7 @@ func _after_round() -> void:
 	await tap_control(find_button(main.screen, "home"))
 	await wait(1)
 	expect(main.screen is MapScreen, "back on the map")
-	expect(Sound.last_id == ("next_kaernten" if land == "wien" else "next_wien"), "Bella names the next stamp")
+	expect(Sound.last_id == ("next_steiermark" if land == "wien" else "next_wien"), "Bella names the next stamp")
 	expect(MapScreen.here() == land, "the train waits where Bella is")
 	await shot("23_map_done")
 	await tap_control(find_button(main.screen, "gear"))
@@ -304,6 +306,74 @@ func _play_gates(game: GateGame) -> void:
 		await wait(3)
 		expect("sticker_schluessel" in Save.data.stickers, "the last gate brings the golden key")
 		await shot("61_treasure")
+
+
+## Steiermark: turn the hands by dragging, the first time with two mistakes.
+func _play_clock(game: ClockGame) -> void:
+	await wait(Sound.duration(game.land.lines.arrival))
+	expect(Sound.last_id == "friend_" + land, "the friend is introduced")
+	await shot("04_friend")
+	for n in game.tasks.size():
+		if not game.accepting:
+			await game.task_ready
+		await wait(0.8)
+		var task := game.current()
+		await shot("1%d_%s" % [n, task.id])
+		if task.type == "choice":
+			for b in game.choice_buttons():
+				if b.get_meta("option") == int(task.question.answer):
+					await tap_control(b)
+					break
+		else:
+			var clock := game._clock
+			if n == 0:
+				for i in 2:
+					await tap_control(game._confirm)
+					await wait(0.4)
+					expect(game.current() == task and game.accepting, "a wrong time keeps the task open")
+				expect(Sound.last_id == "hint_clock" and clock.help == task.time, "the right place glows after two mistakes")
+				await shot("6_clock_hint")
+			await _turn(clock, clock.tip(ClockFace.hour_angle(clock.hour, clock.minute), false), clock.tip(ClockFace.hour_angle(task.time[0], 0), false))
+			if clock.step < 60:
+				await _turn(clock, clock.tip(ClockFace.minute_angle(clock.minute), true), clock.tip(ClockFace.minute_angle(task.time[1]), true))
+			await wait(0.3)
+			expect(clock.shows(task.time), "%s: the clock shows %s" % [task.id, ClockFace.words(clock.hour, clock.minute)])
+			expect(not clock.get_children().any(func(c): return c is Feedback.Badge), "the cross is gone after turning")
+			await shot("6_set_%d" % n)
+			await tap_control(game._confirm)
+			while game._panel:  # The bell strikes.
+				await wait(0.2)
+		await wait(0.6)
+		expect(not game.accepting, "%s was solved" % task.id)
+		await shot("1%d_done" % n)
+	while Sound.last_id != "surprise_" + land:
+		await wait(0.2)
+	await wait(4.5)
+	await shot("61_surprise")
+
+
+func _turn(clock: ClockFace, from: Vector2, to: Vector2) -> void:
+	var center := clock.size / 2
+	var to_screen := clock.get_global_transform()
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = to_screen * from
+	press.global_position = press.position
+	get_viewport().push_input(press, true)
+	for i in range(1, 11):
+		await get_tree().process_frame
+		var move := InputEventMouseMotion.new()
+		move.button_mask = MOUSE_BUTTON_MASK_LEFT
+		move.position = to_screen * (center + Vector2.from_angle(lerp_angle((from - center).angle(), (to - center).angle(), i / 10.0)) * (to - center).length())
+		move.global_position = move.position
+		get_viewport().push_input(move, true)
+	var release := press.duplicate()
+	release.pressed = false
+	release.position = to_screen * to
+	release.global_position = release.position
+	get_viewport().push_input(release, true)
+	await get_tree().process_frame
 
 
 func _find_pairs(game: GateGame, miss: bool) -> void:

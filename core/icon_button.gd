@@ -75,5 +75,7 @@ func _draw() -> void:
 			draw_colored_polygon(PackedVector2Array([Vector2(-36, 0), Vector2(0, -34), Vector2(0, -14), Vector2(34, -14), Vector2(34, 14), Vector2(0, 14), Vector2(0, 34)]), w)
 		"right":
 			draw_colored_polygon(PackedVector2Array([Vector2(36, 0), Vector2(0, -34), Vector2(0, -14), Vector2(-34, -14), Vector2(-34, 14), Vector2(0, 14), Vector2(0, 34)]), w)
+		"check":
+			draw_polyline(PackedVector2Array([Vector2(-30, 2), Vector2(-9, 24), Vector2(31, -24)]), w, 15, true)
 		"play":
 			draw_colored_polygon(PackedVector2Array([Vector2(-18, -30), Vector2(34, 0), Vector2(-18, 30)]), w)

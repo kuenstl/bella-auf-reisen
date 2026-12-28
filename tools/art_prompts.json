@@ -473,6 +473,103 @@
         "pick:tor_zu"
       ],
       "prompt": "Exactly the same castle gate tower as in the attached picture: same size, same position, same walls, windows and roof. Only one thing is different: both wooden doors are now wide open and folded back to the inside left and right, and through the open round arch one looks into warm bright golden sunlight. No path, no ground, no plants, no people, no animals, no lettering."
+    },
+    "scene_graz": {
+      "kind": "scene",
+      "aspect": "16:9",
+      "refs": [
+        "pick:wien_scene"
+      ],
+      "prompt": "Use the attached picture only for painting style and colours. Wide panorama of the old town of Graz in Austria on a sunny day, seen from eye level at the edge of a large paved square: in the background right of the centre the wooded Schlossberg hill rises above the red tiled roofs, and on it stands the famous Uhrturm clock tower: square white tower with a wide wooden gallery with a steep dark brown hipped roof and large round clock faces. On both sides old town houses in pastel colours with red roofs. Clear sky above the tower. The lower third is calm, open, empty paving stones without any objects, because pictures are placed there later. A few very small friendly people far away. No cats, no birds, no market stalls, no trams, no lettering."
+    },
+    "uhrturm": {
+      "kind": "sprite",
+      "aspect": "3:4",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. The Uhrturm clock tower of Graz, architecturally faithful: one square whitewashed medieval tower, in its upper part a wide covered dark wooden gallery running all around, above it a steep dark brown hipped shingle roof with a small bell turret on top, on each visible side one very large round clock face with golden hands and golden roman numerals painted on the white wall. No hill, no trees."
+    },
+    "uhu": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One friendly young eagle owl (Uhu) with big orange eyes, feather ears, fluffy brown speckled feathers, standing upright, wearing a small golden pocket watch on a chain around its neck. The watch face is blank."
+    },
+    "markt": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One farmers' market stall with a red and white striped awning and wooden crates full of apples, pumpkins, salad, carrots and tomatoes. No people, no lettering, no price tags. Everything green on the vegetables is a dark olive green.",
+      "keep_green": true
+    },
+    "glockenspiel": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. Two painted wooden carillon figures from Graz standing side by side on a small round wooden turntable: a woman in a traditional dirndl with an apron and a man in lederhosen, jacket and hat holding up a small wine glass, both dancing. Clearly made of carved wood. Above them hangs one small golden bell from a wooden arch."
+    },
+    "schlossbergbahn": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One modern red funicular railway car with large windows and a glass roof, with stepped compartments, standing on a steep piece of rail track rising to the right. No people, no lettering, no numbers."
+    },
+    "rutsche": {
+      "kind": "sprite",
+      "aspect": "3:4",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One very long shiny silver tube slide that winds down in several spiral turns around a steel frame, with windows in the tube; at the lower end a laughing child slides out sitting on a mat."
+    },
+    "kaeferbohnen": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One bowl of Styrian Kaeferbohnen salad: large shiny purple-and-white speckled runner beans with onion rings, dark green pumpkin seed oil shining on top, in a cream-coloured ceramic bowl. The oil is very dark green, almost black."
+    },
+    "kernoel": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One slim glass bottle filled with very dark, almost black pumpkin seed oil with a cork, next to one large orange-yellow striped oil pumpkin cut open so that its dark olive seeds can be seen. No label, no lettering."
+    },
+    "kunsthaus": {
+      "kind": "sprite",
+      "aspect": "4:3",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. The Kunsthaus Graz: one large shiny dark blue bubble-shaped modern building like a friendly blue whale, with a smooth skin of acrylic panels and many short snout-like nozzles sticking up from its back, standing on a glass ground floor. No other houses, no people, no lettering."
+    },
+    "erzberg": {
+      "kind": "sprite",
+      "aspect": "4:3",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. The Styrian Erzberg: one single mountain shaped like a huge step pyramid with many regular horizontal terraces in rust-red and brown stone, with one tiny yellow giant dump truck on a terrace. No trees."
+    },
+    "apfel": {
+      "kind": "sprite",
+      "aspect": "1:1",
+      "refs": [
+        "pick:bella_idle"
+      ],
+      "prompt": "Use the attached illustration only for painting style; do not show the cat. One small wooden crate full of shiny red and yellow apples, one apple with a single dark leaf lying in front of it. No lettering."
     }
   }
 }

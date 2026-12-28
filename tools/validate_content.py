@@ -42,7 +42,7 @@ for land_id in common["playable"]:
     for kind, items in {"fact": facts, "task": ids[:len(ids) - len(land["stickers"])], "sticker": [s["id"] for s in land["stickers"]]}.items():
         for i in items:
             check(used.setdefault((kind, i), land_id) == land_id, f"{land_id}: {kind} {i} is also used in {used.get((kind, i))}")
-    check(land["game"] in ("safari", "concert", "gates"), f"{land_id}: unknown game")
+    check(land["game"] in ("safari", "concert", "gates", "clock"), f"{land_id}: unknown game")
     image(land["map_icon"])
     image(land["friend"])
     for melody in get("melodies"):
@@ -60,6 +60,20 @@ for land_id in common["playable"]:
         for line in ["friend_restart", "treasure"]:
             check(land["lines"].get(line), f"{land_id}: line {line} is missing")
         continue
+    if land["game"] == "clock":
+        check(len(get("things")) >= 8, f"{land_id}: needs at least 8 things")
+        check(len(get("spots")) >= 4, f"{land_id}: needs a spot for every time of a round")
+        check((ROOT / f"assets/images/{land['scene']}.webp").exists(), f"scene {land['scene']} is missing")
+        check(land["lines"].get("surprise"), f"{land_id}: line surprise is missing")
+        for t in get("things"):
+            for kind, minutes in {"full": (0,), "half": (0, 30), "quarter": (15, 45), "riddle": (0, 15, 30, 45)}.items():
+                hour, minute = t[kind]["time"]
+                check(1 <= hour <= 12 and minute in minutes, f"{t['id']}/{kind}: impossible time")
+                if kind == "riddle":
+                    check(t[kind].get("board"), f"{t['id']}: the riddle needs a board")
+                else:
+                    check(make_voices.clock_words(hour, minute) in t[kind]["prompt"], f"{t['id']}/{kind}: the prompt names another time")
+        continue
     places = {p["id"] for p in land["places"]}
     check(land["start_place"] in places, f"{land_id}: unknown start place")
     for o in land["objects"]:
@@ -75,6 +89,10 @@ for name in ["tap", "shutter", "success", "try_again", "stamp", "fanfare", "bell
 for name in make_voices.outdated():
     check(False, f"recording {name}.ogg says an old text: run tools/make_voices.py, or with --clean to delete it")
 silent = [name for name in make_voices.lines() if not (make_voices.OUT / f"{name}.ogg").exists()]
+
+# Full-screen pictures are packed with high-quality compression, otherwise the APK grows by 6 MB each.
+for path in sorted((ROOT / "assets/images").glob("*scene*.webp.import")) + [ROOT / "assets/images/map_background.webp.import"]:
+    check("compress/mode=1" in path.read_text(), f"{path.name}: set compress/mode=1 and compress/lossy_quality=0.92")
 
 # Private things must never be committed.
 tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
