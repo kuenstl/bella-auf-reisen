@@ -90,6 +90,10 @@ for name in make_voices.outdated():
     check(False, f"recording {name}.ogg says an old text: run tools/make_voices.py, or with --clean to delete it")
 silent = [name for name in make_voices.lines() if not (make_voices.OUT / f"{name}.ogg").exists()]
 
+# Full-screen pictures are packed with high-quality compression, otherwise the APK grows by 6 MB each.
+for path in sorted((ROOT / "assets/images").glob("*scene*.webp.import")) + [ROOT / "assets/images/map_background.webp.import"]:
+    check("compress/mode=1" in path.read_text(), f"{path.name}: set compress/mode=1 and compress/lossy_quality=0.92")
+
 # Private things must never be committed.
 tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
 for path in tracked:

@@ -35,7 +35,7 @@ The build needs two repository secrets: `BELLA_KEYSTORE_BASE64` (the keystore as
 For a new version, raise `version/code` and `version/name` in `export_presets.cfg` and `config/version` in `project.godot`.
 
 ## Replacing pictures and voices
-- All pictures for Wien, Steiermark, Salzburg and Kärnten are final. An image is used as soon as `assets/images/<id>.webp` exists. Until then `core/art_view.gd` draws a placeholder.
+- All pictures for Wien, Steiermark, Salzburg and Kärnten are final. Full-screen pictures need `compress/mode=1` and `compress/lossy_quality=0.92` in their `.import` file; the content check tells you. An image is used as soon as `assets/images/<id>.webp` exists. Until then `core/art_view.gd` draws a placeholder.
 - A recorded line is used as soon as `assets/audio/voice/<id>.ogg` exists. Until then the tablet's own German voice reads the text.
 - The Austrian computer voice Ingrid (Azure Speech) reads all lines. After changing a text, run this again; it only makes new or changed lines and never overwrites your own recordings. The content check fails if a recording says an old text; `--clean` deletes such files. `--list` shows all ids and texts without sending anything.
 
