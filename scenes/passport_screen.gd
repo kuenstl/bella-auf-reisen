@@ -58,7 +58,7 @@ func _show_stickers(land: String) -> void:
 		_page.queue_free()
 	_page = UI.panel(UI.CARD, 24)
 	UI.place(self, _page, Rect2(955, 55, 725, 750))
-	UI.place(_page, UI.label("Sticker aus " + Content.laender[land].name, 52, UI.RED), Rect2(0, 5, 725, 96))
+	UI.place(_page, UI.label("Sticker aus " + Content.laender[land].get("from", Content.laender[land].name), 52, UI.RED), Rect2(0, 5, 725, 96))
 	var i := 0
 	for sticker: Dictionary in Content.laender[land].stickers:
 		var field := UI.panel(Color("f3e8cc"), 30)

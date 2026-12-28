@@ -57,6 +57,7 @@ func play(land: String) -> void:
 		"safari": _go(FotoSafari.new(land))
 		"concert": _go(ConcertGame.new(land))
 		"gates": _go(GateGame.new(land))
+		"clock": _go(ClockGame.new(land))
 
 
 func _notification(what: int) -> void:

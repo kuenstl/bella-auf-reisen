@@ -1,0 +1,526 @@
+{
+  "id": "steiermark",
+  "name": "Steiermark",
+  "travel": "in die Steiermark",
+  "from": "der Steiermark",
+  "capital": "Graz",
+  "friend": "uhu",
+  "game": "clock",
+  "map_icon": "uhrturm",
+  "facts": [
+    {
+      "id": "uhrturm",
+      "text": "Am Grazer Uhrturm zeigt der lange Zeiger die Stunden. Früher hatte die Uhr nur diesen einen!",
+      "grade_min": 1,
+      "source": "https://www.steiermark.com/de/Region-Graz/Region/Kultur-und-Ausflugsziele/Ausflugsziele/Grazer-Uhrturm_isd_26687663",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "glockenspiel",
+      "text": "Am Glockenspielplatz tanzen jeden Tag zwei Figuren aus Holz: um 11 Uhr, um 3 Uhr und um 6 Uhr.",
+      "grade_min": 1,
+      "source": "https://www.steiermark.com/de/Region-Graz/Region/Kultur-und-Ausflugsziele/Ausflugsziele/Glockenspiel-Graz_isd_26686730",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "bauernmarkt",
+      "text": "Am Kaiser-Josef-Platz ist der größte Bauernmarkt von Graz.",
+      "grade_min": 1,
+      "source": "https://www.steiermark.com/de/Region-Graz/Urlaub-planen/Ausflugsziele/Kaiser-Josef-Markt-in-Graz_isd_9685088",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "schlossbergbahn",
+      "text": "Die Schloßbergbahn fährt schon seit 1894 steil den Berg hinauf.",
+      "grade_min": 1,
+      "source": "https://www.steiermark.com/de/Region-Graz/Region/Kultur-und-Ausflugsziele/Ausflugsziele/Schlossbergbahn-Graz_isd_26686761",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "rutsche",
+      "text": "Im Schloßberg gibt es eine riesige Rutsche. Sie ist 64 Meter hoch!",
+      "grade_min": 1,
+      "source": "https://www.steiermark.com/de/Region-Graz/Region/Kultur-und-Ausflugsziele/Ausflugsziele/Schlossbergrutsche_isd_26688706",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "kaeferbohnen",
+      "text": "Käferbohnen sind bunt gesprenkelt. In der Steiermark isst man sie als Salat mit Kernöl.",
+      "grade_min": 1,
+      "source": "https://www.steiermark.com/de/Magazin/Kultig-koestlich-kernig-steirische-Schmankerl-mit-Siegel_mad_75878581",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "kernoel",
+      "text": "Kernöl macht man aus Kürbiskernen. Für einen Liter braucht man bis zu 3 Kilo Kerne.",
+      "grade_min": 1,
+      "source": "https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/oel/steir_kuerbiskernoel.html",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "kunsthaus",
+      "text": "Das Kunsthaus sieht aus wie eine blaue Blase. Man nennt es den freundlichen Außerirdischen.",
+      "grade_min": 1,
+      "source": "https://www.graztourismus.at/en/sightseeing-culture/sights/kunsthaus-graz_shg_1462",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "erzberg",
+      "text": "Am Erzberg holt man Erz aus dem Berg. Daraus macht man Eisen.",
+      "grade_min": 1,
+      "source": "https://austria-forum.org/af/AustriaWiki/Erzberg",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "piber",
+      "text": "In Piber kommen kleine Lipizzaner zur Welt. Die besten Hengste ziehen später nach Wien.",
+      "grade_min": 1,
+      "source": "https://www.steiermark.com/de/Region-Graz/Region/Kultur-und-Ausflugsziele/Ausflugsziele/Lipizzanergestuet-Piber_isd_26688658",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "steirische_aepfel",
+      "text": "Die meisten Äpfel aus Österreich wachsen in der Steiermark.",
+      "grade_min": 1,
+      "source": "https://www.statistik.at/fileadmin/announcement/2025/11/20251127Obsternte2025.pdf",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "graz",
+      "text": "Graz ist die Hauptstadt der Steiermark und die zweitgrößte Stadt in Österreich.",
+      "grade_min": 2,
+      "source": "https://austria-forum.org/af/AustriaWiki/Graz",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "mur",
+      "text": "Der Fluss in Graz heißt Mur.",
+      "grade_min": 2,
+      "source": "https://austria-forum.org/af/AustriaWiki/Graz",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "gruenes_herz",
+      "text": "Die Steiermark hat besonders viel Wald. Man nennt sie das grüne Herz von Österreich.",
+      "grade_min": 3,
+      "source": "https://www.steiermark.com/de/urlaub/natur-und-bewegung/naturjuwele/waelder",
+      "verified": "2026-12-28"
+    }
+  ],
+  "things": [
+    {
+      "id": "uhr_markt",
+      "name": "Bauernmarkt",
+      "art": "markt",
+      "fact": "bauernmarkt",
+      "full": {
+        "time": [8, 0],
+        "prompt": "Um 8 Uhr gehen wir auf den Markt. Stell die Uhr!"
+      },
+      "half": {
+        "time": [8, 30],
+        "prompt": "Um halb 9 gehen wir auf den Markt. Stell die Uhr!"
+      },
+      "quarter": {
+        "time": [9, 15],
+        "prompt": "Um Viertel nach 9 gehen wir auf den Markt. Stell die Uhr!"
+      },
+      "riddle": {
+        "time": [9, 0],
+        "prompt": "Es ist 7 Uhr. In 2 Stunden gehen wir auf den Markt. Wie spät ist es dann?",
+        "board": "7 Uhr + 2 Stunden"
+      }
+    },
+    {
+      "id": "uhr_glocken",
+      "name": "Glockenspiel",
+      "art": "glockenspiel",
+      "fact": "glockenspiel",
+      "full": {
+        "time": [11, 0],
+        "prompt": "Um 11 Uhr tanzen die Figuren. Stell die Uhr!"
+      },
+      "half": {
+        "time": [3, 0],
+        "prompt": "Um 3 Uhr tanzen die Figuren. Stell die Uhr!"
+      },
+      "quarter": {
+        "time": [10, 45],
+        "prompt": "Um 11 Uhr tanzen die Figuren. Wir gehen um Viertel vor 11 los. Stell die Uhr!"
+      },
+      "riddle": {
+        "time": [6, 0],
+        "prompt": "Es ist 5 Uhr. In einer Stunde tanzen die Figuren. Wie spät ist es dann?",
+        "board": "5 Uhr + 1 Stunde"
+      }
+    },
+    {
+      "id": "uhr_bahn",
+      "name": "Schloßbergbahn",
+      "art": "schlossbergbahn",
+      "fact": "schlossbergbahn",
+      "full": {
+        "time": [9, 0],
+        "prompt": "Um 9 Uhr fahren wir mit der Schloßbergbahn. Stell die Uhr!"
+      },
+      "half": {
+        "time": [9, 30],
+        "prompt": "Um halb 10 fahren wir mit der Schloßbergbahn. Stell die Uhr!"
+      },
+      "quarter": {
+        "time": [10, 15],
+        "prompt": "Um Viertel nach 10 fahren wir mit der Schloßbergbahn. Stell die Uhr!"
+      },
+      "riddle": {
+        "time": [2, 30],
+        "prompt": "Es ist 2 Uhr. In einer halben Stunde kommt die Bahn. Wie spät ist es dann?",
+        "board": "2 Uhr + ½ Stunde"
+      }
+    },
+    {
+      "id": "uhr_rutsche",
+      "name": "Schloßbergrutsche",
+      "art": "rutsche",
+      "fact": "rutsche",
+      "full": {
+        "time": [10, 0],
+        "prompt": "Um 10 Uhr rutschen wir. Stell die Uhr!"
+      },
+      "half": {
+        "time": [10, 30],
+        "prompt": "Um halb 11 rutschen wir. Stell die Uhr!"
+      },
+      "quarter": {
+        "time": [1, 45],
+        "prompt": "Um Viertel vor 2 rutschen wir. Stell die Uhr!"
+      },
+      "riddle": {
+        "time": [12, 0],
+        "prompt": "Es ist 10 Uhr. In 2 Stunden rutschen wir. Wie spät ist es dann?",
+        "board": "10 Uhr + 2 Stunden"
+      }
+    },
+    {
+      "id": "uhr_bohnen",
+      "name": "Käferbohnensalat",
+      "art": "kaeferbohnen",
+      "fact": "kaeferbohnen",
+      "full": {
+        "time": [12, 0],
+        "prompt": "Um 12 Uhr gibt es Käferbohnensalat. Stell die Uhr!"
+      },
+      "half": {
+        "time": [12, 30],
+        "prompt": "Um halb 1 gibt es Käferbohnensalat. Stell die Uhr!"
+      },
+      "quarter": {
+        "time": [12, 15],
+        "prompt": "Um Viertel nach 12 gibt es Käferbohnensalat. Stell die Uhr!"
+      },
+      "riddle": {
+        "time": [11, 30],
+        "prompt": "Es ist 11 Uhr. In einer halben Stunde essen wir. Wie spät ist es dann?",
+        "board": "11 Uhr + ½ Stunde"
+      }
+    },
+    {
+      "id": "uhr_kernoel",
+      "name": "Kernöl",
+      "art": "kernoel",
+      "fact": "kernoel",
+      "full": {
+        "time": [1, 0],
+        "prompt": "Um 1 Uhr kaufen wir Kernöl. Stell die Uhr!"
+      },
+      "half": {
+        "time": [1, 30],
+        "prompt": "Um halb 2 kaufen wir Kernöl. Stell die Uhr!"
+      },
+      "quarter": {
+        "time": [2, 45],
+        "prompt": "Um Viertel vor 3 kaufen wir Kernöl. Stell die Uhr!"
+      },
+      "riddle": {
+        "time": [1, 30],
+        "prompt": "Es ist halb 1. In einer Stunde kaufen wir Kernöl. Wie spät ist es dann?",
+        "board": "halb 1 + 1 Stunde"
+      }
+    },
+    {
+      "id": "uhr_kunsthaus",
+      "name": "Kunsthaus",
+      "art": "kunsthaus",
+      "fact": "kunsthaus",
+      "full": {
+        "time": [2, 0],
+        "prompt": "Um 2 Uhr gehen wir ins Kunsthaus. Stell die Uhr!"
+      },
+      "half": {
+        "time": [2, 30],
+        "prompt": "Um halb 3 gehen wir ins Kunsthaus. Stell die Uhr!"
+      },
+      "quarter": {
+        "time": [2, 15],
+        "prompt": "Um Viertel nach 2 gehen wir ins Kunsthaus. Stell die Uhr!"
+      },
+      "riddle": {
+        "time": [4, 0],
+        "prompt": "Es ist 1 Uhr. In 3 Stunden gehen wir ins Kunsthaus. Wie spät ist es dann?",
+        "board": "1 Uhr + 3 Stunden"
+      }
+    },
+    {
+      "id": "uhr_erzberg",
+      "name": "Erzberg",
+      "art": "erzberg",
+      "fact": "erzberg",
+      "full": {
+        "time": [7, 0],
+        "prompt": "Um 7 Uhr fahren wir zum Erzberg. Stell die Uhr!"
+      },
+      "half": {
+        "time": [7, 30],
+        "prompt": "Um halb 8 fahren wir zum Erzberg. Stell die Uhr!"
+      },
+      "quarter": {
+        "time": [7, 15],
+        "prompt": "Um Viertel nach 7 fahren wir zum Erzberg. Stell die Uhr!"
+      },
+      "riddle": {
+        "time": [6, 15],
+        "prompt": "Es ist 6 Uhr. In einer Viertelstunde fahren wir los. Wie spät ist es dann?",
+        "board": "6 Uhr + ¼ Stunde"
+      }
+    },
+    {
+      "id": "uhr_pferde",
+      "name": "Lipizzaner",
+      "art": "sticker_lipizzaner",
+      "fact": "piber",
+      "full": {
+        "time": [4, 0],
+        "prompt": "Um 4 Uhr besuchen wir die Pferde. Stell die Uhr!"
+      },
+      "half": {
+        "time": [4, 30],
+        "prompt": "Um halb 5 besuchen wir die Pferde. Stell die Uhr!"
+      },
+      "quarter": {
+        "time": [4, 45],
+        "prompt": "Um Viertel vor 5 besuchen wir die Pferde. Stell die Uhr!"
+      },
+      "riddle": {
+        "time": [5, 0],
+        "prompt": "Es ist 3 Uhr. In 2 Stunden besuchen wir die Pferde. Wie spät ist es dann?",
+        "board": "3 Uhr + 2 Stunden"
+      }
+    },
+    {
+      "id": "uhr_apfel",
+      "name": "Äpfel",
+      "art": "apfel",
+      "fact": "steirische_aepfel",
+      "full": {
+        "time": [5, 0],
+        "prompt": "Um 5 Uhr pflücken wir Äpfel. Stell die Uhr!"
+      },
+      "half": {
+        "time": [5, 30],
+        "prompt": "Um halb 6 pflücken wir Äpfel. Stell die Uhr!"
+      },
+      "quarter": {
+        "time": [5, 15],
+        "prompt": "Um Viertel nach 5 pflücken wir Äpfel. Stell die Uhr!"
+      },
+      "riddle": {
+        "time": [5, 0],
+        "prompt": "Es ist halb 5. In einer halben Stunde pflücken wir Äpfel. Wie spät ist es dann?",
+        "board": "halb 5 + ½ Stunde"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_graz",
+      "fact": "graz",
+      "level_min": 2,
+      "prompt": "Wie heißt die Hauptstadt der Steiermark?",
+      "options": [
+        "Graz",
+        "Linz",
+        "Bregenz"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_mur",
+      "fact": "mur",
+      "level_min": 2,
+      "prompt": "Wie heißt der Fluss in Graz?",
+      "options": [
+        "Mur",
+        "Donau",
+        "Inn"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_uhrturm",
+      "fact": "uhrturm",
+      "level_min": 2,
+      "prompt": "Was zeigt am Grazer Uhrturm der lange Zeiger?",
+      "options": [
+        "Die Stunden",
+        "Die Minuten",
+        "Das Wetter"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_glocken",
+      "fact": "glockenspiel",
+      "level_min": 2,
+      "prompt": "Woraus sind die Figuren vom Glockenspiel?",
+      "options": [
+        "Aus Holz",
+        "Aus Glas",
+        "Aus Schnee"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_kernoel",
+      "fact": "kernoel",
+      "level_min": 2,
+      "prompt": "Woraus macht man Kernöl?",
+      "options": [
+        "Aus Kürbiskernen",
+        "Aus Äpfeln",
+        "Aus Milch"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_kunsthaus",
+      "fact": "kunsthaus",
+      "level_min": 2,
+      "prompt": "Welche Farbe hat das Kunsthaus in Graz?",
+      "options": [
+        "Blau",
+        "Rosa",
+        "Gelb"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_herz",
+      "fact": "gruenes_herz",
+      "level_min": 3,
+      "prompt": "Wie nennt man die Steiermark?",
+      "options": [
+        "Das grüne Herz",
+        "Die rote Nase",
+        "Der blaue See"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_rutsche",
+      "fact": "rutsche",
+      "level_min": 3,
+      "prompt": "Wo ist in Graz die riesige Rutsche?",
+      "options": [
+        "Im Schloßberg",
+        "In der Mur",
+        "In der Oper"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_erzberg",
+      "fact": "erzberg",
+      "level_min": 3,
+      "prompt": "Was macht man aus dem Erz vom Erzberg?",
+      "options": [
+        "Eisen",
+        "Schokolade",
+        "Glas"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_piber",
+      "fact": "piber",
+      "level_min": 3,
+      "prompt": "Welche Tiere kommen in Piber zur Welt?",
+      "options": [
+        "Lipizzaner",
+        "Pinguine",
+        "Affen"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_aepfel",
+      "fact": "steirische_aepfel",
+      "level_min": 3,
+      "prompt": "Welches Obst wächst besonders oft in der Steiermark?",
+      "options": [
+        "Äpfel",
+        "Bananen",
+        "Ananas"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q_bahn",
+      "fact": "schlossbergbahn",
+      "level_min": 3,
+      "prompt": "Wohin fährt die Schloßbergbahn?",
+      "options": [
+        "Auf den Schloßberg",
+        "Nach Wien",
+        "Zum Wörthersee"
+      ],
+      "answer": 0
+    }
+  ],
+  "stickers": [
+    {
+      "id": "sticker_uhrturm",
+      "art": "uhrturm",
+      "fact": "uhrturm",
+      "name": "Grazer Uhrturm"
+    },
+    {
+      "id": "sticker_glockenspiel",
+      "art": "glockenspiel",
+      "fact": "glockenspiel",
+      "name": "Glockenspiel"
+    },
+    {
+      "id": "sticker_kernoel",
+      "art": "kernoel",
+      "fact": "kernoel",
+      "name": "Kürbiskernöl"
+    }
+  ],
+  "lines": {
+    "arrival": "Griaß di! Willkommen in Graz! Das ist die Hauptstadt der Steiermark.",
+    "friend": "Das ist Uli, der Uhu. Er wohnt oben im Uhrturm und hat den Stempel für Omas Reisepass.",
+    "goal": "Aber die große Uhr ist stehen geblieben! Hilfst du uns, sie zu stellen?",
+    "intro": "Der kurze Zeiger zeigt die Stunden, der lange die Minuten. Dreh sie mit dem Finger und tippe dann auf den Haken!",
+    "friend_again": "Uli freut sich! Die Uhr ist schon wieder stehen geblieben.",
+    "surprise": "Uli zeigt dir ein Geheimnis! Am echten Uhrturm zeigt der lange Zeiger die Stunden. Früher gab es nur diesen einen.",
+    "stamp": "Geschafft! Uli drückt den Stempel der Steiermark in Omas Reisepass. Oma freut sich!",
+    "stamp_again": "Geschafft! Uli sagt Danke. Die Uhr geht wieder richtig!"
+  },
+  "scene": "scene_graz",
+  "spots": [
+    [470, 985],
+    [770, 985],
+    [1070, 985],
+    [1400, 1150],
+    [1700, 1150]
+  ]
+}

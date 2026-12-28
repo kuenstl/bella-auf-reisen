@@ -209,7 +209,7 @@ static func start_for(land: String) -> String:
 func _travel_to(land: String) -> void:
 	_travelling = true
 	_bubble.pose("cheer")
-	Sound.say("travel_" + land, Content.line("travel") % Content.common.laender[land])
+	Sound.say("travel_" + land, Content.travel_line(land))
 	var way := route(start_for(land), land)
 	_rails.way = way
 	Save.data.at = land

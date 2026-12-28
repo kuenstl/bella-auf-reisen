@@ -18,6 +18,7 @@ func _ready() -> void:
 	_tasks()
 	_concert()
 	_gates()
+	_clock()
 	_shadows()
 	_save()
 	_map()
@@ -189,6 +190,86 @@ func _gates() -> void:
 	Save.reset_progress()
 
 
+func _clock() -> void:
+	var land: Dictionary = Content.laender.steiermark
+	var rng := RandomNumberGenerator.new()
+	check(ClockFace.words(8, 0) == "8 Uhr" and ClockFace.words(8, 15) == "Viertel nach 8", "names of times")
+	check(ClockFace.words(11, 30) == "halb 12" and ClockFace.words(12, 30) == "halb 1" and ClockFace.words(12, 45) == "Viertel vor 1", "half hours name the next hour")
+	check(is_equal_approx(ClockFace.hour_angle(11, 30), deg_to_rad(345)) and is_equal_approx(ClockFace.hour_angle(12, 0), 0), "the short hand stands between two hours at half past")
+	for level in [1, 2, 3]:
+		var step: int = ClockGame.STEP[level]
+		for s in 40:
+			rng.seed = s
+			Save.reset_progress()
+			var last: Array = []
+			for visit in 4:
+				var tasks := Tasks.build(land, level, [], Save.data.seen, rng)
+				var clocks := tasks.filter(func(t): return t.type == "clock")
+				check(clocks.size() == Tasks.CLOCK_KINDS[level].size() and clocks.size() <= land.spots.size(), "level %d: times in one round" % level)
+				check(tasks.size() == clocks.size() + Tasks.QUESTION_COUNT[level], "level %d: number of questions" % level)
+				var about: Array = tasks.map(func(t): return t.thing.id if t.has("thing") else t.id)
+				check(not about.any(func(id): return id in last), "level %d visit %d repeats nothing from the visit before" % [level, visit])
+				last = about
+				var facts := {}
+				for t in tasks:
+					facts[t.thing.fact if t.has("thing") else t.question.fact] = true
+				check(facts.size() == tasks.size(), "no fact is told twice in one round")
+				for id in about:
+					Save.mark_seen(id)
+				for t in clocks:
+					check(int(t.time[1]) % step == 0, "level %d can show %s" % [level, t.time])
+					var start := ClockGame.start_time(t.time, step, rng)
+					check(start[0] != int(t.time[0]) and int(start[1]) % step == 0 and start[0] >= 1 and start[0] <= 12, "the clock starts with another time")
+	# Both hands can be turned to every time, in any order, by dragging only.
+	var face := ClockFace.new()
+	add_child(face)
+	face.size = ClockGame.CLOCK.size
+	for step in [60, 30, 15]:
+		face.step = step
+		for h in range(1, 13):
+			for m in range(0, 60, step):
+				face.set_time((h + 4) % 12 + 1, 30 if step < 60 else 0)
+				_drag(face, face.tip(ClockFace.hour_angle(face.hour, face.minute), false), face.tip(ClockFace.hour_angle(h, 0), false))
+				if step < 60:
+					_drag(face, face.tip(ClockFace.minute_angle(face.minute), true), face.tip(ClockFace.minute_angle(m), true))
+				check(face.shows([h, m]), "step %d: turned to %s, shows %s" % [step, ClockFace.words(h, m), ClockFace.words(face.hour, face.minute)])
+	for h in range(1, 13):  # A shaky finger on a number, whatever the long hand shows.
+		for m in [0, 15, 30]:
+			for shake in [-7, 0, 7]:
+				check(ClockFace.hour_at(fposmod(h * 30 + shake, 360), m) == h, "a finger on the %d means %d (%d minutes, %d degrees off)" % [h, h, m, shake])
+		for m in [0, 15, 30, 45]:  # And a finger where the hand belongs.
+			for shake in [-5, 0, 5]:
+				check(ClockFace.hour_at(fposmod(h * 30 + m * 0.5 + shake, 360), m) == h, "%s stays %s" % [ClockFace.words(h, m), h])
+	face.set_time(12, 0)  # Both hands on top of each other.
+	check(face._hand_at(face.size / 2 + Vector2(0, -250)) == "minute" and face._hand_at(face.size / 2 + Vector2(0, -100)) == "hour", "outside is the long hand, inside the short one")
+	face.free()
+	# The figures of the real Glockenspiel dance at 11, 3 and 6 o'clock.
+	var bells: Dictionary = land.things.filter(func(t): return t.id == "uhr_glocken")[0]
+	for kind in ["full", "half", "riddle"]:
+		check(int(bells[kind].time[0]) in [11, 3, 6] and bells[kind].time[1] == 0, "true time of the Glockenspiel")
+	for spot: Array in land.spots:
+		var r := ClockGame.spot_rect(spot)
+		check(Rect2(0, 0, 1920, 1200).encloses(r) and not r.intersects(Rect2(300, 1000, 910, 180)) and not r.intersects(Rect2(20, 860, 290, 330)), "place %s is free" % [spot])
+	check(not ClockGame.CLOCK.intersects(ClockGame.CONFIRM) and ClockGame.CLOCK.end.y < 1000, "the clock covers no button")
+	Save.reset_progress()
+
+
+func _drag(face: ClockFace, from: Vector2, to: Vector2) -> void:
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = from
+	face._gui_input(press)
+	var center := face.size / 2
+	for i in range(1, 13):  # Along the circle, as a finger does.
+		var move := InputEventMouseMotion.new()
+		var angle := lerp_angle((from - center).angle(), (to - center).angle(), i / 12.0)
+		move.position = center + Vector2.from_angle(angle) * (to - center).length()
+		face._gui_input(move)
+	press.pressed = false
+	face._gui_input(press)
+
+
 ## A plate or a board turns every dish into the same dark oval. Compares the outlines on a small grid.
 func _shadows() -> void:
 	const N := 48
@@ -254,12 +335,14 @@ func _map() -> void:
 	Save.reset_progress()
 	check(MapScreen.greeting() == "first_stamp", "starts with the first stamp")
 	Save.data.stamps = ["wien"]
+	check(MapScreen.greeting() == "next_steiermark", "then Steiermark")
+	Save.data.stamps = ["wien", "steiermark"]
 	check(MapScreen.greeting() == "next_kaernten", "then Kärnten")
-	Save.data.stamps = ["wien", "kaernten"]
+	Save.data.stamps = ["wien", "steiermark", "kaernten"]
 	check(MapScreen.greeting() == "next_salzburg", "then Salzburg")
 	Save.data.stamps = ["salzburg"]
 	check(MapScreen.greeting() == "next_wien", "or Wien")
-	Save.data.stamps = ["salzburg", "wien"]
+	Save.data.stamps = ["salzburg", "wien", "steiermark"]
 	check(MapScreen.greeting() == "next_kaernten", "only Kärnten is missing")
 	Save.data.stamps = Content.common.playable.duplicate()
 	check(MapScreen.greeting() == "welcome_back", "all stamps are there")
@@ -294,7 +377,7 @@ func _rails() -> void:
 	Save.reset_progress()
 	check(MapScreen.start_for("salzburg") == "wien", "the first trip starts in Wien")
 	check(MapScreen.start_for("wien") == "niederoesterreich", "in Wien itself the train comes from the neighbour")
-	for trip in [["wien", "kaernten"], ["kaernten", "salzburg"], ["salzburg", "wien"]]:
+	for trip in [["wien", "steiermark"], ["steiermark", "kaernten"], ["kaernten", "salzburg"], ["salzburg", "wien"]]:
 		Save.data.at = trip[0]
 		check(MapScreen.start_for(trip[1]) == trip[0], "the round trip goes on from " + trip[0])
 	Save.reset_progress()
@@ -347,6 +430,11 @@ func _texts_in(land: Dictionary) -> void:
 	var texts: Array = [land.get("odd_prompt", "")] + land.get("puzzles", {}).values() + land.get("places", []).map(func(p): return p.line) + land.lines.values() + land.get("tunes", []).map(func(t): return t.prompt) + land.get("melodies", []).map(func(m): return m.text)
 	for x: Dictionary in land.get("objects", []) + land.get("small_objects", []) + land.questions:
 		texts.append(x.prompt)
+	if land.game == "clock":
+		for thing: Dictionary in land.things:
+			for kind in ["full", "half", "quarter", "riddle"]:
+				texts.append(thing[kind].prompt)
+		texts.append(Content.line("clock_shows") % ClockFace.words(12, 15))
 	for x: Dictionary in land.facts + land.get("objects", []) + land.get("small_objects", []) + land.get("tunes", []):
 		if x.has("text"):
 			texts.append("%s %s" % [Content.line("found"), x.text])
@@ -354,7 +442,7 @@ func _texts_in(land: Dictionary) -> void:
 		bubble._show_text(text)
 		var font_size: int = bubble._text.get_theme_font_size("font_size")
 		check(UI.text_height(bubble._text) <= bubble._text.size.y and font_size >= 30, "bubble fits at size %d: %s" % [font_size, text])
-	for line: String in ["first_stamp", "next_wien", "next_salzburg", "next_kaernten", "hint_pair", "welcome_back", "passport", "hint_bell"]:
+	for line: String in ["first_stamp", "next_wien", "next_salzburg", "next_steiermark", "next_kaernten", "hint_clock", "hint_pair", "welcome_back", "passport", "hint_bell"]:
 		bubble._show_text(Content.line(line))
 		check(UI.text_height(bubble._text) <= bubble._text.size.y, "bubble fits: " + line)
 	bubble.free()

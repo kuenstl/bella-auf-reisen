@@ -23,6 +23,11 @@ func fact(land: String, id: String) -> Dictionary:
 	return {}
 
 
+## "nach Wien", "in die Steiermark".
+func travel_line(land: String) -> String:
+	return line("travel") % laender[land].get("travel", "nach " + laender[land].name)
+
+
 func line(id: String) -> String:
 	return common.lines[id]
 

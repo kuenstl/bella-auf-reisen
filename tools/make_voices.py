@@ -20,6 +20,12 @@ LIST = OUT / "generated.json"
 VOICE = "de-AT-IngridNeural"
 
 
+def clock_words(hour, minute):
+    """The same words as ClockFace.words in minigames/clock_face.gd."""
+    after = hour % 12 + 1
+    return {0: f"{hour} Uhr", 15: f"Viertel nach {hour}", 30: f"halb {after}", 45: f"Viertel vor {after}"}[minute]
+
+
 def lines():
     """Every id and text that the game passes to Sound.say. Keep in step with scenes/ and minigames/."""
     common = json.loads((ROOT / "content/common.json").read_text())
@@ -30,7 +36,7 @@ def lines():
         if out.setdefault(name, text) != text:
             sys.exit(f"{name} has two different texts")
 
-    for name in say.keys() - {"travel", "coming_soon", "found", "sticker"}:  # those are only parts
+    for name in say.keys() - {"travel", "coming_soon", "found", "sticker", "clock_shows"}:  # those are only parts
         add(name, say[name])
     for page in common["story"]:
         add(f"story_{page['id']}", page["text"])
@@ -40,7 +46,7 @@ def lines():
             continue
         land = json.loads((ROOT / f"content/{land_id}.json").read_text())
         facts = {f["id"]: f["text"] for f in land["facts"]}
-        add(f"travel_{land_id}", say["travel"] % land_name)
+        add(f"travel_{land_id}", say["travel"] % land.get("travel", "nach " + land_name))
         for name, text in land["lines"].items():
             add(f"{name}_{land_id}", text)
         tasks = [(x["id"], x["prompt"]) for x in land.get("objects", []) + land.get("small_objects", [])]
@@ -48,8 +54,16 @@ def lines():
         for name, prompt in land.get("puzzles", {}).items():
             add(f"task_{name}", prompt)
         for x in land.get("things", []):
-            add(f"name_{x['id']}", x["name"])
+            if land["game"] == "clock":
+                for kind in ("full", "half", "quarter", "riddle"):
+                    add(f"task_{x['id']}_{kind}", x[kind]["prompt"])
+            else:
+                add(f"name_{x['id']}", x["name"])
             add(f"fact_{x['fact']}", f"{say['found']} {facts[x['fact']]}")
+        if land["game"] == "clock":
+            for hour in range(1, 13):
+                for minute in (0, 15, 30, 45):
+                    add(f"clock_{hour}_{minute}", say["clock_shows"] % clock_words(hour, minute))
         for i, tune in enumerate(land.get("tunes", []), 1):
             add(f"task_tune_{i}", tune["prompt"])
             add(f"found_tune_{i}", f"{say['found']} {tune['text']}")

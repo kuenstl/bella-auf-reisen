@@ -7,6 +7,7 @@ const FIND_COUNT := {1: 3, 2: 3, 3: 3}
 const QUESTION_COUNT := {1: 0, 2: 1, 3: 2}
 const PAIRS := {1: 3, 2: 4, 3: 6}
 const OPTIONS := {1: 3, 2: 4, 3: 4}
+const CLOCK_KINDS := {1: ["full", "full", "full"], 2: ["half", "half", "half"], 3: ["quarter", "riddle", "quarter", "riddle"]}
 ## Patterns for "What comes next?", and how many pictures are shown. More than one full pattern is always shown.
 const ROWS := {1: ["AB"], 2: ["ABC", "AAB", "ABB"], 3: ["AABB", "ABAC", "ABCB"]}
 const ROW_LENGTH := {1: [4, 5], 2: [5, 6], 3: [6, 7]}
@@ -18,6 +19,8 @@ static func build(land: Dictionary, level: int, missed: Array, seen: Array, rng:
 		return _concert(land, level, missed, seen, rng)
 	if land.game == "gates":
 		return _gates(land, level, missed, seen, rng)
+	if land.game == "clock":
+		return _clock(land, level, missed, seen, rng)
 	var tasks: Array[Dictionary] = []
 	var facts := {}  # No fact is told twice in one round.
 	for o in _choose(land.objects, level, missed, seen, FIND_COUNT[level], facts, rng):
@@ -61,6 +64,23 @@ static func _gates(land: Dictionary, level: int, missed: Array, seen: Array, rng
 		tasks.append(_puzzle(land, kinds[i], things[i], level, rng))
 		if i < questions.size():
 			var q: Dictionary = questions[i]
+			tasks.append({"type": "choice", "id": q.id, "question": q, "prompt": q.prompt})
+	return tasks
+
+
+## Times to set on the clock: full hours, then half hours, then quarters and small sums. Questions in between.
+static func _clock(land: Dictionary, level: int, missed: Array, seen: Array, rng: RandomNumberGenerator) -> Array[Dictionary]:
+	var facts := {}
+	var kinds: Array = CLOCK_KINDS[level]
+	var things := _choose(land.things, level, [], seen, kinds.size(), facts, rng)
+	var questions := _choose(land.questions, level, missed, seen, QUESTION_COUNT[level], facts, rng)
+	var tasks: Array[Dictionary] = []
+	for i in kinds.size():
+		var time: Dictionary = things[i][kinds[i]]
+		var words := ClockFace.words(int(time.time[0]), int(time.time[1]))
+		tasks.append({"type": "clock", "id": "%s_%s" % [things[i].id, kinds[i]], "thing": things[i], "time": time.time, "board": time.get("board", words), "prompt": time.prompt})
+		if i > 0 and i <= questions.size():
+			var q: Dictionary = questions[i - 1]
 			tasks.append({"type": "choice", "id": q.id, "question": q, "prompt": q.prompt})
 	return tasks
 
